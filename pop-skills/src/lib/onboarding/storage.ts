@@ -1,0 +1,108 @@
+"use client";
+
+import { DEFAULT_STUDENT_STATE } from "@/lib/onboarding/data";
+import type { StudentOnboardingState } from "@/lib/onboarding/types";
+import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
+
+const STORAGE_KEY = "student_onboarding_state";
+
+type JsonObject = Record<string, unknown>;
+
+function isRecord(value: unknown): value is JsonObject {
+  return typeof value === "object" && value !== null;
+}
+
+export function readLocalStudentState(): StudentOnboardingState {
+  if (typeof window === "undefined") return DEFAULT_STUDENT_STATE;
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return DEFAULT_STUDENT_STATE;
+    const parsed = JSON.parse(raw);
+    if (!isRecord(parsed)) return DEFAULT_STUDENT_STATE;
+    return { ...DEFAULT_STUDENT_STATE, ...parsed } as StudentOnboardingState;
+  } catch {
+    return DEFAULT_STUDENT_STATE;
+  }
+}
+
+export function writeLocalStudentState(nextState: StudentOnboardingState) {
+  if (typeof window === "undefined") return;
+  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
+}
+
+export async function persistStudentState(nextState: StudentOnboardingState) {
+  const supabase = createSupabaseBrowserClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) return;
+
+  const metadata = (user.user_metadata ?? {}) as JsonObject;
+  const onboarding = isRecord(metadata.onboarding) ? metadata.onboarding : {};
+
+  const payload = {
+    ...metadata,
+    onboarding_profile: "student",
+    onboarding_current_path: nextState.currentPath,
+    onboarding: {
+      ...onboarding,
+      student: nextState,
+    },
+  };
+
+  await supabase.auth.updateUser({ data: payload });
+
+  const sessionPayload = {
+    user_id: user.id,
+    profile_type: "student",
+    current_path: nextState.currentPath,
+    status: nextState.completedAt ? "completed" : "in_progress",
+    payload: nextState,
+  };
+
+  await supabase.from("onboarding_sessions").upsert(sessionPayload, {
+    onConflict: "user_id,profile_type",
+    ignoreDuplicates: false,
+  });
+
+  if (Object.keys(nextState.personalityAnswers).length) {
+    await supabase.from("assessment_responses").upsert(
+      Object.entries(nextState.personalityAnswers).map(([questionId, value]) => ({
+        session_id: user.id,
+        user_id: user.id,
+        phase: "personality",
+        question_id: questionId,
+        answer_value: value,
+      })),
+      { onConflict: "session_id,phase,question_id", ignoreDuplicates: false },
+    );
+  }
+
+  if (Object.keys(nextState.popskillsAnswers).length) {
+    await supabase.from("assessment_responses").upsert(
+      Object.entries(nextState.popskillsAnswers).map(([questionId, value]) => ({
+        session_id: user.id,
+        user_id: user.id,
+        phase: "popskills",
+        question_id: questionId,
+        answer_value: value,
+      })),
+      { onConflict: "session_id,phase,question_id", ignoreDuplicates: false },
+    );
+  }
+
+  if (nextState.softSkillScores.length) {
+    await supabase.from("assessment_scores").upsert(
+      {
+        user_id: user.id,
+        session_id: user.id,
+        phase: "popskills",
+        scores_json: nextState.softSkillScores,
+        summary_text: "",
+        type_code: null,
+      },
+      { onConflict: "session_id,phase", ignoreDuplicates: false },
+    );
+  }
+}

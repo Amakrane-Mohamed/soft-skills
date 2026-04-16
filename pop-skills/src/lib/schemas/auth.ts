@@ -1,0 +1,19 @@
+import { z } from "zod";
+
+export const loginSchema = z.object({
+  email: z.email("Please enter a valid email address."),
+  password: z.string().min(8, "Password must be at least 8 characters."),
+  rememberMe: z.boolean().optional(),
+});
+
+export type LoginInput = z.infer<typeof loginSchema>;
+
+export const signupSchema = z.object({
+  lastName: z.string().min(1, "Required.").max(80),
+  firstName: z.string().min(1, "Required.").max(80),
+  email: z.email("Please enter a valid email address."),
+  password: z.string().min(8, "Password must be at least 8 characters."),
+});
+
+export type SignupInput = z.infer<typeof signupSchema>;
+
