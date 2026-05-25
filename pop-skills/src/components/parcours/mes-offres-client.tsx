@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Urbanist } from "next/font/google";
 import { EnterpriseOfferFormModal, type EnterpriseOfferDraft } from "@/components/parcours/enterprise-offer-form-modal";
 import { EnterpriseOfferGridCard } from "@/components/parcours/enterprise-offer-grid-card";
+import { MatchScoreRing } from "@/components/parcours/match-score-ring";
 
 const urbanist = Urbanist({
   subsets: ["latin"],
@@ -69,6 +70,7 @@ type OfferCard = {
   candidatesCount: number;
   createdAt: string;
   published: boolean;
+  applicantPreviewAvatarUrls?: string[];
   salary: string;
   startDate: string;
   educationLevel: string;
@@ -92,7 +94,11 @@ type OfferCandidate = {
   avatarUrl: string;
 };
 
-const OFFERS_FALLBACK_STORAGE_KEY = "enterprise_offers_fallback_v1";
+function safeImageSrc(value: string | null | undefined, fallback?: string): string | undefined {
+  const v = typeof value === "string" ? value.trim() : "";
+  if (v.length > 0) return v;
+  return fallback;
+}
 
 function EditIcon() {
   return (
@@ -146,17 +152,7 @@ export function MesOffresClient({ locale, existingOffersCount = 0, openAddOnMoun
   useEffect(() => {
     const load = async () => {
       const res = await fetch("/api/enterprise/offers", { method: "GET" });
-      if (!res.ok) {
-        try {
-          const raw = localStorage.getItem(OFFERS_FALLBACK_STORAGE_KEY);
-          if (!raw) return;
-          const parsed = JSON.parse(raw) as OfferCard[];
-          if (Array.isArray(parsed)) setOffers(parsed);
-        } catch {
-          // ignore malformed local fallback
-        }
-        return;
-      }
+      if (!res.ok) return;
       const data = (await res.json()) as { offers?: OfferCard[] };
       setOffers(Array.isArray(data.offers) ? data.offers : []);
     };
@@ -178,15 +174,9 @@ export function MesOffresClient({ locale, existingOffersCount = 0, openAddOnMoun
     });
   }, [offerCandidates, candidateQuery, highMatchOnly]);
 
-  const updateFallbackOffers = (next: OfferCard[]) => {
-    localStorage.setItem(OFFERS_FALLBACK_STORAGE_KEY, JSON.stringify(next));
-  };
-
   const updateOffer = async (offerId: string, patch: Partial<Omit<OfferCard, "id">>) => {
     setOffers((prev) => {
-      const next = prev.map((o) => (o.id === offerId ? { ...o, ...patch } : o));
-      updateFallbackOffers(next);
-      return next;
+      return prev.map((o) => (o.id === offerId ? { ...o, ...patch } : o));
     });
     setViewOffer((prev) => {
       if (!prev || prev.id !== offerId) return prev;
@@ -214,9 +204,7 @@ export function MesOffresClient({ locale, existingOffersCount = 0, openAddOnMoun
 
   const deleteOffer = async (offerId: string) => {
     setOffers((prev) => {
-      const next = prev.filter((o) => o.id !== offerId);
-      updateFallbackOffers(next);
-      return next;
+      return prev.filter((o) => o.id !== offerId);
     });
     setViewOffer((prev) => (prev?.id === offerId ? null : prev));
 
@@ -250,9 +238,7 @@ export function MesOffresClient({ locale, existingOffersCount = 0, openAddOnMoun
         maxDate: draft.maxDate,
       };
       setOffers((prev) => {
-        const next = prev.map((o) => (o.id === draft.id ? { ...o, ...patch } : o));
-        updateFallbackOffers(next);
-        return next;
+        return prev.map((o) => (o.id === draft.id ? { ...o, ...patch } : o));
       });
       setViewOffer((prev) => {
         if (!prev || prev.id !== draft.id) return prev;
@@ -280,35 +266,6 @@ export function MesOffresClient({ locale, existingOffersCount = 0, openAddOnMoun
     if (!res.ok) {
       const data = (await res.json().catch(() => ({}))) as { error?: string };
       const msg = data.error || "Failed to save offer";
-      if (msg.includes("enterprise_offers")) {
-        const fallbackOffer: OfferCard = {
-          id: crypto.randomUUID(),
-          title: draft.title,
-          candidatesCount: 0,
-          createdAt: draft.createdAt,
-          published: draft.published,
-          salary: draft.salary,
-          startDate: draft.startDate,
-          educationLevel: draft.educationLevel,
-          experienceYears: draft.experienceYears,
-          location: draft.location,
-          workArrangement: draft.workArrangement,
-          description: draft.description,
-          roleDetails: draft.roleDetails,
-          interviewProcess: draft.interviewProcess,
-          hardSkills: draft.hardSkills,
-          softSkills: draft.softSkills,
-          qaEnabled: draft.qaEnabled,
-          qaItems: draft.qaItems,
-          maxDate: draft.maxDate,
-        };
-        setOffers((prev) => {
-          const next = [fallbackOffer, ...prev];
-          localStorage.setItem(OFFERS_FALLBACK_STORAGE_KEY, JSON.stringify(next));
-          return next;
-        });
-        return;
-      }
       throw new Error(msg);
     }
     const data = (await res.json()) as { offer?: OfferCard };
@@ -394,6 +351,7 @@ export function MesOffresClient({ locale, existingOffersCount = 0, openAddOnMoun
               createdAtLabel={formatDate(offer.createdAt)}
               published={offer.published}
               isEn={isEn}
+              applicantPreviewAvatarUrls={offer.applicantPreviewAvatarUrls}
               onView={() => {
                 setViewOffer(offer);
                 setViewTab("offer");
@@ -617,7 +575,10 @@ export function MesOffresClient({ locale, existingOffersCount = 0, openAddOnMoun
                       {filteredCandidates.map((candidate) => (
                         <article key={candidate.id} className="h-[329px] w-full rounded-2xl border border-[#F1F5F9] bg-white p-1">
                           <img
-                            src={candidate.avatarUrl}
+                            src={safeImageSrc(
+                              candidate.avatarUrl,
+                              `https://api.dicebear.com/9.x/personas/svg?seed=${encodeURIComponent(candidate.id)}`,
+                            )}
                             alt={candidate.name}
                             className="h-[232.49px] w-full rounded-[20px] object-cover"
                           />
@@ -625,9 +586,14 @@ export function MesOffresClient({ locale, existingOffersCount = 0, openAddOnMoun
                             <div className="flex items-center justify-between gap-2">
                               <p className={`${urbanist.className} truncate text-base font-semibold leading-[160%] text-[#0F172A]`}>{candidate.name}</p>
                               <div className="inline-flex items-center gap-1">
-                                <span className="inline-flex size-[30.5px] items-center justify-center rounded-full border border-[#236EA0] text-[11px] font-bold text-[#236EA0]">
-                                  {candidate.matchScore}%
-                                </span>
+                                <MatchScoreRing
+                                  score={candidate.matchScore}
+                                  size={31}
+                                  progressColor="#236EA0"
+                                  trackColor="#E2E8F0"
+                                  strokeWidth={2}
+                                  textClassName="text-[11px]"
+                                />
                                 <span className="text-[12.7px] font-bold leading-[160%] text-[#236EA0]">Matching</span>
                               </div>
                             </div>

@@ -6,8 +6,8 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
-import { authFieldClass } from "@/lib/auth-ui";
 import { SHOW_GOOGLE_AUTH } from "@/lib/auth-features";
+import { signInWithOAuthAndRedirect } from "@/lib/supabase/oauth-browser";
 import { loginSchema, type LoginInput } from "@/lib/schemas/auth";
 import Link from "next/link";
 
@@ -67,6 +67,19 @@ const copy: Record<
   },
 };
 
+/** Figma — fields 469×44, #F8FAFC / #DEDEE0; card 549×660, rounded-3xl, p-10, gap 24px */
+const FIELD_CLASS =
+  "box-border h-[44px] w-full max-w-[469px] rounded-lg border border-[#DEDEE0] bg-[#F8FAFC] px-3 py-3 text-sm font-normal leading-5 text-[#18181B] outline-none transition placeholder:text-[#71717A] focus:border-[#14415F] focus:ring-1 focus:ring-[#14415F]";
+
+/** Password shell — inner input transparent so 6×6 placeholder dots (Figma) can sit behind */
+const PASSWORD_FIELD_SHELL =
+  "relative box-border flex h-[44px] w-full max-w-[469px] items-center rounded-lg border border-[#DEDEE0] bg-[#F8FAFC] px-3 transition focus-within:border-[#14415F] focus-within:ring-1 focus-within:ring-[#14415F]";
+
+const PASSWORD_INPUT_CLASS =
+  "relative z-10 h-full w-full min-w-0 border-0 bg-transparent py-3 text-sm font-normal leading-5 text-[#18181B] outline-none ring-0 focus:ring-0";
+
+const PASSWORD_PLACEHOLDER_DOTS = 12;
+
 type LoginFormProps = {
   locale: Locale;
   /** Server-validated relative path (e.g. /fr/onboarding/profile) */
@@ -81,17 +94,21 @@ export function LoginForm({ locale, nextPath, className }: LoginFormProps) {
   const [submitting, setSubmitting] = useState(false);
   const [oauthLoading, setOauthLoading] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
+  const [passwordFocused, setPasswordFocused] = useState(false);
 
   const form = useForm<LoginInput>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
       email: "",
       password: "",
-      rememberMe: true,
+      rememberMe: false,
     },
     mode: "onSubmit",
     reValidateMode: "onSubmit",
   });
+
+  const passwordValue = form.watch("password");
+  const passwordRegister = form.register("password");
 
   const onSubmit = form.handleSubmit(async (values) => {
     setSubmitting(true);
@@ -114,40 +131,42 @@ export function LoginForm({ locale, nextPath, className }: LoginFormProps) {
   async function onGoogle() {
     setOauthLoading(true);
     setAuthError(null);
-    const redirectTo = `${window.location.origin}/${locale}/auth/callback`;
-    const { error } = await supabase.auth.signInWithOAuth({
+    const params = new URLSearchParams();
+    if (nextPath) {
+      params.set("next", nextPath);
+    }
+    const query = params.toString();
+    const redirectTo = `${window.location.origin}/${locale}/auth/callback${query ? `?${query}` : ""}`;
+
+    await signInWithOAuthAndRedirect({
+      supabase,
       provider: "google",
-      options: {
-        redirectTo,
+      redirectTo,
+      onError: (message) => {
+        setAuthError(message);
+        setOauthLoading(false);
       },
     });
-
-    if (error) {
-      setAuthError(error.message);
-      setOauthLoading(false);
-    }
   }
 
   return (
     <div
-      className={`box-border flex min-h-[660px] w-[640px] max-w-full flex-col rounded-3xl border border-[#E2E8F0] bg-white p-10 shadow-sm ${className ?? ""}`}
+      className={`box-border flex w-[549px] max-w-full min-h-[660px] flex-col rounded-3xl border border-[#E2E2E2] bg-white p-10 shadow-sm ${className ?? ""}`}
     >
-      <div className="flex w-full max-w-[560px] flex-col gap-6">
-        <header className="flex flex-col gap-6">
-          <p className="text-[12px] font-semibold uppercase leading-[134%] tracking-normal text-[#236EA0]">
+      <div className="flex w-full flex-col gap-6">
+        <header className="flex max-w-[469px] flex-col gap-2">
+          <p className="text-xs font-semibold uppercase leading-[134%] text-[#236EA0]">
             {t.badge}
           </p>
-          <div className="flex flex-col gap-6">
-            <h1 className="text-[24px] font-bold leading-[134%] tracking-normal text-[#14415F]">
-              {t.title}
-            </h1>
-            <p className="text-base font-normal leading-[150%] tracking-normal text-[#14415F]">
-              {t.subtitle}
-            </p>
-          </div>
+          <h1 className="text-2xl font-bold leading-[134%] text-[#14415F]">
+            {t.title}
+          </h1>
+          <p className="text-base font-normal leading-[150%] text-[#18181B]">
+            {t.subtitle}
+          </p>
         </header>
 
-        <form className="flex flex-col gap-6" onSubmit={onSubmit}>
+        <form className="flex max-w-[469px] flex-col gap-6" onSubmit={onSubmit}>
           <div className="flex flex-col gap-1.5">
             <label
               htmlFor="login-email"
@@ -160,7 +179,7 @@ export function LoginForm({ locale, nextPath, className }: LoginFormProps) {
               {...form.register("email")}
               type="email"
               autoComplete="email"
-              className={authFieldClass}
+              className={FIELD_CLASS}
               placeholder={t.emailPlaceholder}
             />
             {form.formState.errors.email ? (
@@ -177,14 +196,34 @@ export function LoginForm({ locale, nextPath, className }: LoginFormProps) {
             >
               {t.password}
             </label>
-            <input
-              id="login-password"
-              {...form.register("password")}
-              type="password"
-              autoComplete="current-password"
-              className={authFieldClass}
-              placeholder="••••••••••••"
-            />
+            <div className={PASSWORD_FIELD_SHELL}>
+              <input
+                id="login-password"
+                {...passwordRegister}
+                type="password"
+                autoComplete="current-password"
+                placeholder=""
+                className={PASSWORD_INPUT_CLASS}
+                onFocus={() => setPasswordFocused(true)}
+                onBlur={(e) => {
+                  setPasswordFocused(false);
+                  void passwordRegister.onBlur(e);
+                }}
+              />
+              {passwordValue === "" && !passwordFocused ? (
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute left-3 top-1/2 z-0 flex -translate-y-1/2 gap-[6px]"
+                >
+                  {Array.from({ length: PASSWORD_PLACEHOLDER_DOTS }, (_, i) => (
+                    <span
+                      key={i}
+                      className="h-[6px] w-[6px] shrink-0 rounded-[8px] bg-[#71717A]"
+                    />
+                  ))}
+                </span>
+              ) : null}
+            </div>
             {form.formState.errors.password ? (
               <p className="text-xs text-red-600">
                 {form.formState.errors.password.message}
@@ -192,18 +231,18 @@ export function LoginForm({ locale, nextPath, className }: LoginFormProps) {
             ) : null}
           </div>
 
-          <div className="flex items-center justify-between gap-2">
-            <label className="flex cursor-pointer items-center gap-2 text-sm font-medium leading-5 text-[#18181B]">
+          <div className="flex items-center justify-between gap-3">
+            <label className="flex cursor-pointer items-center gap-2 text-sm font-medium leading-[143%] text-[#18181B]">
               <input
                 type="checkbox"
-                className="size-4 rounded border-[#E2E8F0] text-[#14415F] focus:ring-[#14415F]"
+                className="size-4 shrink-0 rounded border border-[#DEDEE0] accent-[#14415F] focus:ring-2 focus:ring-[#14415F]/30"
                 {...form.register("rememberMe")}
               />
               {t.remember}
             </label>
             <button
               type="button"
-              className="text-sm font-medium leading-5 text-[#18181B] hover:text-[#236EA0]"
+              className="shrink-0 text-sm font-medium leading-[143%] text-[#236EA0] hover:underline"
             >
               {t.forgot}
             </button>
@@ -216,51 +255,50 @@ export function LoginForm({ locale, nextPath, className }: LoginFormProps) {
           <button
             type="submit"
             disabled={submitting}
-            className="box-border inline-flex h-[52px] w-[560px] max-w-full shrink-0 select-none items-center justify-center rounded-3xl bg-[#14415F] px-4 py-[14px] text-sm font-semibold text-white antialiased transition hover:bg-[#0f3550] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 disabled:opacity-60"
+            className="inline-flex h-[52px] w-full max-w-[469px] items-center justify-center gap-2 rounded-3xl bg-[#14415F] px-4 py-[14px] text-sm font-semibold text-white transition hover:bg-[#0f3550] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14415F]/40 disabled:opacity-60"
           >
-            <span className="pointer-events-none select-none text-white">
-              {submitting ? "…" : t.submit}
-            </span>
+            {submitting ? "…" : t.submit}
           </button>
 
-          {SHOW_GOOGLE_AUTH ? (
-            <>
-              <div className="flex items-center gap-3">
-                <div className="h-px min-w-0 flex-1 bg-[#E2E8F0]" />
-                <span className="shrink-0 text-xs text-[#71717A]">
-                  {t.separator}
-                </span>
-                <div className="h-px min-w-0 flex-1 bg-[#E2E8F0]" />
-              </div>
+          <div className="flex w-full max-w-[469px] items-center gap-2">
+            <div className="h-px min-w-0 flex-1 bg-[#E2E2E2]" />
+            <span className="shrink-0 bg-white px-2 text-sm font-medium leading-[143%] text-[#71717A]">
+              {t.separator}
+            </span>
+            <div className="h-px min-w-0 flex-1 bg-[#E2E2E2]" />
+          </div>
 
-              <button
-                type="button"
-                disabled={oauthLoading}
-                onClick={onGoogle}
-                className="box-border inline-flex h-[56px] w-[560px] max-w-full shrink-0 items-center justify-center gap-2 rounded-full border border-[#E2E8F0] bg-white px-6 py-4 text-sm font-medium text-[#0A0348] transition hover:bg-[#F8FAFC] disabled:cursor-wait disabled:border-[#E2E8F0] disabled:bg-white"
-              >
-                {!oauthLoading ? (
-                  <span className="inline-flex shrink-0 items-center opacity-100">
-                    <Image
-                      src="/assets/auth/icons/googleicon.svg"
-                      alt=""
-                      width={24}
-                      height={24}
-                      className="opacity-100"
-                    />
-                  </span>
-                ) : null}
-                <span className="truncate">{oauthLoading ? "…" : t.google}</span>
-              </button>
-            </>
-          ) : null}
+          <button
+            type="button"
+            disabled={oauthLoading || !SHOW_GOOGLE_AUTH}
+            onClick={onGoogle}
+            title={
+              !SHOW_GOOGLE_AUTH
+                ? locale === "fr"
+                  ? "Connexion Google à activer dans Supabase"
+                  : "Enable Google in Supabase to use this"
+                : undefined
+            }
+            className="inline-flex h-14 w-full max-w-[469px] items-center justify-center gap-2 rounded-full border border-[#E2E2E2] bg-white py-4 pl-6 pr-6 text-base font-medium leading-6 text-[#0A0348] transition hover:bg-[#FAFAFA] disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {!oauthLoading ? (
+              <Image
+                src="/assets/auth/icons/googleicon.svg"
+                alt=""
+                width={24}
+                height={24}
+                className="shrink-0"
+              />
+            ) : null}
+            <span className="truncate">{oauthLoading ? "…" : t.google}</span>
+          </button>
         </form>
 
-        <p className="text-center text-base font-normal leading-[150%] text-[#14415F]">
+        <p className="max-w-[469px] text-center text-sm font-medium leading-5 text-[#18181B]">
           {t.noAccount}{" "}
           <Link
             href={`/${locale}/auth/signup`}
-            className="text-sm font-medium leading-5 text-[#236EA0] hover:underline"
+            className="text-[#236EA0] hover:underline"
           >
             {t.signUp}
           </Link>

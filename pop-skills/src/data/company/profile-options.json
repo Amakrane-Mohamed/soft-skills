@@ -1,0 +1,36 @@
+{
+  "sectors": {
+    "fr": [
+      { "value": "tech", "label": "Technologie & numérique" },
+      { "value": "rh", "label": "Ressources humaines / Conseil" },
+      { "value": "finance", "label": "Finance & assurance" },
+      { "value": "industry", "label": "Industrie & production" },
+      { "value": "retail", "label": "Commerce & distribution" },
+      { "value": "health", "label": "Santé & social" },
+      { "value": "other", "label": "Autre" }
+    ],
+    "en": [
+      { "value": "tech", "label": "Technology & digital" },
+      { "value": "rh", "label": "HR & consulting" },
+      { "value": "finance", "label": "Finance & insurance" },
+      { "value": "industry", "label": "Industry & manufacturing" },
+      { "value": "retail", "label": "Retail & distribution" },
+      { "value": "health", "label": "Health & social" },
+      { "value": "other", "label": "Other" }
+    ]
+  },
+  "sizes": {
+    "fr": [
+      { "value": "1-10", "label": "1 à 10 employés" },
+      { "value": "11-50", "label": "11 à 50 employés" },
+      { "value": "51-200", "label": "51 à 200 employés" },
+      { "value": "200+", "label": "Plus de 200 employés" }
+    ],
+    "en": [
+      { "value": "1-10", "label": "1–10 employees" },
+      { "value": "11-50", "label": "11–50 employees" },
+      { "value": "51-200", "label": "51–200 employees" },
+      { "value": "200+", "label": "200+ employees" }
+    ]
+  }
+}

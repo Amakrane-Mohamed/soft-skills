@@ -4,17 +4,13 @@ import { Urbanist } from "next/font/google";
 import { AuthSplitLayout } from "@/components/auth/auth-split-layout";
 import { LoginForm } from "@/components/auth/login-form";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { isSafeRelativeNextPath } from "@/lib/auth/safe-redirect";
 
 const urbanist = Urbanist({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
 });
-
-function isSafeRelativeNext(locale: string, next: string) {
-  if (!next.startsWith("/") || next.includes("//") || next.includes("..")) return false;
-  return next.startsWith(`/${locale}/`);
-}
 
 export default async function LoginPage({
   params,
@@ -30,7 +26,7 @@ export default async function LoginPage({
   if (nextRaw) {
     try {
       const decoded = decodeURIComponent(nextRaw);
-      if (isSafeRelativeNext(locale, decoded)) nextPath = decoded;
+      if (isSafeRelativeNextPath(locale, decoded)) nextPath = decoded;
     } catch {
       /* ignore */
     }

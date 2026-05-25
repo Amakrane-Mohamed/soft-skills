@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Urbanist } from "next/font/google";
+import { MatchScoreRing } from "@/components/parcours/match-score-ring";
 
 const urbanist = Urbanist({
   subsets: ["latin"],
@@ -33,6 +34,13 @@ type MatchingCandidate = {
   experiences?: Array<{ title: string; company: string; city?: string; period: string; duration?: string; summary: string; tags?: string[] }>;
   education?: Array<{ title: string; school: string; city?: string; period: string; summary: string }>;
 };
+
+function safeImageSrc(value: string | null | undefined, fallback?: string): string | undefined {
+  const v = typeof value === "string" ? value.trim() : "";
+  if (v.length > 0) return v;
+  if (fallback) return fallback;
+  return undefined;
+}
 
 function TopMatchIcon() {
   return (
@@ -102,19 +110,43 @@ export function MatchingClient({ locale }: { locale: string }) {
   const [immediateOnly, setImmediateOnly] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [candidates, setCandidates] = useState<MatchingCandidate[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [profileCandidate, setProfileCandidate] = useState<MatchingCandidate | null>(null);
   const isEn = locale === "en";
 
   useEffect(() => {
     const load = async () => {
-      const res = await fetch("/api/enterprise/matching");
-      if (!res.ok) return;
-      const data = (await res.json()) as { candidates?: MatchingCandidate[] };
-      setCandidates(Array.isArray(data.candidates) ? data.candidates : []);
-      if (Array.isArray(data.candidates) && data.candidates.length > 0) setExpandedId(data.candidates[0].id);
+      setLoading(true);
+      setErrorMessage(null);
+      try {
+        const res = await fetch("/api/enterprise/matching");
+        const data = (await res.json().catch(() => ({}))) as { candidates?: MatchingCandidate[]; error?: string };
+        if (!res.ok) {
+          setCandidates([]);
+          setErrorMessage(
+            data.error ||
+              (isEn
+                ? "Unable to load matching candidates."
+                : "Impossible de charger les candidats matchés."),
+          );
+          return;
+        }
+        setCandidates(Array.isArray(data.candidates) ? data.candidates : []);
+        if (Array.isArray(data.candidates) && data.candidates.length > 0) {
+          setExpandedId(data.candidates[0].id);
+        } else {
+          setExpandedId(null);
+        }
+      } catch {
+        setCandidates([]);
+        setErrorMessage(isEn ? "Unable to load matching candidates." : "Impossible de charger les candidats matchés.");
+      } finally {
+        setLoading(false);
+      }
     };
     void load();
-  }, []);
+  }, [isEn]);
 
   const list = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -153,7 +185,39 @@ export function MatchingClient({ locale }: { locale: string }) {
       </div>
 
       <div className="mt-3 space-y-2">
-        {list.map((c) => {
+        {loading ? (
+          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6">
+            <p className={`${urbanist.className} text-sm text-[#64748B]`}>
+              {isEn ? "Loading matching candidates..." : "Chargement des candidats matchés..."}
+            </p>
+          </div>
+        ) : null}
+
+        {!loading && errorMessage ? (
+          <div className="rounded-2xl border border-[#FECACA] bg-[#FEF2F2] p-6">
+            <p className={`${urbanist.className} text-sm font-medium text-[#991B1B]`}>
+              {isEn ? "Matching is unavailable:" : "Le matching est indisponible :"} {errorMessage}
+            </p>
+          </div>
+        ) : null}
+
+        {!loading && !errorMessage && list.length === 0 ? (
+          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6">
+            <p className={`${urbanist.className} text-sm font-medium text-[#334155]`}>
+              {isEn
+                ? "No matched candidates yet."
+                : "Aucun candidat matché pour le moment."}
+            </p>
+            <p className={`${urbanist.className} mt-2 text-xs text-[#64748B]`}>
+              {isEn
+                ? "Publish at least one offer and make sure student onboarding profiles exist."
+                : "Publiez au moins une offre et vérifiez qu'il existe des profils étudiants onboarding."}
+            </p>
+          </div>
+        ) : null}
+
+        {!loading && !errorMessage
+          ? list.map((c) => {
           const expanded = expandedId === c.id;
           return (
             <article key={c.id} className="w-full rounded-2xl border border-[#EEF2FF] bg-white">
@@ -162,7 +226,14 @@ export function MatchingClient({ locale }: { locale: string }) {
                 onClick={() => setExpandedId((prev) => (prev === c.id ? null : c.id))}
                 className="flex h-20 w-full items-center gap-4 px-5"
               >
-                <img src={c.avatarUrl} alt={c.fullName} className="size-12 rounded-lg object-cover" />
+                <img
+                  src={safeImageSrc(
+                    c.avatarUrl,
+                    `https://api.dicebear.com/9.x/personas/svg?seed=${encodeURIComponent(c.id)}`,
+                  )}
+                  alt={c.fullName}
+                  className="size-12 rounded-lg object-cover"
+                />
                 <div className="min-w-0 flex-1 text-left">
                   <div className="flex items-center gap-2">
                     <p className={`${urbanist.className} truncate text-base font-bold leading-6 text-[#111827]`}>{c.fullName}</p>
@@ -182,9 +253,7 @@ export function MatchingClient({ locale }: { locale: string }) {
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
-                  <div className="inline-flex size-[42px] items-center justify-center rounded-full border-[4px] border-[#0E7AB8] text-sm font-bold text-[#0E7AB8]">
-                    {c.matchScore}%
-                  </div>
+                  <MatchScoreRing score={c.matchScore} size={42} progressColor="#0E7AB8" />
                   <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden className={expanded ? "rotate-180" : ""}>
                     <path d="M13.5 6.75L9 11.25L4.5 6.75" stroke="#64748B" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
@@ -226,7 +295,8 @@ export function MatchingClient({ locale }: { locale: string }) {
               ) : null}
             </article>
           );
-        })}
+        })
+          : null}
       </div>
     </section>
     {profileCandidate ? (
@@ -248,17 +318,38 @@ export function MatchingClient({ locale }: { locale: string }) {
             <div className="rounded-[24px] bg-[linear-gradient(135deg,#14415E_0%,#135279_50%,#1A6FA3_100%)] p-6 text-white lg:min-h-[128px]">
               <div className="flex min-h-20 items-center justify-between gap-4">
                 <div className="flex items-center gap-4">
-                  <img src={profileCandidate.avatarUrl} alt={profileCandidate.fullName} className="size-20 rounded-full object-cover" />
+                  <img
+                    src={safeImageSrc(
+                      profileCandidate.avatarUrl,
+                      `https://api.dicebear.com/9.x/personas/svg?seed=${encodeURIComponent(profileCandidate.id)}`,
+                    )}
+                    alt={profileCandidate.fullName}
+                    className="size-20 rounded-full object-cover"
+                  />
                   <div>
                     <h2 className={`${urbanist.className} text-2xl font-bold leading-[134%]`}>{profileCandidate.fullName}</h2>
                     <p className={`${urbanist.className} mt-1 flex flex-wrap items-center gap-2 text-xs font-medium leading-[134%] text-white/95`}>
-                      <span>{profileCandidate.role}</span>
-                      <TinyDot />
-                      <span>{[profileCandidate.city, profileCandidate.country].filter(Boolean).join(", ")}</span>
-                      <TinyDot />
-                      <span>{profileCandidate.email ?? "jean.dupont@email.com"}</span>
-                      <TinyDot />
-                      <span>{profileCandidate.phone ?? "+33 6 12 34 56 78"}</span>
+                      {profileCandidate.role ? <span>{profileCandidate.role}</span> : null}
+                      {[profileCandidate.city, profileCandidate.country].filter(Boolean).length > 0 ? (
+                        <>
+                          {profileCandidate.role ? <TinyDot /> : null}
+                          <span>{[profileCandidate.city, profileCandidate.country].filter(Boolean).join(", ")}</span>
+                        </>
+                      ) : null}
+                      {profileCandidate.email ? (
+                        <>
+                          {(profileCandidate.role || profileCandidate.city || profileCandidate.country) ? <TinyDot /> : null}
+                          <span>{profileCandidate.email}</span>
+                        </>
+                      ) : null}
+                      {profileCandidate.phone ? (
+                        <>
+                          {(profileCandidate.role || profileCandidate.city || profileCandidate.country || profileCandidate.email) ? (
+                            <TinyDot />
+                          ) : null}
+                          <span>{profileCandidate.phone}</span>
+                        </>
+                      ) : null}
                     </p>
                   </div>
                 </div>
@@ -343,9 +434,15 @@ export function MatchingClient({ locale }: { locale: string }) {
               <div className="space-y-4">
                 <section className="rounded-2xl border border-[#F1F5F9] px-5 py-5">
                   <h3 className={`${urbanist.className} text-sm font-bold leading-[21px] text-[#1E293B]`}>À propos</h3>
-                  <p className={`${urbanist.className} mt-2 text-sm font-normal leading-[23.8px] text-[#71717A]`}>
-                    {profileCandidate.about ?? "Designer UX/UI passionné avec plusieurs années d'expérience en création de produits numériques."}
-                  </p>
+                  {profileCandidate.about?.trim() ? (
+                    <p className={`${urbanist.className} mt-2 text-sm font-normal leading-[23.8px] text-[#71717A]`}>
+                      {profileCandidate.about}
+                    </p>
+                  ) : (
+                    <p className={`${urbanist.className} mt-2 text-sm font-normal leading-[23.8px] text-[#94A3B8]`}>
+                      {isEn ? "No bio provided yet." : "Aucune présentation renseignée."}
+                    </p>
+                  )}
                 </section>
                 <section className="rounded-2xl border border-[#F1F5F9] p-6">
                   <h3 className={`${urbanist.className} text-sm font-bold leading-[21px] text-[#1E293B]`}>Expérience professionnelle</h3>

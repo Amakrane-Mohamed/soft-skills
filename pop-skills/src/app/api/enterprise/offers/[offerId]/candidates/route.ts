@@ -1,23 +1,27 @@
 import { NextResponse } from "next/server";
+import {
+  mergeStudentPayloadForScoring,
+  scoreOfferAgainstStudent,
+  studentDisplayName,
+} from "@/lib/matching/offer-student-score";
+import { buildStudentUserContextMaps, dicebearPersonasAvatarUrl } from "@/lib/student-avatar-url";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { getSupabaseServiceRoleClient } from "@/lib/supabase/service-role";
 
-type StudentSessionPayload = {
-  competences?: string[];
-  softSkillScores?: Array<{ key?: string; label?: string; score?: number }>;
-  personalityType?: string;
+type ApplicationRow = {
+  student_id: string;
+  match_score: number | null;
 };
 
-function toCandidateName(value: unknown, index: number) {
-  if (typeof value === "string" && value.trim().length > 0) return value.trim();
-  return `Candidat ${index + 1}`;
-}
+type SessionRow = {
+  user_id: string;
+  payload: Record<string, unknown> | null;
+};
 
-function normalizeSkills(values: unknown): string[] {
-  if (!Array.isArray(values)) return [];
-  return values
-    .map((v) => (typeof v === "string" ? v.trim().toLowerCase() : ""))
-    .filter((v) => v.length > 0);
-}
+type CachedScore = {
+  student_id: string;
+  score: number;
+};
 
 export async function GET(
   _request: Request,
@@ -44,41 +48,70 @@ export async function GET(
     return NextResponse.json({ candidates: [], error: offerErr?.message ?? "Offer not found" }, { status: 404 });
   }
 
-  const offerHardSkills = normalizeSkills(offerRow.hard_skills);
-  const offerSoftSkills = normalizeSkills(offerRow.soft_skills);
+  const { data: cachedScores } = await supabase
+    .from("match_scores")
+    .select("student_id,score")
+    .eq("offer_id", offerId);
 
-  const { data: studentSessions, error: sessionsErr } = await supabase
-    .from("onboarding_sessions")
-    .select("user_id, payload")
-    .eq("profile_type", "student");
-
-  if (sessionsErr) {
-    return NextResponse.json({ candidates: [], error: sessionsErr.message }, { status: 500 });
+  const cachedMap = new Map<string, number>();
+  if (cachedScores) {
+    for (const row of cachedScores as CachedScore[]) {
+      cachedMap.set(row.student_id, row.score);
+    }
   }
 
-  const candidates = (studentSessions ?? [])
-    .map((row, index) => {
-      const payload = (row.payload ?? {}) as StudentSessionPayload & { fullName?: string; firstName?: string; lastName?: string };
-      const studentHardSkills = normalizeSkills(payload.competences);
-      const studentSoftSkills = normalizeSkills((payload.softSkillScores ?? []).map((s) => s.label ?? s.key ?? ""));
+  const admin = getSupabaseServiceRoleClient();
+  if (!admin) {
+    return NextResponse.json({ candidates: [], error: "Service client unavailable" }, { status: 503 });
+  }
 
-      const hardOverlap = offerHardSkills.filter((skill) => studentHardSkills.includes(skill)).length;
-      const softOverlap = offerSoftSkills.filter((skill) => studentSoftSkills.includes(skill)).length;
-      const hardRatio = offerHardSkills.length > 0 ? hardOverlap / offerHardSkills.length : 0.5;
-      const softRatio = offerSoftSkills.length > 0 ? softOverlap / offerSoftSkills.length : 0.5;
-      const score = Math.round((hardRatio * 0.7 + softRatio * 0.3) * 100);
+  const { data: appRows, error: appsErr } = await admin
+    .from("student_applications")
+    .select("student_id,match_score")
+    .eq("offer_id", offerId)
+    .order("updated_at", { ascending: false });
 
-      const fullName = [payload.firstName, payload.lastName].filter(Boolean).join(" ");
-      const displayName = toCandidateName(payload.fullName || fullName, index);
+  if (appsErr) {
+    return NextResponse.json({ candidates: [], error: appsErr.message }, { status: 500 });
+  }
 
-      return {
-        id: String(row.user_id),
-        name: displayName,
-        matchScore: score,
-        avatarUrl: `https://api.dicebear.com/9.x/personas/svg?seed=${encodeURIComponent(String(row.user_id))}`,
-      };
-    })
-    .sort((a, b) => b.matchScore - a.matchScore);
+  const applications = (appRows as ApplicationRow[] | null) ?? [];
+  if (applications.length === 0) {
+    return NextResponse.json({ candidates: [] });
+  }
+
+  const studentIds = [...new Set(applications.map((a) => a.student_id))];
+
+  const { data: sessionRows } = await admin
+    .from("onboarding_sessions")
+    .select("user_id, payload")
+    .eq("profile_type", "student")
+    .in("user_id", studentIds);
+
+  const sessionByStudentId = new Map<string, Record<string, unknown> | null>();
+  for (const row of (sessionRows as SessionRow[] | null) ?? []) {
+    sessionByStudentId.set(row.user_id, row.payload);
+  }
+
+  const { avatarUrlByUserId, userMetadataByUserId } = await buildStudentUserContextMaps(admin, studentIds);
+
+  const candidates = applications.map((app, index) => {
+    const sid = app.student_id;
+    const payload = mergeStudentPayloadForScoring(userMetadataByUserId.get(sid), sessionByStudentId.get(sid));
+    const cached = cachedMap.get(sid);
+    const fresh = scoreOfferAgainstStudent(offerRow.hard_skills, offerRow.soft_skills, payload);
+    const score = cached !== undefined ? cached : fresh;
+    const name = studentDisplayName(payload, index);
+
+    return {
+      id: sid,
+      name,
+      matchScore: score,
+      avatarUrl: avatarUrlByUserId.get(sid) ?? dicebearPersonasAvatarUrl(sid),
+    };
+  });
+
+  candidates.sort((a, b) => b.matchScore - a.matchScore);
 
   return NextResponse.json({ candidates });
 }

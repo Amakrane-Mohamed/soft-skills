@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Urbanist } from "next/font/google";
+import { EnterpriseOfferGridCard } from "@/components/parcours/enterprise-offer-grid-card";
+import { MatchScoreRing } from "@/components/parcours/match-score-ring";
 
 const urbanist = Urbanist({
   subsets: ["latin"],
@@ -16,6 +18,7 @@ type OfferCard = {
   candidatesCount: number;
   createdAt: string;
   published: boolean;
+  applicantPreviewAvatarUrls?: string[];
 };
 
 type MatchingCandidate = {
@@ -27,7 +30,11 @@ type MatchingCandidate = {
   avatarUrl: string;
 };
 
-const OFFERS_FALLBACK_STORAGE_KEY = "enterprise_offers_fallback_v1";
+function safeImageSrc(value: string | null | undefined, fallback?: string): string | undefined {
+  const v = typeof value === "string" ? value.trim() : "";
+  if (v.length > 0) return v;
+  return fallback;
+}
 
 function ArrowRightSmall() {
   return (
@@ -76,30 +83,30 @@ export function EnterpriseHomeClient({ locale }: Props) {
   const isEn = locale === "en";
   const [offers, setOffers] = useState<OfferCard[]>([]);
   const [candidates, setCandidates] = useState<MatchingCandidate[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const load = async () => {
-      const [offersRes, matchingRes] = await Promise.all([
-        fetch("/api/enterprise/offers"),
-        fetch("/api/enterprise/matching"),
-      ]);
-      if (offersRes.ok) {
-        const data = (await offersRes.json()) as { offers?: OfferCard[] };
-        setOffers(Array.isArray(data.offers) ? data.offers : []);
-      } else {
-        try {
-          const raw = localStorage.getItem(OFFERS_FALLBACK_STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw) as OfferCard[];
-            if (Array.isArray(parsed)) setOffers(parsed);
-          }
-        } catch {
-          // ignore malformed local fallback
+      setLoading(true);
+      try {
+        const [offersRes, matchingRes] = await Promise.all([
+          fetch("/api/enterprise/offers"),
+          fetch("/api/enterprise/matching"),
+        ]);
+        if (offersRes.ok) {
+          const data = (await offersRes.json()) as { offers?: OfferCard[] };
+          setOffers(Array.isArray(data.offers) ? data.offers : []);
+        } else {
+          setOffers([]);
         }
-      }
-      if (matchingRes.ok) {
-        const data = (await matchingRes.json()) as { candidates?: MatchingCandidate[] };
-        setCandidates(Array.isArray(data.candidates) ? data.candidates : []);
+        if (matchingRes.ok) {
+          const data = (await matchingRes.json()) as { candidates?: MatchingCandidate[] };
+          setCandidates(Array.isArray(data.candidates) ? data.candidates : []);
+        } else {
+          setCandidates([]);
+        }
+      } finally {
+        setLoading(false);
       }
     };
     void load();
@@ -167,21 +174,40 @@ export function EnterpriseHomeClient({ locale }: Props) {
             <ArrowRightSmall />
           </Link>
         </header>
-        <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
-          {topMatching.map((c) => (
-            <article key={c.id} className="flex h-20 items-center gap-4 rounded-2xl border border-[#F1F5F9] bg-[#F8FAFC] px-5">
-              <img src={c.avatarUrl} alt={c.fullName} className="size-12 rounded-lg object-cover" />
-              <div className="min-w-0 flex-1">
-                <p className={`${urbanist.className} truncate text-base font-bold leading-6 text-[#0F172A]`}>{c.fullName}</p>
-                <p className={`${urbanist.className} truncate text-xs font-medium leading-[134%] text-[#64748B]`}>{c.role}</p>
-              </div>
-              <div className="inline-flex size-[42px] items-center justify-center rounded-full border-[3px] border-[#157AB4] text-sm font-bold text-[#157AB4]">
-                {c.matchScore}%
-              </div>
-              <ArrowRightSmall />
-            </article>
-          ))}
-        </div>
+        {loading ? (
+          <p className={`${urbanist.className} px-2 py-6 text-sm text-[#64748B]`}>
+            {isEn ? "Loading matches..." : "Chargement des matchs..."}
+          </p>
+        ) : topMatching.length === 0 ? (
+          <div className="flex min-h-[120px] flex-col items-center justify-center rounded-2xl border border-dashed border-[#E2E8F0] bg-[#F8FAFC] px-4 py-8 text-center">
+            <p className={`${urbanist.className} max-w-[360px] text-sm text-[#64748B]`}>
+              {isEn
+                ? "No matched candidates yet. Publish an offer and wait for validated student profiles."
+                : "Aucun candidat matché pour l'instant. Publiez une offre et attendez des profils étudiants validés."}
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
+            {topMatching.map((c) => (
+              <article key={c.id} className="flex h-20 items-center gap-4 rounded-2xl border border-[#F1F5F9] bg-[#F8FAFC] px-5">
+                <img
+                  src={safeImageSrc(
+                    c.avatarUrl,
+                    `https://api.dicebear.com/9.x/personas/svg?seed=${encodeURIComponent(c.id)}`,
+                  )}
+                  alt={c.fullName}
+                  className="size-12 rounded-lg object-cover"
+                />
+                <div className="min-w-0 flex-1">
+                  <p className={`${urbanist.className} truncate text-base font-bold leading-6 text-[#0F172A]`}>{c.fullName}</p>
+                  <p className={`${urbanist.className} truncate text-xs font-medium leading-[134%] text-[#64748B]`}>{c.role}</p>
+                </div>
+                <MatchScoreRing score={c.matchScore} size={42} progressColor="#157AB4" strokeWidth={3} />
+                <ArrowRightSmall />
+              </article>
+            ))}
+          </div>
+        )}
       </section>
 
       <section className="rounded-3xl bg-white p-4">
@@ -201,31 +227,39 @@ export function EnterpriseHomeClient({ locale }: Props) {
           </Link>
         </header>
 
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-3">
-          {recentOffers.map((offer) => (
-            <article key={offer.id} className="flex h-[223px] w-full min-w-0 flex-col gap-3 rounded-2xl border border-[#F1F5F9] bg-white p-4">
-              <span className={`${urbanist.className} inline-flex h-[27px] w-fit items-center rounded-full border border-[#157AB4] bg-[#E3F0FB] px-2 py-1 text-xs font-medium leading-[160%] text-[#157AB4]`}>
-                {offer.published ? (isEn ? "Online" : "En ligne") : isEn ? "Draft" : "Brouillon"}
-              </span>
-              <h4 className={`${urbanist.className} text-base font-bold leading-[160%] text-[#0F172A]`}>{offer.title}</h4>
-              <div className="flex items-center gap-2">
-                <div className="flex -space-x-2">
-                  <span className="size-7 rounded-[777px] border border-white bg-gradient-to-br from-[#F9A8D4] to-[#BE185D]" />
-                  <span className="size-7 rounded-[777px] border border-white bg-gradient-to-br from-[#F9A8D4] to-[#BE185D]" />
-                  <span className="size-7 rounded-[777px] border border-white bg-gradient-to-br from-[#F9A8D4] to-[#BE185D]" />
-                </div>
-                <span className={`${urbanist.className} text-base font-medium leading-[160%] text-[#64748B]`}>
-                  +{offer.candidatesCount} {isEn ? "applications" : "candidatures"}
-                </span>
-              </div>
-              <p className={`${urbanist.className} text-base font-medium leading-[160%] text-[#64748B]`}>
-                {isEn ? "publication date:" : "date de publication :"} {formatDate(offer.createdAt)}
-              </p>
-            </article>
-          ))}
-        </div>
+        {loading ? (
+          <p className={`${urbanist.className} px-2 py-6 text-sm text-[#64748B]`}>
+            {isEn ? "Loading offers..." : "Chargement des offres..."}
+          </p>
+        ) : recentOffers.length === 0 ? (
+          <div className="flex min-h-[160px] flex-col items-center justify-center rounded-2xl border border-dashed border-[#E2E8F0] bg-[#F8FAFC] px-4 py-10 text-center">
+            <p className={`${urbanist.className} max-w-[360px] text-sm text-[#64748B]`}>
+              {isEn ? "No offers yet. Create your first job posting." : "Aucune offre pour le moment. Créez votre première offre d'emploi."}
+            </p>
+            <Link
+              href={`/${locale}/parcours/entreprise/mes-offres?add=1`}
+              className={`${urbanist.className} mt-4 inline-flex h-10 items-center justify-center rounded-full bg-[#14415F] px-6 text-sm font-semibold text-white hover:bg-[#0f3349]`}
+            >
+              {isEn ? "Add an offer" : "Ajouter une offre"}
+            </Link>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-3">
+            {recentOffers.map((offer) => (
+              <EnterpriseOfferGridCard
+                key={offer.id}
+                title={offer.title}
+                candidatesCount={offer.candidatesCount}
+                createdAtLabel={formatDate(offer.createdAt)}
+                published={offer.published}
+                isEn={isEn}
+                applicantPreviewAvatarUrls={offer.applicantPreviewAvatarUrls}
+                showViewButton={false}
+              />
+            ))}
+          </div>
+        )}
       </section>
     </>
   );
 }
-

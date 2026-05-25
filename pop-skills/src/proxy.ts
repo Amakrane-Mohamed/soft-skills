@@ -6,7 +6,7 @@ function hasLocalePrefix(pathname: string) {
   return seg === "fr" || seg === "en";
 }
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   if (

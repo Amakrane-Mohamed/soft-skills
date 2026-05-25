@@ -1,4 +1,8 @@
 import type { MacroStepKey, StudentOnboardingState, StudentStepKey } from "@/lib/onboarding/types";
+import competenceSuggestions from "@/data/onboarding/competence-suggestions.json";
+import formationsData from "@/data/onboarding/formations.json";
+import personalityConfig from "@/data/onboarding/personality-config.json";
+import popskillsQuestionsData from "@/data/onboarding/popskills-questions.json";
 
 export const PERSONALITY_TOTAL_PAGES = 10;
 export const POPSKILLS_THEME_COUNT = 5;
@@ -55,90 +59,35 @@ export const STEP_TO_MACRO: Record<StudentStepKey, MacroStepKey> = {
   preparation: "validation",
 };
 
-export const PERSONALITY_QUESTIONS = Array.from({ length: 50 }, (_, idx) => ({
-  id: `p_${idx + 1}`,
-  text: `Question personnalité ${idx + 1}`,
-}));
+/** Generated labels from `src/data/onboarding/personality-config.json` (swap for CMS later). */
+export const PERSONALITY_QUESTIONS = Array.from(
+  { length: personalityConfig.questionCount },
+  (_, idx) => ({
+    id: `${personalityConfig.idPrefix}${idx + 1}`,
+    text: personalityConfig.textTemplate.replace("{index}", String(idx + 1)),
+  }),
+);
 
-export const POPSKILLS_QUESTIONS = [
-  {
-    id: "ps_1",
-    theme: 1,
-    text: "Avant de commencer, quel secteur d'activité vous intéresse ?",
-    options: [
-      "Finance",
-      "Industrie",
-      "Restauration",
-      "Éducation",
-      "Technologie",
-      "Santé",
-      "Tourisme",
-    ],
-  },
-  {
-    id: "ps_2",
-    theme: 2,
-    text: "Comment communiquez-vous une idée complexe à votre équipe ? *",
-    options: [
-      "J'utilise des schémas et des exemples concrets.",
-      "Je prépare une présentation détaillée.",
-      "J'en discute informellement avec chaque membre.",
-      "J'envoie un document écrit détaillé.",
-    ],
-  },
-  {
-    id: "ps_3",
-    theme: 3,
-    text: "Décrivez une situation professionnelle ou personnelle dans laquelle vous avez dû faire face à un défi important. *",
-    options: [],
-  },
-  {
-    id: "ps_4",
-    theme: 4,
-    text: "Comment décririez-vous votre capacité d'analyse face à un problème complexe ? *",
-    options: [
-      "Je décompose le problème en sous-parties pour mieux l'analyser.",
-      "Je fais confiance à mon intuition pour trouver une solution.",
-      "Je consulte des experts ou des ressources avant de décider.",
-      "Je teste plusieurs solutions rapidement.",
-    ],
-  },
-];
+export type PopskillsQuestionStatic = {
+  id: string;
+  theme: number;
+  text: string;
+  options: string[];
+};
 
-export const FORMATIONS = [
-  {
-    id: "formation-1",
-    title: "Formation 1",
-    description: "Fondamentaux marketing digital, SEO, social media et analyse.",
-    price: "4 200EUR",
-  },
-  {
-    id: "formation-2",
-    title: "Formation 2",
-    description: "Applications web modernes avec React, Node.js et bases de donnees.",
-    price: "4 500EUR",
-  },
-  {
-    id: "formation-3",
-    title: "Formation 3",
-    description: "Analyse de donnees, machine learning et IA appliquee.",
-    price: "4 700EUR",
-  },
-  {
-    id: "formation-4",
-    title: "Formation 4",
-    description: "UX/UI et design thinking pour interfaces centrées utilisateur.",
-    price: "3 900EUR",
-  },
-];
+/** Source: `src/data/onboarding/popskills-questions.json` */
+export const POPSKILLS_QUESTIONS =
+  popskillsQuestionsData as readonly PopskillsQuestionStatic[];
 
-export const COMPETENCE_SUGGESTIONS = [
-  "React",
-  "TypeScript",
-  "Communication",
-  "Analyse",
-  "Teamwork",
-  "Node.js",
-  "Figma",
-  "SQL",
-];
+export type FormationCatalogEntry = {
+  id: string;
+  title: string;
+  description: string;
+  price: string;
+};
+
+/** Source: `src/data/onboarding/formations.json` */
+export const FORMATIONS = formationsData as readonly FormationCatalogEntry[];
+
+/** Source: `src/data/onboarding/competence-suggestions.json` */
+export const COMPETENCE_SUGGESTIONS = competenceSuggestions as readonly string[];

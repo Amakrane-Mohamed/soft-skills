@@ -1,5 +1,9 @@
 import { NextResponse } from "next/server";
+import { applicantPreviewAvatarUrlsByOfferId } from "@/lib/enterprise/applicant-preview-avatars";
+import { companySnapshotFromUser } from "@/lib/enterprise/enterprise-offer-snapshot";
+import { triggerMatchCompute } from "@/lib/matching/trigger-match-compute";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { getSupabaseServiceRoleClient } from "@/lib/supabase/service-role";
 
 type OfferPayload = {
   title: string;
@@ -21,7 +25,7 @@ type OfferPayload = {
   createdAt: string;
 };
 
-function mapOffer(row: Record<string, unknown>) {
+function mapOffer(row: Record<string, unknown>, applicantPreviewAvatarUrls: string[] = []) {
   const toText = (value: unknown) => (typeof value === "string" ? value : "");
   return {
     id: String(row.id ?? ""),
@@ -43,6 +47,7 @@ function mapOffer(row: Record<string, unknown>) {
     candidatesCount: Number(row.candidates_count ?? 0),
     published: Boolean(row.published),
     createdAt: toText(row.created_at),
+    applicantPreviewAvatarUrls,
   };
 }
 
@@ -66,7 +71,20 @@ export async function GET() {
     return NextResponse.json({ offers: [], error: error.message }, { status: 500 });
   }
 
-  return NextResponse.json({ offers: (data ?? []).map((row) => mapOffer(row as Record<string, unknown>)) });
+  const rows = (data ?? []) as Record<string, unknown>[];
+  const offerIds = rows.map((r) => String(r.id ?? "")).filter((id) => id.length > 0);
+  const admin = getSupabaseServiceRoleClient();
+  let previews = new Map<string, string[]>();
+  if (admin && offerIds.length > 0) {
+    previews = await applicantPreviewAvatarUrlsByOfferId(admin, offerIds);
+  }
+
+  return NextResponse.json({
+    offers: rows.map((row) => {
+      const id = String(row.id ?? "");
+      return mapOffer(row, previews.get(id) ?? []);
+    }),
+  });
 }
 
 export async function POST(request: Request) {
@@ -79,11 +97,18 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const payload = (await request.json()) as OfferPayload;
+  let payload: OfferPayload;
+  try {
+    payload = (await request.json()) as OfferPayload;
+  } catch {
+    return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
+  }
 
   if (!payload?.title || payload.title.trim().length === 0) {
     return NextResponse.json({ error: "Title is required" }, { status: 400 });
   }
+
+  const snap = companySnapshotFromUser(user);
 
   const insertPayload = {
     user_id: user.id,
@@ -105,6 +130,7 @@ export async function POST(request: Request) {
     published: Boolean(payload.published),
     created_at: payload.createdAt || new Date().toISOString(),
     updated_at: new Date().toISOString(),
+    ...snap,
   };
 
   const { data, error } = await supabase
@@ -117,5 +143,12 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
-  return NextResponse.json({ offer: mapOffer(data as Record<string, unknown>) });
+  const newOffer = mapOffer(data as Record<string, unknown>, []);
+
+  // Recompute scores in the background — new/updated offer needs fresh student scores
+  if (newOffer.published) {
+    triggerMatchCompute({ offer_id: newOffer.id });
+  }
+
+  return NextResponse.json({ offer: newOffer });
 }

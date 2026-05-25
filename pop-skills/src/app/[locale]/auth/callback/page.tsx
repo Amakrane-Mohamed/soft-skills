@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { isSafeRelativeNextPath } from "@/lib/auth/safe-redirect";
 import {
   getPostSignupDestination,
   parseSignupProfileQuery,
@@ -27,6 +28,16 @@ export default async function AuthCallbackPage({
   const sp = await searchParams;
   const code = firstParam(sp.code);
   const profileParam = firstParam(sp.profile);
+  const nextRaw = firstParam(sp.next);
+  let safeNext: string | undefined;
+  if (nextRaw) {
+    try {
+      const decoded = decodeURIComponent(nextRaw);
+      if (isSafeRelativeNextPath(locale, decoded)) safeNext = decoded;
+    } catch {
+      /* ignore */
+    }
+  }
 
   if (code) {
     const supabase = await createSupabaseServerClient();
@@ -53,6 +64,10 @@ export default async function AuthCallbackPage({
           },
         });
       }
+    }
+
+    if (safeNext) {
+      redirect(safeNext);
     }
 
     const dest = getPostSignupDestination(locale, effective);

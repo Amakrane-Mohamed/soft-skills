@@ -14,6 +14,8 @@ export type EnterpriseOfferGridCardProps = {
   createdAtLabel: string;
   published: boolean;
   isEn: boolean;
+  /** Up to three applicant preview faces (from API); empty slots use placeholders when there are applicants. */
+  applicantPreviewAvatarUrls?: string[];
   onView?: () => void;
   showViewButton?: boolean;
 };
@@ -31,15 +33,24 @@ function ArrowRightIcon() {
   );
 }
 
+function AvatarPlaceholder() {
+  return (
+    <span className="size-7 shrink-0 rounded-[777px] border border-white bg-gradient-to-br from-[#F9A8D4] to-[#BE185D]" />
+  );
+}
+
 export function EnterpriseOfferGridCard({
   title,
   candidatesCount,
   createdAtLabel,
   published,
   isEn,
+  applicantPreviewAvatarUrls = [],
   onView,
   showViewButton = true,
 }: EnterpriseOfferGridCardProps) {
+  const previewSlots = [0, 1, 2].map((i) => applicantPreviewAvatarUrls[i]?.trim() ?? "");
+
   return (
     <article className="flex h-[223px] w-full min-w-0 flex-col gap-3 rounded-2xl border border-[#F1F5F9] bg-white p-4">
       <span
@@ -50,16 +61,27 @@ export function EnterpriseOfferGridCard({
 
       <h3 className={`${urbanist.className} text-base font-bold leading-[160%] text-[#0F172A]`}>{title}</h3>
 
-      <div className="flex items-center gap-2">
-        <div className="flex -space-x-2">
-          <span className="size-7 rounded-[777px] border border-white bg-gradient-to-br from-[#F9A8D4] to-[#BE185D]" />
-          <span className="size-7 rounded-[777px] border border-white bg-gradient-to-br from-[#F9A8D4] to-[#BE185D]" />
-          <span className="size-7 rounded-[777px] border border-white bg-gradient-to-br from-[#F9A8D4] to-[#BE185D]" />
+      {candidatesCount > 0 ? (
+        <div className="flex items-center gap-2">
+          <div className="flex -space-x-2">
+            {previewSlots.map((url, idx) =>
+              url.length > 0 ? (
+                <img
+                  key={idx}
+                  src={url}
+                  alt=""
+                  className="size-7 shrink-0 rounded-[777px] border border-white object-cover"
+                />
+              ) : (
+                <AvatarPlaceholder key={idx} />
+              ),
+            )}
+          </div>
+          <span className={`${urbanist.className} text-base font-medium leading-[160%] text-[#64748B]`}>
+            + {candidatesCount} {isEn ? "applications" : "candidatures"}
+          </span>
         </div>
-        <span className={`${urbanist.className} text-base font-medium leading-[160%] text-[#64748B]`}>
-          +{candidatesCount} {isEn ? "applications" : "candidatures"}
-        </span>
-      </div>
+      ) : null}
 
       <p className={`${urbanist.className} text-base font-medium leading-[160%] text-[#64748B]`}>
         {isEn ? "publication date:" : "date de publication :"} {createdAtLabel}

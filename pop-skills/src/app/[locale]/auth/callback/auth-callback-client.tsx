@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
+import { isSafeRelativeNextPath } from "@/lib/auth/safe-redirect";
 import {
   getPostSignupDestination,
   parseSignupProfileQuery,
@@ -78,7 +79,18 @@ export function AuthCallbackClient({ locale }: { locale: Locale }) {
         }
       }
 
-      const dest = getPostSignupDestination(locale, effective);
+      const nextParam = params.get("next");
+      let safeNext: string | undefined;
+      if (nextParam) {
+        try {
+          const decoded = decodeURIComponent(nextParam);
+          if (isSafeRelativeNextPath(locale, decoded)) safeNext = decoded;
+        } catch {
+          /* ignore */
+        }
+      }
+
+      const dest = safeNext ?? getPostSignupDestination(locale, effective);
       router.replace(dest);
       router.refresh();
     })();

@@ -7,9 +7,9 @@ type AuthSplitLayoutProps = {
 
 export function AuthSplitLayout({ left, right }: AuthSplitLayoutProps) {
   return (
-    <main className="h-screen overflow-hidden bg-[#f3f5f7]">
-      <div className="grid h-full w-full grid-cols-1 lg:grid-cols-[507px_minmax(0,1fr)]">
-        <section className="relative hidden h-full overflow-hidden bg-[#1d4f76] lg:block">
+    <main className="h-screen overflow-hidden bg-[#F9FAFB]">
+      <div className="grid h-full w-full grid-cols-1 lg:grid-cols-[minmax(0,33%)_minmax(0,67%)]">
+        <section className="relative hidden h-full overflow-hidden bg-[#1A3E59] lg:block">
           <div
             className="absolute inset-0 bg-cover bg-center"
             style={{
@@ -20,12 +20,12 @@ export function AuthSplitLayout({ left, right }: AuthSplitLayoutProps) {
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(20, 65, 95, 0.82) 0%, rgba(41, 135, 197, 0.58) 100%)",
+                "linear-gradient(180deg, rgba(26, 62, 89, 0.88) 0%, rgba(26, 62, 89, 0.74) 100%)",
             }}
           />
           <div className="relative z-10 h-full text-white">{left}</div>
         </section>
-        <section className="flex h-full items-center justify-center overflow-hidden px-8 py-10 md:px-16 md:py-16">
+        <section className="flex h-full items-center justify-center overflow-hidden px-6 py-10 sm:px-10 md:px-14 md:py-14">
           {right}
         </section>
       </div>

@@ -1,0 +1,5 @@
+{
+  "questionCount": 50,
+  "idPrefix": "p_",
+  "textTemplate": "Question personnalité {index}"
+}

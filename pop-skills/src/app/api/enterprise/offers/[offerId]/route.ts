@@ -1,5 +1,32 @@
 import { NextResponse } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { companySnapshotFromUser } from "@/lib/enterprise/enterprise-offer-snapshot";
+import { triggerMatchCompute } from "@/lib/matching/trigger-match-compute";
+
+export async function GET(
+  _request: Request,
+  context: { params: Promise<{ offerId: string }> },
+) {
+  const { offerId } = await context.params;
+  const supabase = await createSupabaseServerClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
+  const { data, error } = await supabase
+    .from("enterprise_offers")
+    .select("*")
+    .eq("id", offerId)
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  if (!data) return NextResponse.json({ error: "Not found" }, { status: 404 });
+
+  return NextResponse.json({ offer: data });
+}
 
 export async function PATCH(
   request: Request,
@@ -13,7 +40,12 @@ export async function PATCH(
 
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-  const payload = (await request.json()) as Record<string, unknown>;
+  let payload: Record<string, unknown>;
+  try {
+    payload = (await request.json()) as Record<string, unknown>;
+  } catch {
+    return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
+  }
   const updates: Record<string, unknown> = { updated_at: new Date().toISOString() };
   if (typeof payload.title === "string") updates.title = payload.title;
   if (typeof payload.salary === "string") updates.salary = payload.salary;
@@ -32,6 +64,9 @@ export async function PATCH(
   if (typeof payload.maxDate === "string") updates.max_date = payload.maxDate || null;
   if (typeof payload.published === "boolean") updates.published = payload.published;
 
+  const snap = companySnapshotFromUser(user);
+  Object.assign(updates, snap);
+
   const { data, error } = await supabase
     .from("enterprise_offers")
     .update(updates)
@@ -41,6 +76,14 @@ export async function PATCH(
     .single();
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+
+  // Recompute scores when skills or published status changes
+  const skillsChanged = Array.isArray(payload.hardSkills) || Array.isArray(payload.softSkills);
+  const publishedChanged = typeof payload.published === "boolean";
+  if (skillsChanged || publishedChanged) {
+    triggerMatchCompute({ offer_id: offerId });
+  }
+
   return NextResponse.json({ offer: data });
 }
 

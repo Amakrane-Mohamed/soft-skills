@@ -12,6 +12,7 @@ import {
 import { COMPANY_JOURNEY_TOTAL_STEPS } from "@/lib/onboarding/company-journey-copy";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
 import { signupPrimaryButtonClass } from "@/lib/auth-ui";
+import { normalizeWebsiteUrl, urlErrorMessage, validateOptionalUrl } from "@/lib/url-validation";
 
 const urbanist = Urbanist({
   subsets: ["latin"],
@@ -39,6 +40,8 @@ const copy: Record<
     sizePh: string;
     website: string;
     websitePh: string;
+    websiteHint: string;
+    websiteInvalid: string;
     cancel: string;
     continue: string;
     saving: string;
@@ -64,7 +67,9 @@ const copy: Record<
     size: "Taille de l'entreprise",
     sizePh: "Choisir la taille",
     website: "Siteweb",
-    websitePh: "https://www.example.com",
+    websitePh: "www.exemple.com",
+    websiteHint: "Exemple : www.exemple.com",
+    websiteInvalid: "URL invalide. Exemple : www.exemple.com",
     cancel: "Annuler",
     continue: "Continuer",
     saving: "Enregistrement…",
@@ -104,7 +109,9 @@ const copy: Record<
     size: "Company size",
     sizePh: "Choose size",
     website: "Website",
-    websitePh: "https://www.example.com",
+    websitePh: "www.example.com",
+    websiteHint: "Example: www.example.com",
+    websiteInvalid: "Invalid URL. Example: www.example.com",
     cancel: "Cancel",
     continue: "Continue",
     saving: "Saving…",
@@ -155,14 +162,21 @@ export function CompanyOnboardingFlow({ locale, initialProfile }: Props) {
   const [phone] = useState(initialProfile.phone);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [websiteError, setWebsiteError] = useState<string | null>(null);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    setWebsiteError(null);
     const name = companyName.trim();
     const siretVal = siret.trim();
     if (!name || !siretVal || !industry || !size) {
       setError(t.errorRequired);
+      return;
+    }
+    const urlCheck = validateOptionalUrl(website);
+    if (!urlCheck.ok) {
+      setWebsiteError(urlErrorMessage(urlCheck, locale));
       return;
     }
     setSaving(true);
@@ -172,7 +186,7 @@ export function CompanyOnboardingFlow({ locale, initialProfile }: Props) {
       city: city.trim(),
       industry,
       size,
-      website: website.trim(),
+      website: urlCheck.normalized,
       cultureType: initialProfile.cultureType,
       hiringRoles: initialProfile.hiringRoles,
       hiringSoftSkills: initialProfile.hiringSoftSkills,
@@ -182,6 +196,7 @@ export function CompanyOnboardingFlow({ locale, initialProfile }: Props) {
       phone: phone.trim(),
       contactFullName: initialProfile.contactFullName,
       addressLine: initialProfile.addressLine,
+      logoUrl: initialProfile.logoUrl,
     };
     const { error: upErr } = await supabase.auth.updateUser({
       data: {
@@ -327,13 +342,37 @@ export function CompanyOnboardingFlow({ locale, initialProfile }: Props) {
               {t.website}
             </label>
             <input
-              type="url"
+              type="text"
+              inputMode="url"
               value={website}
-              onChange={(e) => setWebsite(e.target.value)}
+              onChange={(e) => {
+                setWebsite(e.target.value);
+                setWebsiteError(null);
+              }}
+              onBlur={() => {
+                const trimmed = website.trim();
+                if (!trimmed) {
+                  setWebsiteError(null);
+                  return;
+                }
+                const check = validateOptionalUrl(trimmed);
+                if (!check.ok) {
+                  setWebsiteError(urlErrorMessage(check, locale));
+                } else {
+                  setWebsite(normalizeWebsiteUrl(trimmed));
+                  setWebsiteError(null);
+                }
+              }}
               placeholder={t.websitePh}
               className={companyFieldClass}
               autoComplete="url"
             />
+            <p className="mt-1 text-xs text-[#64748B]">{t.websiteHint}</p>
+            {websiteError ? (
+              <p className="mt-1 text-xs text-red-600" role="alert">
+                {websiteError}
+              </p>
+            ) : null}
           </div>
         </div>
 

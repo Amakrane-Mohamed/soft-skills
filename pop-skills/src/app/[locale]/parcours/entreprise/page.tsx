@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Urbanist } from "next/font/google";
+import { ProfileAvatarCircle } from "@/components/ui/profile-avatar-circle";
 import { EnterpriseHomeClient } from "@/components/parcours/enterprise-home-client";
 import { EnterprisePendingValidationCard } from "@/components/parcours/enterprise-pending-validation-card";
 import { getEnterpriseContractStatus } from "@/lib/enterprise/contract-validation";
@@ -66,9 +67,13 @@ export default async function ParcoursEntreprisePage({
         }}
       >
         <div className="flex min-w-0 flex-1 items-center gap-4">
-          <div
-            className="size-20 shrink-0 rounded-full bg-white/20 ring-2 ring-white/30"
-            aria-hidden
+          <ProfileAvatarCircle
+            imageUrl={profile.logoUrl}
+            href={`/${locale}/parcours/entreprise/profil`}
+            ariaLabel={
+              locale === "en" ? "Add or change company logo" : "Ajouter ou modifier le logo"
+            }
+            placeholderClassName="bg-[#E2E8F0]/90 ring-2 ring-white/50 group-hover:bg-[#F1F5F9]"
           />
           <div className="min-w-0 flex-1">
             <h2 className="text-2xl font-bold leading-[134%] tracking-normal text-white">
@@ -133,7 +138,7 @@ export default async function ParcoursEntreprisePage({
 
         <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
           <Link
-            href={`/${locale}/onboarding/entreprise/info`}
+            href={`/${locale}/parcours/entreprise/profil`}
             className="inline-flex h-[34px] min-w-[89px] shrink-0 items-center justify-center gap-1.5 rounded-[888px] bg-[#FFFFFF26] px-[14px] text-center text-xs font-medium leading-[18px] tracking-normal text-white transition hover:bg-[#FFFFFF36]"
           >
             <svg width="11" height="11" viewBox="0 0 11 11" fill="none" className="shrink-0" aria-hidden>

@@ -22,7 +22,9 @@ import type {
   StudentOnboardingState,
   StudentStepKey,
 } from "@/lib/onboarding/types";
+import { DEFAULT_CV_INSIGHTS } from "@/lib/onboarding/cv-insights-default";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
+import { CatalogAutocomplete } from "@/components/ui/catalog-autocomplete";
 
 const urbanist = Urbanist({
   subsets: ["latin"],
@@ -116,58 +118,6 @@ function MacroStepIndicator({
   );
 }
 
-const DEFAULT_CV_INSIGHTS: CvInsights = {
-  technicalSkills: [
-    "Figma",
-    "Photoshop",
-    "HTML / CSS",
-    "User Testing",
-    "Adobe XD",
-    "Sketch",
-    "Motion Design",
-    "Design System",
-    "Illustrator",
-    "Prototypage",
-  ],
-  languages: [
-    { name: "Francais", level: "Natif", percent: 100 },
-    { name: "Anglais", level: "Courant (C1)", percent: 88 },
-    { name: "Espagnol", level: "Intermediaire (B1)", percent: 60 },
-  ],
-  experiences: [
-    {
-      title: "UX Designer Senior",
-      company: "Acme Corp",
-      location: "Paris",
-      period: "2022 - Present",
-      duration: "2 ans",
-      summary:
-        "Lead design sur plusieurs projets produits B2B. Mise en place du design system et animation de workshops utilisateurs avec les equipes produit.",
-      skills: ["Figma", "UX Research", "Design System", "Design Sprint"],
-    },
-    {
-      title: "Product Designer",
-      company: "TechFlow",
-      location: "Lyon",
-      period: "2020 - 2022",
-      duration: "2 ans",
-      summary:
-        "Conception d'interfaces pour produits SaaS en forte croissance. Collaboration etroite avec les equipes dev en mode agile.",
-      skills: ["Figma", "Prototypage", "User Testing", "Agile"],
-    },
-    {
-      title: "UI Designer Junior",
-      company: "Studio Creatif",
-      location: "Paris",
-      period: "2018 - 2020",
-      duration: "2 ans",
-      summary:
-        "Creation de maquettes et supports visuels pour un portefeuille de clients varies (retail, finance, sante).",
-      skills: ["Adobe XD", "Illustrator", "Branding"],
-    },
-  ],
-};
-
 type BackendQuestionRow = {
   id: string;
   order_index: number;
@@ -253,6 +203,8 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
   const [dialogExpSkills, setDialogExpSkills] = useState("");
   const [dialogError, setDialogError] = useState<string | null>(null);
   const [recommendedFormations, setRecommendedFormations] = useState<RecommendedFormation[]>([]);
+  const [catalogFormations, setCatalogFormations] = useState<RecommendedFormation[]>([]);
+  const [technicalSkillSuggestions, setTechnicalSkillSuggestions] = useState<string[]>([]);
   const [isLoadingFormations, setLoadingFormations] = useState(false);
   const [rdvViewMonth, setRdvViewMonth] = useState(
     () => new Date(new Date().getFullYear(), new Date().getMonth(), 1),
@@ -493,6 +445,64 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
 
   useEffect(() => {
     if (!isHydrated) return;
+    let cancelled = false;
+    async function loadCatalogFormations() {
+      try {
+        const res = await fetch("/api/catalog/formations");
+        if (!res.ok) return;
+        const data = (await res.json()) as {
+          formations?: Array<{
+            id: string;
+            title: string;
+            description: string;
+            image_url: string | null;
+          }>;
+        };
+        if (cancelled || !data.formations) return;
+        setCatalogFormations(
+          data.formations.map((f) => ({
+            id: f.id,
+            title: f.title,
+            description: f.description,
+            image_url: f.image_url,
+            score: 0.5,
+            reason: t.fallbackReason,
+          })),
+        );
+      } catch {
+        /* keep JSON fallback */
+      }
+    }
+    void loadCatalogFormations();
+    return () => {
+      cancelled = true;
+    };
+  }, [isHydrated, locale, t.fallbackReason]);
+
+  useEffect(() => {
+    if (!isHydrated) return;
+    if (step !== "competences") return;
+    let cancelled = false;
+    async function loadSkillCatalog() {
+      try {
+        const res = await fetch("/api/catalog/technical-skills");
+        if (!res.ok) return;
+        const data = (await res.json()) as { skills?: string[] };
+        if (!cancelled && Array.isArray(data.skills)) {
+          setTechnicalSkillSuggestions(data.skills);
+        }
+      } catch {
+        /* optional */
+      }
+    }
+    void loadSkillCatalog();
+    return () => {
+      cancelled = true;
+    };
+  }, [isHydrated, step]);
+
+  useEffect(() => {
+    if (!isHydrated) return;
     if (step !== "formations" || state.formationsPage === 0) return;
 
     let cancelled = false;
@@ -557,7 +567,7 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
       return state.competencesConfirmed;
     }
     if (step === "rdv") {
-      return Boolean(state.rdvDate && state.rdvTime && state.rdvPhone);
+      return Boolean(state.rdvDate);
     }
     return true;
   }, [
@@ -658,7 +668,17 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
     }
 
     if (step === "validation") {
-      updateState({ completedAt: new Date().toISOString() });
+      updateState({
+        completedAt: new Date().toISOString(),
+        currentPath: pathFor("preparation"),
+      });
+      router.push(`/${locale}${pathFor("preparation")}`);
+      return;
+    }
+
+    if (step === "preparation") {
+      router.push(`/${locale}/parcours/etudiant`);
+      return;
     }
 
     if (step === "personality-result") {
@@ -742,71 +762,116 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
     setCvUploadError(null);
     setUploadingCv(true);
     try {
+      // Server reads the session from request cookies (same source as the onboarding page).
+      // The browser Supabase client can miss the session while cookies are still valid.
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("locale", locale);
+
+      const headers = new Headers();
       const {
-        data: { user },
+        data: { user: uploadUser },
+        error: uploadUserError,
       } = await supabase.auth.getUser();
-      if (!user) {
+      if (uploadUserError || !uploadUser) {
         setCvUploadError(t.cvErrors.unauthenticated);
         return;
       }
 
-      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-      const path = `${user.id}/${Date.now()}-${safeName}`;
-      const { error } = await supabase.storage
-        .from("onboarding-cvs")
-        .upload(path, file, {
-          cacheControl: "3600",
-          upsert: false,
-          contentType: file.type || "application/octet-stream",
-        });
-
-      if (error) {
-        const bucketMissing =
-          error.message.toLowerCase().includes("bucket not found") ||
-          error.message.toLowerCase().includes("not found");
-        if (bucketMissing) {
-          updateState({
-            cvFilePath: `local-test/${safeName}`,
-            cvFileName: file.name,
-            cvPublicUrl: null,
-            cvInsights: DEFAULT_CV_INSIGHTS,
-          });
-          setCvUploadError(null);
-          return;
+      let {
+        data: { session },
+      } = await supabase.auth.getSession();
+      let accessToken = session?.access_token;
+      if (!accessToken) {
+        const { data: refreshed, error: refreshErr } = await supabase.auth.refreshSession();
+        if (!refreshErr) {
+          accessToken = refreshed.session?.access_token;
         }
-        setCvUploadError(error.message);
+      }
+      if (!accessToken) {
+        setCvUploadError(t.cvErrors.sessionMissing);
+        return;
+      }
+      headers.set("Authorization", `Bearer ${accessToken}`);
+
+      const res = await fetch("/api/onboarding/cv-extract", {
+        method: "POST",
+        credentials: "include",
+        headers,
+        body: formData,
+      });
+
+      let payload: unknown;
+      try {
+        payload = await res.json();
+      } catch {
+        setCvUploadError(t.cvErrors.extractFailed);
         return;
       }
 
-      const { data: publicData } = supabase.storage
-        .from("onboarding-cvs")
-        .getPublicUrl(path);
+      const body = payload as Record<string, unknown>;
+      const err =
+        typeof body.error === "string" ? body.error : null;
 
-      const { data: extracted, error: extractError } = await supabase.functions.invoke(
-        "extract-cv-profile",
-        {
-          body: {
-            cvPath: path,
-            cvPublicUrl: publicData.publicUrl,
-            locale,
-          },
-        },
-      );
-
-      if (extractError) {
-        setCvUploadError(extractError.message);
+      if (!res.ok) {
+        if (err === "EDGE_FUNCTION_UNAUTHORIZED") {
+          const reason =
+            typeof body.reason === "string" && body.reason.trim().length > 0
+              ? body.reason.trim()
+              : null;
+          setCvUploadError(
+            reason ? `${t.cvErrors.edgeExtractAuth} (${reason})` : t.cvErrors.edgeExtractAuth,
+          );
+        } else if (res.status === 401) {
+          setCvUploadError(t.cvErrors.unauthenticated);
+        } else if (err === "File too large") {
+          setCvUploadError(t.cvErrors.size);
+        } else if (err === "Unsupported file type") {
+          setCvUploadError(t.cvErrors.format);
+        } else {
+          setCvUploadError(err ?? t.cvErrors.extractFailed);
+        }
         return;
       }
 
-      const parsedInsights =
-        extracted && typeof extracted === "object" && "technicalSkills" in extracted
-          ? (extracted as CvInsights)
-          : DEFAULT_CV_INSIGHTS;
+      const cvFilePath = typeof body.cvFilePath === "string" ? body.cvFilePath : null;
+      const cvFileName = typeof body.cvFileName === "string" ? body.cvFileName : file.name;
+      const cvPublicUrl =
+        body.cvPublicUrl === null
+          ? null
+          : typeof body.cvPublicUrl === "string"
+            ? body.cvPublicUrl
+            : null;
+      const extracted = body.extracted;
+
+      if (!cvFilePath) {
+        setCvUploadError(t.cvErrors.extractFailed);
+        return;
+      }
+
+      let parsedInsights: CvInsights = DEFAULT_CV_INSIGHTS;
+      if (extracted && typeof extracted === "object" && "technicalSkills" in extracted) {
+        const ex = extracted as CvInsights & {
+          source?: unknown;
+          hint?: unknown;
+          openaiStatus?: unknown;
+        };
+        parsedInsights = {
+          technicalSkills: ex.technicalSkills,
+          languages: ex.languages,
+          experiences: ex.experiences,
+          ...(typeof ex.source === "string" ? { source: ex.source } : {}),
+          ...(typeof ex.hint === "string" ? { hint: ex.hint } : {}),
+          ...(typeof ex.openaiStatus === "number" && Number.isFinite(ex.openaiStatus)
+            ? { openaiStatus: ex.openaiStatus }
+            : {}),
+        };
+      }
 
       updateState({
-        cvFilePath: path,
-        cvFileName: file.name,
-        cvPublicUrl: publicData.publicUrl,
+        cvFilePath,
+        cvFileName,
+        cvPublicUrl,
         cvInsights: parsedInsights,
       });
     } finally {
@@ -841,7 +906,7 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
   function editTechnicalSkills() {
     const insights = state.cvInsights ?? DEFAULT_CV_INSIGHTS;
     setDialogMode("skill-edit");
-    setDialogSkillsCsv(insights.technicalSkills.join(", "));
+    setDialogSkillsCsv(insights.technicalSkills.join("\n"));
     setDialogError(null);
   }
 
@@ -909,7 +974,10 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
     }
 
     if (dialogMode === "skill-edit") {
-      const technicalSkills = dialogSkillsCsv.split(",").map((item) => item.trim()).filter(Boolean);
+      const technicalSkills = dialogSkillsCsv
+        .split(/[\n,]+/)
+        .map((item) => item.trim())
+        .filter(Boolean);
       if (!technicalSkills.length) return setDialogError(t.errors.skillsNonEmpty);
       updateState({ cvInsights: { ...insights, technicalSkills } });
       return resetDialog();
@@ -1551,11 +1619,27 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
 
     if (step === "competences" && state.competencesPage >= 2) {
       const insights = state.cvInsights ?? DEFAULT_CV_INSIGHTS;
+      const showSampleCvBanner = Boolean(insights.source?.startsWith("mock"));
       return (
         <div className={`${urbanist.className} mx-auto w-full max-w-[760px] rounded-3xl bg-white p-8 shadow-[0_0_1px_rgba(15,23,42,0.15),0_1px_2px_rgba(15,23,42,0.12),0_2px_4px_rgba(15,23,42,0.1)]`}>
           <h2 className="mb-6 text-center text-2xl font-bold leading-[134%] text-[#18181B]">
             {t.competencesReviewTitle}
           </h2>
+          {showSampleCvBanner ? (
+            <div className="mb-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-center text-sm leading-[150%] text-amber-950">
+              <p>{t.cvInsightsSampleBanner}</p>
+              {insights.source === "mock-no-openai-key" ? (
+                <p className="mt-2 text-xs leading-[150%]">{t.cvInsightsKeyLocationNote}</p>
+              ) : null}
+              {insights.source === "mock-openai-parse-fallback" ? (
+                <p className="mt-2 text-xs leading-[150%]">{t.cvInsightsOpenAiParseFallback}</p>
+              ) : insights.source?.startsWith("mock-openai") ? (
+                <p className="mt-2 text-xs leading-[150%]">
+                  {t.cvInsightsOpenAiFailed(String(insights.openaiStatus ?? "?"))}
+                </p>
+              ) : null}
+            </div>
+          ) : null}
           <div className="mx-auto grid w-full max-w-[680px] grid-cols-[280px_384px] gap-4">
             <div className="space-y-4">
               <div className="rounded-2xl border border-[#E2E8F0] p-3">
@@ -1772,17 +1856,19 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
             <div className="grid grid-cols-2 gap-4">
               {(recommendedFormations.length
                 ? recommendedFormations
-                : FORMATIONS.map((formation, index) => ({
-                    id: formation.id,
-                    title: formation.title,
-                    description: formation.description,
-                    image_url:
-                      index === 0
-                        ? "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1200&auto=format&fit=crop"
-                        : "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=1200&auto=format&fit=crop",
-                    score: 0.5,
-                    reason: t.fallbackReason,
-                  }))).map((formation) => {
+                : catalogFormations.length
+                  ? catalogFormations
+                  : FORMATIONS.map((formation, index) => ({
+                      id: formation.id,
+                      title: formation.title,
+                      description: formation.description,
+                      image_url:
+                        index === 0
+                          ? "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1200&auto=format&fit=crop"
+                          : "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=1200&auto=format&fit=crop",
+                      score: 0.5,
+                      reason: t.fallbackReason,
+                    }))).map((formation) => {
                 const active = formation.id === state.selectedFormationId;
                 return (
                   <button
@@ -1851,141 +1937,131 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
         setRdvViewMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() + delta, 1));
       };
 
-      const TIME_SLOTS = [
-        "09:00",
-        "09:30",
-        "10:00",
-        "10:30",
-        "11:00",
-        "11:30",
-        "14:00",
-        "14:30",
-        "15:00",
-        "15:30",
-        "16:00",
-        "16:30",
-      ];
-
       return (
         <div className={`${urbanist.className} w-full`}>
-          <div className="flex flex-col gap-8 overflow-hidden rounded-[28px] bg-white p-6 shadow-[0_0_1px_rgba(15,23,42,0.12),0_8px_24px_rgba(15,23,42,0.08)] md:flex-row md:gap-10 md:p-10">
-            <div className="flex flex-1 flex-col justify-between gap-8 border-[#E8EFF5] pb-4 md:border-r md:pr-10 md:pb-0">
+          <div className="mx-auto flex w-full max-w-[880px] flex-col gap-6 overflow-hidden rounded-[32px] bg-white p-6 shadow-[0_0_1px_rgba(15,23,42,0.12),0_8px_24px_rgba(15,23,42,0.08)] md:min-h-[672px] md:flex-row md:gap-0 md:p-10">
+            <div className="flex flex-1 flex-col justify-between gap-8 border-[#E8EFF5] md:max-w-[376px] md:border-r md:pr-6">
               <div>
-                <div className="mb-6">
+                <div className="mb-4">
                   <Image
-                    src="/assets/auth/logos/popskilllogo.svg"
+                    src="/logos/logo_pop_skill_2.png"
                     alt="PopSkills"
-                    width={120}
-                    height={32}
-                    className="h-8 w-auto"
+                    width={171}
+                    height={42}
+                    className="h-[42px] w-auto"
                   />
                 </div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#64748B]">
+                <p className="text-base font-bold leading-6 text-[#1A1A1A99]">
                   {t.rdvBrandLabel}
                 </p>
-                <h2 className="mt-2 text-2xl font-bold leading-tight text-[#0F172A]">{t.rdvFormTitle}</h2>
-                <div className="mt-6 space-y-3">
-                  <div className="flex items-center gap-2 text-sm text-[#334155]">
-                    <svg
-                      className="size-4 shrink-0 text-[#14415F]"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      aria-hidden
-                    >
-                      <circle cx="12" cy="12" r="9" />
-                      <path d="M12 7v5l3 2" strokeLinecap="round" />
+                <h2 className="mt-1 text-[28px] font-bold leading-[1.5] text-[#1A1A1A]">{t.rdvFormTitle}</h2>
+                <div className="mt-5 space-y-3 text-base font-bold leading-6 text-[#1A1A1A]">
+                  <div className="flex items-center gap-2.5">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
+                      <path
+                        d="M1 10C1 12.3869 1.94821 14.6761 3.63604 16.364C5.32387 18.0518 7.61305 19 10 19C12.3869 19 14.6761 18.0518 16.364 16.364C18.0518 14.6761 19 12.3869 19 10C19 7.61305 18.0518 5.32387 16.364 3.63604C14.6761 1.94821 12.3869 1 10 1C7.61305 1 5.32387 1.94821 3.63604 3.63604C1.94821 5.32387 1 7.61305 1 10Z"
+                        stroke="#1A1A1A"
+                        strokeOpacity="0.61"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                      <path
+                        d="M10 6.53796V9.99996L13.518 14.104"
+                        stroke="#1A1A1A"
+                        strokeOpacity="0.61"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
                     </svg>
                     <span>{t.rdvDuration}</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm text-[#334155]">
-                    <svg
-                      className="size-4 shrink-0 text-[#14415F]"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      aria-hidden
-                    >
-                      <rect x="2" y="7" width="15" height="10" rx="2" />
-                      <path d="M17 11l5-3v8l-5-3" strokeLinecap="round" strokeLinejoin="round" />
+                  <div className="flex items-center gap-2.5">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
+                      <path
+                        d="M12.4319 18.3016C13.2822 18.8447 14.2924 19.0813 15.2955 18.9722C16.2985 18.863 17.2342 18.4148 17.9479 17.7016L18.5679 17.0816C18.8443 16.8049 18.9995 16.4297 18.9995 16.0386C18.9995 15.6475 18.8443 15.2724 18.5679 14.9956L15.9679 12.3956C15.6908 12.1191 15.3153 11.9638 14.9239 11.9638C14.5324 11.9638 14.157 12.1191 13.8799 12.3956C13.6031 12.672 13.228 12.8272 12.8369 12.8272C12.4458 12.8272 12.0706 12.672 11.7939 12.3956L7.61189 8.21362C7.33551 7.93687 7.18027 7.56174 7.18027 7.17062C7.18027 6.7795 7.33551 6.40437 7.61189 6.12762C7.8884 5.85053 8.04369 5.47507 8.04369 5.08362C8.04369 4.69217 7.8884 4.31671 7.61189 4.03962L4.99989 1.43162C4.72315 1.15524 4.34802 1 3.95689 1C3.56577 1 3.19064 1.15524 2.91389 1.43162L2.29389 2.05162C1.58036 2.76509 1.13191 3.70087 1.0228 4.70399C0.913684 5.70712 1.15045 6.71742 1.69389 7.56762C4.5542 11.7991 8.19934 15.4429 12.4319 18.3016Z"
+                        stroke="#1A1A1A"
+                        strokeOpacity="0.61"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
                     </svg>
                     <span>{t.rdvVisio}</span>
                   </div>
                 </div>
-                <p className="mt-6 text-sm leading-relaxed text-[#475569]">{t.rdvDescription}</p>
+                <p className="mt-6 max-w-[284px] text-base font-normal leading-6 text-[#1A1A1A]">{t.rdvDescription}</p>
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#F1F5F9] pt-4 text-xs">
-                <button type="button" className="text-[#0284C7] hover:underline">
+              <div className="flex items-center justify-between gap-4 pt-6 text-sm leading-6">
+                <button type="button" className="text-[#0069FF] hover:underline">
                   {t.rdvCookieSettings}
                 </button>
-                <button type="button" className="text-[#0284C7] hover:underline">
+                <button type="button" className="text-[#1A1A1A] hover:underline">
                   {t.rdvReportAbuse}
                 </button>
               </div>
             </div>
 
-            <div className="flex flex-1 flex-col gap-5">
-              <h3 className="text-lg font-bold text-[#0F172A]">{t.rdvScheduleTitle}</h3>
+            <div className="flex flex-1 flex-col gap-6 md:pl-6">
+              <h3 className="text-xl font-bold leading-[1.5] text-[#1A1A1A]">{t.rdvScheduleTitle}</h3>
 
               <div className="flex items-center justify-between gap-2">
                 <button
                   type="button"
                   onClick={() => shiftMonth(-1)}
-                  className="inline-flex size-9 items-center justify-center rounded-full text-[#14415F] hover:bg-[#F1F5F9]"
+                  className="inline-flex h-[38px] w-[38px] items-center justify-center rounded-full text-[#1A1A1A9C] transition hover:bg-[#0069FF14]"
                   aria-label={locale === "fr" ? "Mois précédent" : "Previous month"}
                 >
-                  <svg width="8" height="14" viewBox="0 0 8 14" fill="none" aria-hidden>
+                  <svg width="8" height="13" viewBox="0 0 8 13" fill="none" aria-hidden>
                     <path
-                      d="M7 1L1 7l6 6"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
+                      fillRule="evenodd"
+                      clipRule="evenodd"
+                      d="M7.2306 12.2441C7.5898 11.9029 7.5898 11.3498 7.2306 11.0086L2.22062 6.25L7.2306 1.49141C7.5898 1.15023 7.5898 0.597065 7.2306 0.255885C6.8714 -0.085295 6.289 -0.085295 5.9298 0.255885L0.269408 5.63223C-0.0898025 5.97341 -0.0898025 6.5266 0.269408 6.86779L5.9298 12.2441C6.289 12.5853 6.8714 12.5853 7.2306 12.2441Z"
+                      fill="#1A1A1A"
+                      fillOpacity="0.61"
                     />
                   </svg>
                 </button>
-                <span className="min-w-0 flex-1 text-center text-base font-semibold capitalize text-[#0F172A]">
+                <span className="min-w-0 flex-1 text-center text-base font-normal capitalize leading-6 text-[#1A1A1A]">
                   {monthLabel}
                 </span>
                 <button
                   type="button"
                   onClick={() => shiftMonth(1)}
-                  className="inline-flex size-9 items-center justify-center rounded-full text-[#14415F] hover:bg-[#F1F5F9]"
+                  className="inline-flex h-[38px] w-[38px] items-center justify-center rounded-full bg-[#0069FF14] text-[#0069FF] transition hover:bg-[#0069FF1F]"
                   aria-label={locale === "fr" ? "Mois suivant" : "Next month"}
                 >
-                  <svg width="8" height="14" viewBox="0 0 8 14" fill="none" aria-hidden>
+                  <svg width="8" height="13" viewBox="0 0 8 13" fill="none" aria-hidden>
                     <path
-                      d="M1 1l6 6-6 6"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
+                      fillRule="evenodd"
+                      clipRule="evenodd"
+                      d="M0.269408 12.2441C-0.0898025 11.9029 -0.0898025 11.3498 0.269408 11.0086L5.2794 6.25L0.269408 1.49141C-0.0898025 1.15023 -0.0898025 0.597065 0.269408 0.255885C0.628618 -0.085295 1.21101 -0.085295 1.57022 0.255885L7.2306 5.63223C7.5898 5.97341 7.5898 6.5266 7.2306 6.86779L1.57022 12.2441C1.21101 12.5853 0.628618 12.5853 0.269408 12.2441Z"
+                      fill="#0069FF"
                     />
                   </svg>
                 </button>
               </div>
 
-              <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold uppercase tracking-wide text-[#94A3B8]">
+              <div className="grid grid-cols-7 gap-y-3 text-center text-xs font-normal uppercase leading-3 text-[#1A1A1A99]">
                 {t.rdvWeekdays.map((d) => (
                   <span key={d}>{d}</span>
                 ))}
               </div>
 
-              <div className="grid grid-cols-7 gap-1.5">
+              <div className="grid grid-cols-7 gap-y-2">
                 {cells.map((cell, idx) =>
                   cell === null ? (
-                    <span key={`empty-${idx}`} className="aspect-square min-h-[2rem]" />
+                    <span key={`empty-${idx}`} className="h-11 w-11" />
                   ) : (
                     <button
                       key={cell}
                       type="button"
                       onClick={() => selectDay(cell)}
-                      className={`flex aspect-square min-h-[2rem] items-center justify-center rounded-full text-sm font-medium transition ${
+                      className={`flex h-11 w-11 items-center justify-center justify-self-center rounded-full text-base leading-6 transition ${
                         isSelectedDay(cell)
-                          ? "bg-[#14415F] text-white shadow-sm"
-                          : "text-[#334155] hover:bg-[#E0F2FE]"
+                          ? "bg-[#0060E6] font-bold text-white"
+                          : "font-normal text-[#1A1A1A99] hover:bg-[#0069FF14]"
                       }`}
                     >
                       {cell}
@@ -1994,66 +2070,25 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
                 )}
               </div>
 
-              <label className="flex flex-col gap-1.5 text-sm text-[#334155]">
-                <span className="flex items-center gap-2 font-medium text-[#0F172A]">
-                  <svg
-                    className="size-4 text-[#14415F]"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    aria-hidden
-                  >
-                    <circle cx="12" cy="12" r="10" />
-                    <path d="M2 12h20M12 2a15 15 0 0 1 0 20" />
+              <label className="mt-auto flex flex-col gap-1.5">
+                <span className="text-base font-bold leading-6 text-[#1A1A1A]">{t.rdvTimezoneLabel}</span>
+                <div className="inline-flex items-center gap-2 text-sm font-normal leading-6 text-[#1A1A1A]">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
+                    <path
+                      d="M7 0C6.03385 0 5.12695 0.182292 4.2793 0.546875C3.42253 0.911458 2.67741 1.41048 2.04395 2.04395C1.41048 2.67741 0.911458 3.42253 0.546875 4.2793C0.182292 5.12695 0 6.03385 0 7C0 7.96615 0.182292 8.87305 0.546875 9.7207C0.911458 10.5775 1.41048 11.3226 2.04395 11.9561C2.67741 12.5895 3.42253 13.0885 4.2793 13.4531C5.12695 13.8177 6.03385 14 7 14C7.96615 14 8.87305 13.8177 9.7207 13.4531C10.5775 13.0885 11.3226 12.5895 11.9561 11.9561C12.5895 11.3226 13.0885 10.5775 13.4531 9.7207C13.8177 8.87305 14 7.96615 14 7C14 6.03385 13.8177 5.12695 13.4531 4.2793C13.0885 3.42253 12.5895 2.67741 11.9561 2.04395C11.3226 1.41048 10.5775 0.911458 9.7207 0.546875C8.87305 0.182292 7.96615 0 7 0ZM6.30273 12.5508C5.61003 12.4688 4.96745 12.2637 4.375 11.9355C3.77344 11.6165 3.25391 11.2109 2.81641 10.7188C2.37891 10.2266 2.03255 9.66146 1.77734 9.02344C1.52214 8.38542 1.39453 7.71094 1.39453 7C1.39453 6.78125 1.4082 6.56706 1.43555 6.35742C1.46289 6.14779 1.49935 5.94271 1.54492 5.74219L4.89453 9.10547V9.80273C4.89453 10.1855 5.03125 10.5137 5.30469 10.7871C5.57812 11.0605 5.91081 11.1973 6.30273 11.1973V12.5508ZM11.1289 10.7734C11.0378 10.4909 10.8714 10.2585 10.6299 10.0762C10.3883 9.89388 10.1126 9.80273 9.80273 9.80273H9.10547V7.69727C9.10547 7.50586 9.03711 7.3418 8.90039 7.20508C8.76367 7.06836 8.59505 7 8.39453 7H4.19727V5.60547H5.60547C5.79688 5.60547 5.96094 5.53711 6.09766 5.40039C6.23438 5.26367 6.30273 5.09505 6.30273 4.89453V3.5H7.69727C8.08919 3.5 8.42188 3.36328 8.69531 3.08984C8.96875 2.81641 9.10547 2.48828 9.10547 2.10547V1.80469C9.61589 2.01432 10.0853 2.29232 10.5137 2.63867C10.9421 2.98503 11.3112 3.38379 11.6211 3.83496C11.931 4.28613 12.1725 4.7806 12.3457 5.31836C12.5189 5.847 12.6055 6.40755 12.6055 7C12.6055 7.72917 12.4733 8.41732 12.209 9.06445C11.9447 9.71159 11.5846 10.2812 11.1289 10.7734Z"
+                      fill="#1A1A1A"
+                    />
                   </svg>
-                  {t.rdvTimezoneLabel}
-                </span>
-                <select
-                  className="h-11 w-full rounded-xl border border-[#CBD5E1] bg-white px-3 text-sm text-[#0F172A]"
-                  defaultValue="Europe/Paris"
-                >
-                  <option value="Europe/Paris">Europe/Paris (CET)</option>
-                  <option value="Europe/London">Europe/London (GMT)</option>
-                  <option value="UTC">UTC</option>
-                </select>
-              </label>
-
-              <div>
-                <p className="mb-2 text-xs font-medium text-[#64748B]">
-                  {locale === "fr" ? "Créneaux" : "Time slots"}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {TIME_SLOTS.map((slot) => (
-                    <button
-                      key={slot}
-                      type="button"
-                      onClick={() => updateState({ rdvTime: slot })}
-                      className={`rounded-full border px-3 py-1.5 text-sm font-medium transition ${
-                        state.rdvTime === slot
-                          ? "border-[#14415F] bg-[#14415F] text-white"
-                          : "border-[#CBD5E1] bg-white text-[#334155] hover:border-[#94A3B8]"
-                      }`}
-                    >
-                      {slot}
-                    </button>
-                  ))}
+                  <span>{locale === "fr" ? "Heure d'Europe centrale (20h11)" : "Central European Time (20:11)"}</span>
+                  <svg width="8" height="8" viewBox="0 0 8 8" fill="none" aria-hidden>
+                    <path d="M4 5.77783L8 2.22228H0L4 5.77783Z" fill="#1A1A1A" />
+                  </svg>
                 </div>
-              </div>
-
-              <label className="flex flex-col gap-1.5">
-                <span className="text-sm font-medium text-[#0F172A]">{t.rdvPhoneLabel}</span>
-                <input
-                  value={state.rdvPhone}
-                  onChange={(event) => updateState({ rdvPhone: event.target.value })}
-                  placeholder={t.rdvPhonePlaceholder}
-                  className="h-11 rounded-xl border border-[#CBD5E1] px-3 text-sm text-[#0F172A] outline-none ring-[#14415F] focus:ring-2"
-                />
               </label>
 
               <button
                 type="button"
-                className="self-start rounded-full border border-[#CBD5E1] bg-white px-4 py-2 text-sm font-medium text-[#475569] hover:bg-[#F8FAFC]"
+                className="inline-flex w-fit items-center justify-center rounded-full border border-[#1A1A1A] px-4 py-3 text-sm font-normal leading-[1.5] text-[#1A1A1A] transition hover:bg-[#F8FAFC]"
               >
                 {t.rdvTroubleshoot}
               </button>
@@ -2064,33 +2099,229 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
     }
 
     if (step === "validation") {
-      const selectedFormation = FORMATIONS.find((item) => item.id === state.selectedFormationId);
+      const selectedFormation =
+        recommendedFormations.find((item) => item.id === state.selectedFormationId) ??
+        catalogFormations.find((item) => item.id === state.selectedFormationId) ??
+        FORMATIONS.find((item) => item.id === state.selectedFormationId);
+      const formattedRdvDate = state.rdvDate
+        ? new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "fr-FR", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+          }).format(new Date(state.rdvDate))
+        : locale === "fr"
+          ? "Jeudi 26 Fevrier, 2026"
+          : "Thursday 26 February, 2026";
+      const statusLabel = locale === "fr" ? "Confirme" : "Confirmed";
       return (
-        <div className="space-y-4">
-          <h2 className="text-3xl font-bold text-[#0F172A]">{t.recapTitle}</h2>
-          <div className="rounded-2xl border border-[#E2E8F0] p-4 text-sm text-[#334155]">
-            <p className="font-semibold text-[#0F172A]">{t.recapPhone}</p>
-            <p>
-              {state.rdvDate ?? "--"} {t.atTime} {state.rdvTime ?? "--"}
+        <div className="mx-auto flex w-full max-w-[560px] flex-col gap-3.5 rounded-[24px] bg-white p-5 shadow-[0_0_1px_rgba(15,23,42,0.12),0_8px_24px_rgba(15,23,42,0.08)]">
+          <div className="space-y-1">
+            <p className="text-[10px] font-semibold uppercase leading-[1.34] tracking-[0.06em] text-[#236EA0]">
+              Validation
             </p>
-            <p>{state.rdvPhone || "--"}</p>
+            <h2 className="text-xl font-bold leading-[1.2] text-[#18181B]">{t.recapTitle}</h2>
+            <p className="text-[13px] leading-5 text-[#52525B]">
+              {locale === "fr"
+                ? "Verifiez vos informations avant de finaliser votre inscription."
+                : "Review your information before finalizing your registration."}
+            </p>
           </div>
-          <div className="rounded-2xl border border-[#E2E8F0] p-4 text-sm text-[#334155]">
-            <p className="font-semibold text-[#0F172A]">{t.recapFormation}</p>
-            <p>{selectedFormation?.title ?? "--"}</p>
+
+          <div className="rounded-[18px] bg-[#F8FAFC] p-3.5">
+            <div className="flex items-start justify-between gap-3">
+              <p className="text-[13px] font-semibold leading-5 text-[#18181B]">{t.recapPhone}</p>
+              <span className="inline-flex items-center gap-1 rounded-xl bg-[#17C96426] px-2 py-0.5 text-[10px] font-medium leading-[1.2] text-[#17C964]">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden>
+                  <path
+                    fillRule="evenodd"
+                    clipRule="evenodd"
+                    d="M10.125 6C10.125 8.27817 8.27817 10.125 6 10.125C3.72182 10.125 1.875 8.27817 1.875 6C1.875 3.72182 3.72182 1.875 6 1.875C8.27817 1.875 10.125 3.72182 10.125 6ZM11.25 6C11.25 8.89949 8.89949 11.25 6 11.25C3.1005 11.25 0.75 8.89949 0.75 6C0.75 3.1005 3.1005 0.75 6 0.75C8.89949 0.75 11.25 3.1005 11.25 6ZM8.325 4.8375C8.51139 4.58897 8.46102 4.23639 8.2125 4.05C7.96397 3.8636 7.61139 3.91397 7.425 4.1625L5.56414 6.64364L4.52275 5.60225C4.30308 5.38258 3.94692 5.38258 3.72725 5.60225C3.50758 5.82192 3.50758 6.17807 3.72725 6.39774L5.22725 7.89774C5.34255 8.01305 5.50222 8.07264 5.66487 8.06108C5.82753 8.04952 5.97716 7.96795 6.075 7.8375L8.325 4.8375Z"
+                    fill="#17C964"
+                  />
+                </svg>
+                {statusLabel}
+              </span>
+            </div>
+            <div className="mt-3 grid gap-2.5 sm:grid-cols-[1.4fr_0.7fr_1fr]">
+              <div>
+                <p className="text-[8px] font-semibold uppercase tracking-[0.06em] text-[#64748B]">Date</p>
+                <p className="mt-0.5 text-[11px] font-medium leading-4 text-[#18181B]">{formattedRdvDate}</p>
+              </div>
+              <div>
+                <p className="text-[8px] font-semibold uppercase tracking-[0.06em] text-[#64748B]">Heure</p>
+                <p className="mt-0.5 text-[11px] font-medium leading-4 text-[#18181B]">{state.rdvTime || "10:00"}</p>
+              </div>
+              <div>
+                <p className="text-[8px] font-semibold uppercase tracking-[0.06em] text-[#64748B]">Telephone</p>
+                <p className="mt-0.5 text-[11px] font-medium leading-4 text-[#18181B]">{state.rdvPhone || "+33 4 47 78 89 99"}</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              className="mt-3 inline-flex h-6 items-center gap-1 rounded-full border border-[#DEDEE0] px-2 text-[11px] font-medium leading-4 text-[#18181B]"
+            >
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
+                <path
+                  fillRule="evenodd"
+                  clipRule="evenodd"
+                  d="M8.73572 2.33325C9.8888 2.33325 10.8232 3.26765 10.8232 4.42075C10.8232 4.57883 10.7604 4.73044 10.6486 4.84224L10.3403 5.15057L9.19044 6.3004L9.19027 6.30058L6.23954 9.25131C5.99522 9.49563 5.68405 9.66193 5.34518 9.7297L3.80613 10.0375C3.39798 10.1191 3.03806 9.75916 3.11969 9.351L3.42746 7.81196C3.49524 7.47308 3.66154 7.16191 3.90585 6.9176L6.85658 3.96687L6.85692 3.96653L8.31527 2.50818C8.42707 2.39636 8.57868 2.33325 8.73572 2.33325ZM7.38877 4.67137L4.50626 7.55387C4.3841 7.67603 4.30083 7.83126 4.26695 8.00096L4.04498 9.11083L5.15485 8.88886C5.30298 8.85924 5.44065 8.79193 5.55456 8.69299C5.57084 8.67892 5.58666 8.66415 5.60191 8.6489L8.48442 5.76639C8.43154 5.18187 7.97329 4.72399 7.38877 4.67137ZM9.20774 5.06286C8.99577 4.56871 8.59966 4.17257 8.1054 3.96078L8.85538 3.21081C9.43991 3.26344 9.89835 3.72132 9.95122 4.30584L9.20774 5.06286Z"
+                  fill="#18181B"
+                />
+              </svg>
+              {locale === "fr" ? "Modifier" : "Edit"}
+            </button>
           </div>
-          <div className="rounded-2xl border border-[#E2E8F0] p-4 text-sm text-[#334155]">
-            <p className="font-semibold text-[#0F172A]">{t.recapSkills}</p>
-            <p>{state.competences.join(", ") || "--"}</p>
+
+          <div className="rounded-[18px] bg-[#F8FAFC] p-3.5">
+            <div className="flex items-start justify-between gap-3">
+              <p className="text-[13px] font-semibold leading-5 text-[#18181B]">{t.recapFormation}</p>
+              <span className="inline-flex items-center gap-1 rounded-xl bg-[#17C96426] px-2 py-0.5 text-[10px] font-medium leading-[1.2] text-[#17C964]">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden>
+                  <path
+                    fillRule="evenodd"
+                    clipRule="evenodd"
+                    d="M10.125 6C10.125 8.27817 8.27817 10.125 6 10.125C3.72182 10.125 1.875 8.27817 1.875 6C1.875 3.72182 3.72182 1.875 6 1.875C8.27817 1.875 10.125 3.72182 10.125 6ZM11.25 6C11.25 8.89949 8.89949 11.25 6 11.25C3.1005 11.25 0.75 8.89949 0.75 6C0.75 3.1005 3.1005 0.75 6 0.75C8.89949 0.75 11.25 3.1005 11.25 6ZM8.325 4.8375C8.51139 4.58897 8.46102 4.23639 8.2125 4.05C7.96397 3.8636 7.61139 3.91397 7.425 4.1625L5.56414 6.64364L4.52275 5.60225C4.30308 5.38258 3.94692 5.38258 3.72725 5.60225C3.50758 5.82192 3.50758 6.17807 3.72725 6.39774L5.22725 7.89774C5.34255 8.01305 5.50222 8.07264 5.66487 8.06108C5.82753 8.04952 5.97716 7.96795 6.075 7.8375L8.325 4.8375Z"
+                    fill="#17C964"
+                  />
+                </svg>
+                {statusLabel}
+              </span>
+            </div>
+            <div className="mt-3 flex items-center gap-2.5">
+              <div className="h-8 w-8 shrink-0 overflow-hidden rounded-lg bg-[linear-gradient(135deg,#D7E9F6_0%,#A7C8E0_100%)]" />
+              <div className="min-w-0">
+                <p className="text-[11px] font-semibold leading-4 text-[#18181B]">{selectedFormation?.title ?? "--"}</p>
+                <p className="mt-0.5 text-[10px] leading-4 text-[#64748B]">{selectedFormation?.description ?? "--"}</p>
+                {selectedFormation &&
+                "price" in selectedFormation &&
+                typeof selectedFormation.price === "string" &&
+                selectedFormation.price ? (
+                  <p className="mt-0.5 text-[13px] font-bold leading-4 text-[#18181B]">{selectedFormation.price}</p>
+                ) : null}
+              </div>
+            </div>
+          </div>
+
+          <div className="rounded-[18px] bg-[#F8FAFC] p-3.5">
+            <div className="flex items-start justify-between gap-3">
+              <p className="text-[13px] font-semibold leading-5 text-[#18181B]">
+                {locale === "fr" ? "Informations entreprise" : "Company information"}
+              </p>
+              <span className="inline-flex items-center gap-1 rounded-xl bg-[#17C96426] px-2 py-0.5 text-[10px] font-medium leading-[1.2] text-[#17C964]">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden>
+                  <path
+                    fillRule="evenodd"
+                    clipRule="evenodd"
+                    d="M10.125 6C10.125 8.27817 8.27817 10.125 6 10.125C3.72182 10.125 1.875 8.27817 1.875 6C1.875 3.72182 3.72182 1.875 6 1.875C8.27817 1.875 10.125 3.72182 10.125 6ZM11.25 6C11.25 8.89949 8.89949 11.25 6 11.25C3.1005 11.25 0.75 8.89949 0.75 6C0.75 3.1005 3.1005 0.75 6 0.75C8.89949 0.75 11.25 3.1005 11.25 6ZM8.325 4.8375C8.51139 4.58897 8.46102 4.23639 8.2125 4.05C7.96397 3.8636 7.61139 3.91397 7.425 4.1625L5.56414 6.64364L4.52275 5.60225C4.30308 5.38258 3.94692 5.38258 3.72725 5.60225C3.50758 5.82192 3.50758 6.17807 3.72725 6.39774L5.22725 7.89774C5.34255 8.01305 5.50222 8.07264 5.66487 8.06108C5.82753 8.04952 5.97716 7.96795 6.075 7.8375L8.325 4.8375Z"
+                    fill="#17C964"
+                  />
+                </svg>
+                {statusLabel}
+              </span>
+            </div>
+            <div className="mt-3 grid gap-x-4 gap-y-2 sm:grid-cols-2">
+              <div>
+                <p className="text-[8px] font-semibold uppercase tracking-[0.06em] text-[#64748B]">
+                  {locale === "fr" ? "Nom de l'entreprise" : "Company name"}
+                </p>
+                <p className="mt-0.5 text-[11px] font-medium leading-4 text-[#18181B]">PopSkills SAS</p>
+              </div>
+              <div>
+                <p className="text-[8px] font-semibold uppercase tracking-[0.06em] text-[#64748B]">Numero de SIRET</p>
+                <p className="mt-0.5 text-[11px] font-medium leading-4 text-[#18181B]">123 456 789 00012</p>
+              </div>
+              <div>
+                <p className="text-[8px] font-semibold uppercase tracking-[0.06em] text-[#64748B]">Telephone</p>
+                <p className="mt-0.5 text-[11px] font-medium leading-4 text-[#18181B]">+33 1 23 45 67 89</p>
+              </div>
+              <div>
+                <p className="text-[8px] font-semibold uppercase tracking-[0.06em] text-[#64748B]">Email</p>
+                <p className="mt-0.5 text-[11px] font-medium leading-4 text-[#18181B]">contact@popskills.fr</p>
+              </div>
+              <div>
+                <p className="text-[8px] font-semibold uppercase tracking-[0.06em] text-[#64748B]">
+                  {locale === "fr" ? "Secteur d'activite" : "Industry"}
+                </p>
+                <p className="mt-0.5 text-[11px] font-medium leading-4 text-[#18181B]">EdTech / Formation</p>
+              </div>
+              <div>
+                <p className="text-[8px] font-semibold uppercase tracking-[0.06em] text-[#64748B]">Adresse</p>
+                <p className="mt-0.5 text-[11px] font-medium leading-4 text-[#18181B]">12 Rue de la Paix, Paris</p>
+              </div>
+            </div>
           </div>
         </div>
       );
     }
 
     return (
-      <div className="space-y-3">
-        <h2 className="text-3xl font-bold text-[#0F172A]">{t.preparationTitle}</h2>
-        <p className="text-[#475569]">{t.preparationBody}</p>
+      <div className="mx-auto flex w-full max-w-[470px] flex-col items-center gap-6 rounded-[32px] bg-white p-10 text-center shadow-[0_0_1px_rgba(15,23,42,0.12),0_8px_24px_rgba(15,23,42,0.08)]">
+        <span className="inline-flex rounded-full bg-[#FF30B414] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.06em] text-[#FF30B4]">
+          {locale === "fr" ? "Etape 6/6" : "Step 6/6"}
+        </span>
+        <div className="space-y-2">
+          <h2 className="text-2xl font-bold leading-[1.34] text-[#18181B]">{t.preparationTitle}</h2>
+          <p className="text-base leading-6 text-[#71717A]">
+            {locale === "fr" ? "Nous configurons tout pour vous..." : "We are setting everything up for you..."}
+          </p>
+        </div>
+        <div className="w-full rounded-[24px] bg-[#F8FAFC] p-6 text-left">
+          <div className="space-y-4">
+            {[
+              locale === "fr" ? "Profil verifie" : "Profile verified",
+              locale === "fr" ? "Competences analysees" : "Skills analyzed",
+              locale === "fr" ? "Formation confirmee" : "Training confirmed",
+              locale === "fr" ? "RDV planifie" : "Appointment scheduled",
+            ].map((label, index) => {
+              const active = index < 3;
+              return (
+                <div key={label} className="flex items-center gap-3">
+                  <span
+                    className={`inline-flex size-7 items-center justify-center rounded-full ${
+                      active ? "bg-[#17C964]" : "bg-[#D9EEF8]"
+                    }`}
+                  >
+                    {active ? (
+                      <svg width="9" height="7" viewBox="0 0 9 7" fill="none" aria-hidden>
+                        <path
+                          d="M0.857178 3.42859L3.42861 6.00002L7.71432 0.857162"
+                          stroke="white"
+                          strokeWidth="1.71429"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    ) : (
+                      <span className="size-2 rounded-full bg-white/90" />
+                    )}
+                  </span>
+                  <span className="text-base leading-6 text-[#18181B]">{label}</span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+        <div className="h-[3px] w-full overflow-hidden rounded-full bg-[#D7E9F5]">
+          <div
+            className="h-full w-full rounded-full"
+            style={{
+              background: "linear-gradient(90deg, #14415E 0%, #1A6FA3 50%, #4AB2E6 100%)",
+              backgroundSize: "200% 100%",
+              animation: "progressFlow 2.2s linear infinite",
+            }}
+          />
+        </div>
+        <style jsx>{`
+          @keyframes progressFlow {
+            0% {
+              background-position: 0% 50%;
+            }
+            100% {
+              background-position: 200% 50%;
+            }
+          }
+        `}</style>
       </div>
     );
   }
@@ -2169,13 +2400,13 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
         ) : null}
         {step === "popskills" && state.popskillsThemeIndex > 0 ? (
           <div className="h-[55px] w-full bg-white px-8">
-            <div className="mx-auto flex h-full w-full max-w-[1440px] items-center gap-4">
+            <div className="mx-auto flex h-full w-full max-w-[1440px] items-center justify-center gap-4">
               {popskillsThemeLabels.map((label, index) => {
                 const themeNumber = index + 1;
                 const isPast = state.popskillsThemeIndex > themeNumber;
                 const isCurrent = state.popskillsThemeIndex === themeNumber;
                 return (
-                  <div key={label} className="flex w-full max-w-[251.4px] flex-1 flex-col gap-1">
+                  <div key={label} className="flex w-[251.4px] shrink-0 flex-col gap-1">
                     <div className="h-[3px] w-full rounded-[16777200px] bg-[#E2E8F0]">
                       <div
                         className="h-[3px] rounded-[16777200px]"
@@ -2201,8 +2432,8 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
           className={`w-full ${
             step === "popskills" && state.popskillsThemeIndex > 0
               ? "flex flex-1 items-center justify-center"
-              : step === "rdv"
-                ? "flex flex-1 items-center justify-center min-h-[calc(100vh-200px)]"
+              : step === "rdv" || step === "validation" || step === "preparation"
+                ? "flex min-h-[calc(100vh-172px)] w-full flex-1 items-center justify-center px-4"
               : (step === "formations" && state.formationsPage === 0)
                 ? "flex flex-1 items-center justify-center"
               : ""
@@ -2214,7 +2445,7 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
                 ? "mt-2"
                 : step === "popskills" && state.popskillsThemeIndex > 0
                   ? "mt-0"
-                  : (step === "formations" && state.formationsPage === 0) || step === "rdv"
+                  : (step === "formations" && state.formationsPage === 0) || step === "rdv" || step === "validation" || step === "preparation"
                     ? "mt-0"
                   : "mt-16"
             } mx-auto w-full ${
@@ -2222,8 +2453,8 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
                 ? "max-w-[796px] border-0 bg-transparent p-0 shadow-none"
                 : (step === "formations" && state.formationsPage === 0)
                   ? "max-w-[796px] border-0 bg-transparent p-0 shadow-none"
-                  : step === "rdv"
-                    ? "max-w-[1140px] w-full border-0 bg-transparent p-0 px-4 shadow-none"
+                  : step === "rdv" || step === "validation" || step === "preparation"
+                    ? "w-full max-w-[1140px] border-0 bg-transparent p-0 shadow-none"
                 : step === "personality" && state.personalityPage === 0
                   ? "max-w-[796px] rounded-3xl border border-[#E2E8F0] bg-white p-0 shadow"
                   : step === "personality"
@@ -2322,21 +2553,30 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
 
             <div className="space-y-3">
               {dialogMode === "skill-add" ? (
-                <input
-                  value={dialogSkillText}
-                  onChange={(event) => setDialogSkillText(event.target.value)}
-                  placeholder={t.dialog.placeholderSkill}
-                  className="h-11 w-full rounded-xl border border-[#CBD5E1] px-3"
-                />
+                <div>
+                  <p className="mb-2 text-sm font-medium text-[#18181B]">{t.sectionTechnical}</p>
+                  <CatalogAutocomplete
+                    value={dialogSkillText}
+                    onChange={setDialogSkillText}
+                    suggestions={technicalSkillSuggestions}
+                    placeholder={t.dialog.placeholderSkill}
+                    hint={t.dialog.skillsAddHint}
+                    className="h-11 w-full rounded-xl border border-[#CBD5E1] px-3 text-sm"
+                  />
+                </div>
               ) : null}
 
               {dialogMode === "skill-edit" ? (
-                <textarea
-                  value={dialogSkillsCsv}
-                  onChange={(event) => setDialogSkillsCsv(event.target.value)}
-                  placeholder={t.dialog.placeholderSkillsCsv}
-                  className="min-h-[100px] w-full rounded-xl border border-[#CBD5E1] p-3"
-                />
+                <div>
+                  <p className="mb-2 text-sm font-medium text-[#18181B]">{t.dialog.skillEdit}</p>
+                  <textarea
+                    value={dialogSkillsCsv}
+                    onChange={(event) => setDialogSkillsCsv(event.target.value)}
+                    placeholder={t.dialog.placeholderSkillsCsv}
+                    className="min-h-[120px] w-full rounded-xl border border-[#CBD5E1] p-3 text-sm"
+                  />
+                  <p className="mt-2 text-xs text-[#64748B]">{t.dialog.skillsEditHint}</p>
+                </div>
               ) : null}
 
               {dialogMode === "language-add" || dialogMode === "language-edit" ? (

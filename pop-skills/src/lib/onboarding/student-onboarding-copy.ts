@@ -42,6 +42,14 @@ export type StudentOnboardingCopy = {
   uploadDrag: string;
   uploadHint: string;
   fileUploaded: (name: string) => string;
+  /** Shown when CV step used sample/mock extraction instead of the uploaded file */
+  cvInsightsSampleBanner: string;
+  /** Clarifies that Next .env.local does not supply the Edge function */
+  cvInsightsKeyLocationNote: string;
+  /** When OpenAI was called but returned an error (status from Edge) */
+  cvInsightsOpenAiFailed: (httpStatus: string) => string;
+  /** When OpenAI returned OK but the model output was not valid JSON for parsing */
+  cvInsightsOpenAiParseFallback: string;
   competencesReviewTitle: string;
   sectionTechnical: string;
   sectionLanguages: string;
@@ -88,6 +96,8 @@ export type StudentOnboardingCopy = {
     save: string;
     placeholderSkill: string;
     placeholderSkillsCsv: string;
+    skillsEditHint: string;
+    skillsAddHint: string;
     placeholderLanguage: string;
     placeholderLevel: string;
     placeholderPercent: string;
@@ -111,6 +121,9 @@ export type StudentOnboardingCopy = {
     format: string;
     size: string;
     unauthenticated: string;
+    extractFailed: string;
+    sessionMissing: string;
+    edgeExtractAuth: string;
   };
   defaultLanguageLevel: string;
   defaultExpDescription: string;
@@ -214,6 +227,16 @@ const FR: StudentOnboardingCopy = {
   uploadDrag: "ou glissez-déposez",
   uploadHint: "DOC, DOCX, PDF (max. 8MB)",
   fileUploaded: (name) => `Fichier téléversé : ${name}`,
+  cvInsightsSampleBanner:
+    "Ces compétences sont des données d’exemple (pas extraites de votre PDF). Pour analyser votre vrai CV : Supabase → Edge Functions → Secrets → ajoutez OPENAI_API_KEY (clé sk-…), puis redéployez « extract-cv-profile ». Vous pouvez aussi tout modifier manuellement ci-dessous.",
+  cvInsightsKeyLocationNote:
+    "Important : une clé dans le fichier .env.local de Next.js n’est pas lue par la fonction Edge. Il faut le secret OPENAI_API_KEY dans le tableau Supabase (Edge Functions → Secrets) pour ce projet, exactement sous ce nom.",
+  cvInsightsOpenAiFailed: (httpStatus) =>
+    httpStatus === "429"
+      ? "L’API OpenAI a appliqué une limite de débit (HTTP 429, « trop de requêtes »). Attendez une ou deux minutes avant de réessayer, évitez plusieurs clics rapides sur l’envoi du CV, et consultez les quotas de votre organisation sur platform.openai.com. Les journaux Edge contiennent le détail renvoyé par OpenAI."
+      : `OpenAI a renvoyé une erreur (HTTP ${httpStatus}). Vérifiez le solde du compte, les restrictions de la clé, et le modèle (OPENAI_MODEL, défaut gpt-4o). Les journaux de la fonction Edge montrent le détail.`,
+  cvInsightsOpenAiParseFallback:
+    "OpenAI a répondu, mais le format n’a pas pu être interprété (JSON attendu). Consultez les journaux Edge pour le texte renvoyé par le modèle.",
   competencesReviewTitle: "Renseignez vos compétences techniques",
   sectionTechnical: "Compétences techniques",
   sectionLanguages: "Langues",
@@ -268,8 +291,11 @@ const FR: StudentOnboardingCopy = {
     close: "Fermer",
     cancel: "Annuler",
     save: "Enregistrer",
-    placeholderSkill: "Ex : React",
-    placeholderSkillsCsv: "Figma, Photoshop, HTML/CSS",
+    placeholderSkill: "Saisissez une compétence (ex. : React)",
+    placeholderSkillsCsv: "Une compétence par ligne ou séparées par des virgules",
+    skillsEditHint:
+      "Ajoutez vos langages, frameworks et outils. Une compétence par ligne ou séparées par des virgules.",
+    skillsAddHint: "Commencez à taper pour voir des suggestions.",
     placeholderLanguage: "Langue",
     placeholderLevel: "Niveau",
     placeholderPercent: "Progression %",
@@ -293,6 +319,12 @@ const FR: StudentOnboardingCopy = {
     format: "Formats acceptés : DOC, DOCX, PDF.",
     size: "Le fichier dépasse 8MB.",
     unauthenticated: "Utilisateur non authentifié.",
+    extractFailed:
+      "L'analyse du CV n'a pas pu être effectuée. Réessayez dans quelques instants ou vérifiez que la fonction Edge « extract-cv-profile » est déployée.",
+    sessionMissing:
+      "Aucun jeton de session dans le navigateur. Ouvrez le site sur la même URL que lors de la connexion (même port, ex. :3001), ou déconnectez-vous puis reconnectez-vous.",
+    edgeExtractAuth:
+      "La fonction Edge a refusé le jeton (401). Vérifiez que « extract-cv-profile » est déployée sur le même projet que l’app (même URL Supabase), puis redéployez la fonction.",
   },
   defaultLanguageLevel: "Intermédiaire (B1)",
   defaultExpDescription: "Description de l'expérience.",
@@ -403,6 +435,16 @@ const EN: StudentOnboardingCopy = {
   uploadDrag: "or drag and drop",
   uploadHint: "DOC, DOCX, PDF (max. 8MB)",
   fileUploaded: (name) => `File uploaded: ${name}`,
+  cvInsightsSampleBanner:
+    "These skills are sample data (not parsed from your PDF). To parse your real CV: Supabase → Edge Functions → Secrets → add OPENAI_API_KEY (sk-…), then redeploy « extract-cv-profile ». You can also edit everything below manually.",
+  cvInsightsKeyLocationNote:
+    "Important: a key only in Next.js .env.local is never seen by the Edge function. You must add the OPENAI_API_KEY secret in the Supabase Dashboard (Edge Functions → Secrets) for this project, with that exact name.",
+  cvInsightsOpenAiFailed: (httpStatus) =>
+    httpStatus === "429"
+      ? "OpenAI rate-limited the request (HTTP 429, too many requests). Wait a minute or two before retrying, avoid rapid repeated CV uploads, and check your organization’s usage limits on platform.openai.com. Edge logs include OpenAI’s response body."
+      : `OpenAI returned an error (HTTP ${httpStatus}). Check billing, key restrictions, and OPENAI_MODEL (default gpt-4o). Edge function logs include the full error.`,
+  cvInsightsOpenAiParseFallback:
+    "OpenAI responded, but the output could not be parsed as the expected JSON. Check Edge logs for the raw model output.",
   competencesReviewTitle: "Enter your technical skills",
   sectionTechnical: "Technical skills",
   sectionLanguages: "Languages",
@@ -457,8 +499,11 @@ const EN: StudentOnboardingCopy = {
     close: "Close",
     cancel: "Cancel",
     save: "Save",
-    placeholderSkill: "e.g. React",
-    placeholderSkillsCsv: "Figma, Photoshop, HTML/CSS",
+    placeholderSkill: "Type a skill (e.g. React)",
+    placeholderSkillsCsv: "One skill per line or comma-separated",
+    skillsEditHint:
+      "Add languages, frameworks, and tools. One skill per line or comma-separated.",
+    skillsAddHint: "Start typing to see suggestions.",
     placeholderLanguage: "Language",
     placeholderLevel: "Level",
     placeholderPercent: "Progress %",
@@ -482,6 +527,12 @@ const EN: StudentOnboardingCopy = {
     format: "Allowed formats: DOC, DOCX, PDF.",
     size: "File exceeds 8MB.",
     unauthenticated: "User not signed in.",
+    extractFailed:
+      "We couldn't analyze your CV. Try again shortly, or confirm the « extract-cv-profile » Edge Function is deployed on your Supabase project.",
+    sessionMissing:
+      "No session token in this browser. Use the same site URL as when you signed in (same port, e.g. :3001), or sign out and sign in again.",
+    edgeExtractAuth:
+      "The Edge function rejected the token (401). Deploy « extract-cv-profile » on the same Supabase project as the app (same project URL), then redeploy the function.",
   },
   defaultLanguageLevel: "Intermediate (B1)",
   defaultExpDescription: "Experience description.",

@@ -55,6 +55,11 @@ export type CvInsights = {
   technicalSkills: string[];
   languages: CvLanguage[];
   experiences: CvExperience[];
+  /** Set by Edge function, e.g. `mock-no-openai-key` or `openai-responses` */
+  source?: string;
+  hint?: string;
+  /** HTTP status when OpenAI returned an error body (mock-openai-* paths) */
+  openaiStatus?: number;
 };
 
 export type StudentOnboardingState = {

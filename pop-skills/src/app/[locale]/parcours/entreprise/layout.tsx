@@ -1,4 +1,5 @@
 import { EnterpriseDashboardShell } from "@/components/parcours/enterprise-dashboard-shell";
+import { resolveCompanyLogoUrl } from "@/lib/company-branding";
 import { parseCompanyProfileFromMetadata } from "@/lib/onboarding/company-profile-parser";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -39,6 +40,7 @@ export default async function ParcoursEntrepriseLayout({
       locale={locale}
       companyName={companyName}
       accountEmail={accountEmail}
+      avatarUrl={resolveCompanyLogoUrl(user?.user_metadata)}
       collapseSidebarLabel={collapseSidebarLabel}
       logoutAriaLabel={logoutAriaLabel}
     >

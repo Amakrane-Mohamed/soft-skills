@@ -3,6 +3,7 @@
 import { DEFAULT_STUDENT_STATE } from "@/lib/onboarding/data";
 import type { StudentOnboardingState } from "@/lib/onboarding/types";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
+import { recordStudentProfileSubmittedForReview } from "@/lib/student/student-profile-validation";
 
 const STORAGE_KEY = "student_onboarding_state";
 
@@ -65,6 +66,13 @@ export async function persistStudentState(nextState: StudentOnboardingState) {
     onConflict: "user_id,profile_type",
     ignoreDuplicates: false,
   });
+
+  if (nextState.completedAt) {
+    const review = await recordStudentProfileSubmittedForReview(supabase, user.id);
+    if (!review.ok) {
+      console.warn("[persistStudentState] student_profile_validation:", review.message);
+    }
+  }
 
   if (Object.keys(nextState.personalityAnswers).length) {
     await supabase.from("assessment_responses").upsert(

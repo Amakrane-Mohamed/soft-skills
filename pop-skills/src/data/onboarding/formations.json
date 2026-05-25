@@ -1,0 +1,26 @@
+[
+  {
+    "id": "formation-1",
+    "title": "Formation 1",
+    "description": "Fondamentaux marketing digital, SEO, social media et analyse.",
+    "price": "4 200EUR"
+  },
+  {
+    "id": "formation-2",
+    "title": "Formation 2",
+    "description": "Applications web modernes avec React, Node.js et bases de donnees.",
+    "price": "4 500EUR"
+  },
+  {
+    "id": "formation-3",
+    "title": "Formation 3",
+    "description": "Analyse de donnees, machine learning et IA appliquee.",
+    "price": "4 700EUR"
+  },
+  {
+    "id": "formation-4",
+    "title": "Formation 4",
+    "description": "UX/UI et design thinking pour interfaces centrées utilisateur.",
+    "price": "3 900EUR"
+  }
+]

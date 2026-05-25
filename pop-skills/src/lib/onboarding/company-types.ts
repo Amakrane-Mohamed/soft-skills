@@ -17,6 +17,8 @@ export type CompanyProfilePayload = {
   contactFullName: string;
   /** Street / full address line (optional) */
   addressLine: string;
+  /** Custom uploaded company logo URL */
+  logoUrl: string;
 };
 
 export const EMPTY_COMPANY_PROFILE: CompanyProfilePayload = {
@@ -35,4 +37,5 @@ export const EMPTY_COMPANY_PROFILE: CompanyProfilePayload = {
   phone: "",
   contactFullName: "",
   addressLine: "",
+  logoUrl: "",
 };

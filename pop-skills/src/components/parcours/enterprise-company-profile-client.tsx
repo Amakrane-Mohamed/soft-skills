@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Urbanist } from "next/font/google";
 import type { CompanyProfilePayload } from "@/lib/onboarding/company-types";
 import {
@@ -21,14 +21,13 @@ const urbanist = Urbanist({
   display: "swap",
 });
 
-const OFFERS_FALLBACK_STORAGE_KEY = "enterprise_offers_fallback_v1";
-
 type OfferMini = {
   id: string;
   title: string;
   candidatesCount: number;
   createdAt: string;
   published: boolean;
+  applicantPreviewAvatarUrls?: string[];
 };
 
 type Props = {
@@ -36,6 +35,12 @@ type Props = {
   initialProfile: CompanyProfilePayload;
   initialExtended: CompanyProfileExtended;
 };
+
+function safeImageSrc(value: string | null | undefined, fallback?: string): string | undefined {
+  const v = typeof value === "string" ? value.trim() : "";
+  if (v.length > 0) return v;
+  return fallback;
+}
 
 function BackIcon() {
   return (
@@ -141,14 +146,84 @@ function PlusIconSmall() {
     <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden>
       <path
         d="M8.00009 13.8183C8.00009 14.2205 8.32591 14.5455 8.72736 14.5455C9.12882 14.5455 9.45463 14.2205 9.45463 13.8183V9.45463H13.8183C14.2205 9.45463 14.5455 9.12882 14.5455 8.72736C14.5455 8.32591 14.2205 8.00009 13.8183 8.00009H9.45463V3.63645C9.45463 3.235 9.12882 2.90918 8.72736 2.90918C8.32591 2.90918 8.00009 3.235 8.00009 3.63645V8.00009H3.63645C3.235 8.00009 2.90918 8.32591 2.90918 8.72736C2.90918 9.12882 3.235 9.45463 3.63645 9.45463H8.00009V13.8183Z"
-        fill="#F1F9FE"
+        fill="currentColor"
       />
     </svg>
   );
 }
 
-const DEFAULT_ABOUT_FR =
-  "Lorem ipsum tempor sed imperdiet tempus magna cras platea tellus purus diam lorem tempus mauris donec libero sollicitudin consectetur mollis posuere tempor fermentum enim nulla purus risus mauris cras varius purus tortor diam senectus is posuere tempor fermentum enim nulla purus risus mauris cras varius purus tortor …";
+function SeeAllArrowIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M1.25 8C1.25 7.58579 1.58579 7.25 2 7.25L12.1893 7.25L9.46967 4.53033C9.17678 4.23744 9.17678 3.76256 9.46967 3.46967C9.76256 3.17678 10.2374 3.17678 10.5303 3.46967L14.5303 7.46967C14.8232 7.76256 14.8232 8.23744 14.5303 8.53033L10.5303 12.5303C10.2374 12.8232 9.76256 12.8232 9.46967 12.5303C9.17678 12.2374 9.17678 11.7626 9.46967 11.4697L12.1893 8.75L2 8.75C1.58579 8.75 1.25 8.41421 1.25 8Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+function LinkedInIcon() {
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="#0A66C2" aria-hidden>
+      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+    </svg>
+  );
+}
+
+function BehanceIcon() {
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="#0057FF" aria-hidden>
+      <path d="M6.938 4.503c.702 0 1.34.06 1.92.188.577.13 1.07.33 1.485.61.41.28.733.65.96 1.12.225.47.34 1.05.34 1.73 0 .74-.17 1.36-.507 1.86-.338.5-.837.9-1.502 1.22.906.26 1.576.72 2.022 1.37.448.66.665 1.45.665 2.36 0 .75-.13 1.39-.41 1.93-.28.55-.67 1.01-1.16 1.39-.49.38-1.065.67-1.72.86A7.157 7.157 0 018.24 19.5H1V4.503h5.938zm-.34 5.77c.595 0 1.065-.145 1.42-.44.35-.295.526-.75.526-1.36 0-.33-.065-.61-.19-.84-.127-.23-.3-.42-.51-.56-.215-.14-.46-.245-.742-.308a4.01 4.01 0 00-.888-.09H3.93v3.598h2.668zm.18 6.07c.342 0 .66-.04.954-.12.297-.085.555-.21.77-.39.22-.18.39-.41.515-.7.125-.29.185-.64.185-1.05 0-.84-.235-1.455-.71-1.845-.474-.39-1.1-.585-1.88-.585H3.93v4.69h2.848zm10.81.72c.463.46 1.13.69 2.01.69.625 0 1.165-.155 1.62-.47.453-.315.73-.645.828-1.01h2.532c-.406 1.25-1.03 2.14-1.87 2.68-.84.54-1.855.81-3.046.81-.825 0-1.57-.13-2.23-.4-.66-.27-1.22-.65-1.68-1.14-.46-.5-.815-1.095-1.065-1.79-.25-.695-.375-1.46-.375-2.29 0-.806.13-1.555.39-2.25.26-.69.627-1.285 1.1-1.78.472-.49 1.035-.875 1.69-1.15.655-.275 1.38-.41 2.17-.41.886 0 1.668.17 2.345.51.677.34 1.24.795 1.69 1.37.45.58.77 1.24.96 2 .192.76.254 1.56.19 2.4h-7.565c.04.97.298 1.68.762 2.13zm3.517-5.74c-.373-.41-.96-.615-1.755-.615-.5 0-.915.085-1.245.255-.33.17-.597.385-.796.64-.2.254-.34.527-.42.816-.083.29-.13.563-.14.814h5.185c-.09-.847-.454-1.5-.828-1.91zM15.375 6.7h5.41V7.955h-5.41V6.7z" />
+    </svg>
+  );
+}
+
+function InstagramIcon() {
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="#E4405F" aria-hidden>
+      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+    </svg>
+  );
+}
+
+function WebLinkIcon() {
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <path
+        d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2z"
+        stroke="#2399D4"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"
+        stroke="#2399D4"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function CameraIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <path
+        d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"
+        stroke="white"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="12" cy="13" r="4" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
 export function EnterpriseCompanyProfileClient({ locale, initialProfile, initialExtended }: Props) {
   const router = useRouter();
@@ -162,8 +237,35 @@ export function EnterpriseCompanyProfileClient({ locale, initialProfile, initial
   const [benefitsExpanded, setBenefitsExpanded] = useState(false);
   const [offers, setOffers] = useState<OfferMini[]>([]);
   const [saving, setSaving] = useState(false);
+  const [logoUrl, setLogoUrl] = useState(initialProfile.logoUrl ?? "");
+  const [logoError, setLogoError] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const base = `/${locale}/parcours/entreprise`;
+
+  const handleLogoUpload = useCallback(async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    try {
+      const form = new FormData();
+      form.append("file", file);
+      const res = await fetch("/api/enterprise/upload-logo", { method: "POST", body: form });
+      const data = (await res.json()) as { url?: string; error?: string };
+      if (!res.ok || !data.url) return;
+      setLogoError(false);
+      setLogoUrl(data.url);
+      await fetch("/api/enterprise/profile", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ company_profile: { logoUrl: data.url } }),
+      });
+    } finally {
+      setUploading(false);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+    }
+  }, []);
 
   const persistExtended = useCallback(async (patch: Partial<CompanyProfileExtended>) => {
     setSaving(true);
@@ -188,15 +290,6 @@ export function EnterpriseCompanyProfileClient({ locale, initialProfile, initial
       if (res.ok) {
         const data = (await res.json()) as { offers?: OfferMini[] };
         setOffers(Array.isArray(data.offers) ? data.offers : []);
-        return;
-      }
-      try {
-        const raw = localStorage.getItem(OFFERS_FALLBACK_STORAGE_KEY);
-        if (!raw) return;
-        const parsed = JSON.parse(raw) as OfferMini[];
-        if (Array.isArray(parsed)) setOffers(parsed);
-      } catch {
-        // ignore
       }
     };
     void load();
@@ -204,6 +297,16 @@ export function EnterpriseCompanyProfileClient({ locale, initialProfile, initial
 
   const industryLabel = useMemo(() => getIndustryLabel(profile, locale), [profile, locale]);
   const sizeLabel = useMemo(() => getCompanySizeLabel(profile, locale), [profile, locale]);
+  const websiteDomain = useMemo(() => {
+    const w = profile.website.trim();
+    if (!w) return "";
+    try {
+      const url = w.startsWith("http") ? w : `https://${w}`;
+      return new URL(url).hostname.replace(/^www\./, "");
+    } catch {
+      return "";
+    }
+  }, [profile.website]);
   const locationLabel = profile.city.trim()
     ? isEn
       ? profile.city.trim()
@@ -211,7 +314,11 @@ export function EnterpriseCompanyProfileClient({ locale, initialProfile, initial
     : "—";
 
   const aboutText =
-    profile.hiringDescription.trim().length > 0 ? profile.hiringDescription.trim() : DEFAULT_ABOUT_FR;
+    profile.hiringDescription.trim().length > 0
+      ? profile.hiringDescription.trim()
+      : isEn
+        ? "No company description yet."
+        : "Aucune description d'entreprise pour le moment.";
   const aboutShort = aboutText.length > 220 ? `${aboutText.slice(0, 220)}…` : aboutText;
 
   const benefitsList =
@@ -292,7 +399,7 @@ export function EnterpriseCompanyProfileClient({ locale, initialProfile, initial
 
   return (
     <div className={`${urbanist.className} flex min-h-0 flex-1 flex-col gap-6 pb-8`}>
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div>
         <Link
           href={base}
           className={`${urbanist.className} inline-flex items-center gap-2 text-base font-semibold leading-[150%] text-[#0F172A]`}
@@ -302,78 +409,125 @@ export function EnterpriseCompanyProfileClient({ locale, initialProfile, initial
           </span>
           {isEn ? "Back" : "Retour"}
         </Link>
-        <p className={`${urbanist.className} ml-auto text-sm text-[#64748B]`}>
-          {isEn ? "Last updated" : "Dernière mise à jour"} : {new Date().toLocaleDateString(isEn ? "en-GB" : "fr-FR")}
-        </p>
       </div>
 
-      <section className="rounded-[24px] bg-white px-10 pb-4 pt-6">
-        <div className="flex flex-wrap items-start justify-between gap-6">
-          <div className="flex min-w-0 flex-1 items-start gap-4">
-            <div
-              className="size-[90px] shrink-0 rounded-full border-[3px] border-white bg-gradient-to-br from-[#1DB954] to-[#169c46] ring-[2.76px] ring-white/40"
-              aria-hidden
-            />
-            <div className="min-w-0">
-              <h1 className="text-[30px] font-bold leading-[160%] text-[#0F172A]">
-                {profile.companyName.trim() || (isEn ? "Company" : "Entreprise")}
-              </h1>
-              <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium leading-[160%] text-[#64748B]">
-                <span className="inline-flex items-center gap-2">
-                  <BriefcaseIcon />
-                  {industryLabel}
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <PinIcon />
-                  {locationLabel}
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <UsersIcon />
-                  {sizeLabel}
-                </span>
+      <section className="rounded-[24px] bg-white px-10 pb-6 pt-6">
+        <div className="flex min-w-0 flex-1 items-start gap-4">
+          <div className="relative shrink-0">
+            {logoUrl && !logoError ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={logoUrl}
+                alt={profile.companyName}
+                className="size-[90px] rounded-full border-[3px] border-[#E2E8F0] bg-white object-cover shadow-sm"
+                onError={() => setLogoError(true)}
+              />
+            ) : websiteDomain && !logoError ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={`https://logo.clearbit.com/${websiteDomain}`}
+                alt={profile.companyName}
+                className="size-[90px] rounded-full border-[3px] border-[#E2E8F0] bg-white object-contain shadow-sm"
+                onError={() => setLogoError(true)}
+              />
+            ) : (
+              <div
+                className="flex size-[90px] items-center justify-center rounded-full border-[3px] border-white bg-gradient-to-br from-[#14415E] to-[#1A6FA3] text-2xl font-bold text-white ring-[2.76px] ring-white/40"
+                aria-hidden
+              >
+                {profile.companyName.trim().slice(0, 1).toUpperCase() || "E"}
               </div>
-            </div>
-          </div>
-
-          {!preview ? (
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="inline-flex h-11 items-center gap-2 rounded-xl border border-[#CBD5E1] bg-white px-4 py-2">
-                <span className="text-base font-medium text-[#334155]">
-                  {isEn ? "Make my profile visible" : "Rendre mon profil visible"}
-                </span>
-                <button
-                  type="button"
-                  role="switch"
-                  aria-checked={extended.profileVisible}
-                  onClick={() => void toggleVisible()}
-                  disabled={saving}
-                  className={`relative h-[17px] w-[27px] rounded-full px-0.5 py-0.5 ${extended.profileVisible ? "bg-[#157AB4]" : "bg-[#CBD5E1]"}`}
-                >
-                  <span
-                    className={`block size-[13px] rounded-full bg-white shadow ${extended.profileVisible ? "ml-auto" : ""}`}
-                  />
-                </button>
-              </div>
+            )}
+            {!preview && (
               <button
                 type="button"
-                onClick={() => router.push(`/${locale}/parcours/entreprise/profil?preview=1`)}
-                className="inline-flex h-11 items-center gap-2 rounded-xl border-2 border-[#CBD5E1] bg-white px-[18px] text-base font-medium text-[#64748B]"
+                onClick={() => fileInputRef.current?.click()}
+                disabled={uploading}
+                aria-label={isEn ? "Change photo" : "Changer la photo"}
+                className="absolute inset-0 flex items-center justify-center rounded-full bg-black/50 opacity-0 transition-opacity hover:opacity-100 disabled:cursor-wait"
               >
-                <PreviewEyeIcon />
-                {isEn ? "Preview" : "Aperçu"}
+                {uploading ? (
+                  <svg className="size-6 animate-spin text-white" viewBox="0 0 24 24" fill="none" aria-hidden>
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" />
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
+                  </svg>
+                ) : (
+                  <CameraIcon />
+                )}
               </button>
+            )}
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/gif"
+              className="hidden"
+              onChange={(e) => void handleLogoUpload(e)}
+            />
+          </div>
+          <div className="min-w-0">
+            <h1 className="text-[30px] font-bold leading-[160%] text-[#0F172A]">
+              {profile.companyName.trim() || (isEn ? "Company" : "Entreprise")}
+            </h1>
+            <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium leading-[160%] text-[#64748B]">
+              <span className="inline-flex items-center gap-2">
+                <BriefcaseIcon />
+                {industryLabel}
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <PinIcon />
+                {locationLabel}
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <UsersIcon />
+                {sizeLabel}
+              </span>
             </div>
-          ) : (
-            <button
-              type="button"
-              onClick={() => router.push(`/${locale}/parcours/entreprise/profil`)}
-              className="inline-flex h-11 items-center gap-2 rounded-xl border border-[#CBD5E1] bg-white px-4 text-sm font-medium text-[#334155]"
-            >
-              {isEn ? "Exit preview" : "Quitter l’aperçu"}
-            </button>
-          )}
+          </div>
         </div>
       </section>
+
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className={`${urbanist.className} text-sm text-[#64748B]`}>
+          {isEn ? "Last updated" : "Dernière mise à jour"} : {new Date().toLocaleDateString(isEn ? "en-GB" : "fr-FR")}
+        </p>
+        {!preview ? (
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="inline-flex h-11 items-center gap-2 rounded-xl border border-[#CBD5E1] bg-white px-4 py-2">
+              <span className="text-base font-medium text-[#334155]">
+                {isEn ? "Make my profile visible" : "Rendre mon profil visible"}
+              </span>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={extended.profileVisible}
+                onClick={() => void toggleVisible()}
+                disabled={saving}
+                className={`relative h-[17px] w-[27px] rounded-full px-0.5 py-0.5 ${extended.profileVisible ? "bg-[#157AB4]" : "bg-[#CBD5E1]"}`}
+              >
+                <span
+                  className={`block size-[13px] rounded-full bg-white shadow ${extended.profileVisible ? "ml-auto" : ""}`}
+                />
+              </button>
+            </div>
+            <button
+              type="button"
+              onClick={() => router.push(`/${locale}/parcours/entreprise/profil?preview=1`)}
+              className="inline-flex h-11 items-center gap-2 rounded-xl border-2 border-[#CBD5E1] bg-white px-[18px] text-base font-medium text-[#64748B]"
+            >
+              <PreviewEyeIcon />
+              {isEn ? "Preview" : "Aperçu"}
+            </button>
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={() => router.push(`/${locale}/parcours/entreprise/profil`)}
+            className="inline-flex h-11 items-center gap-2 rounded-xl border border-[#CBD5E1] bg-white px-4 text-sm font-medium text-[#334155]"
+          >
+            {isEn ? "Exit preview" : "Quitter l’aperçu"}
+          </button>
+        )}
+      </div>
 
       <section className="rounded-2xl bg-white p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -420,9 +574,10 @@ export function EnterpriseCompanyProfileClient({ locale, initialProfile, initial
               href={profile.website.startsWith("http") ? profile.website : `https://${profile.website}`}
               target="_blank"
               rel="noreferrer"
-              className="flex h-20 w-[100px] items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-xs font-medium text-[#14415F]"
+              className="flex h-20 w-[100px] flex-col items-center justify-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] transition hover:bg-[#F1F5F9]"
             >
-              Web
+              <WebLinkIcon />
+              <span className="text-xs font-medium text-[#64748B]">Web</span>
             </a>
           ) : null}
           {extended.socialLinks.map((s) => (
@@ -431,9 +586,13 @@ export function EnterpriseCompanyProfileClient({ locale, initialProfile, initial
               href={s.url.startsWith("http") ? s.url : `https://${s.url}`}
               target="_blank"
               rel="noreferrer"
-              className="flex h-20 w-[100px] items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-xs font-medium capitalize text-[#14415F]"
+              className="flex h-20 w-[100px] flex-col items-center justify-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] transition hover:bg-[#F1F5F9]"
             >
-              {s.platform}
+              {s.platform === "linkedin" && <LinkedInIcon />}
+              {s.platform === "behance" && <BehanceIcon />}
+              {s.platform === "instagram" && <InstagramIcon />}
+              {s.platform === "web" && <WebLinkIcon />}
+              <span className="text-xs font-medium capitalize text-[#64748B]">{s.platform}</span>
             </a>
           ))}
         </div>
@@ -455,14 +614,22 @@ export function EnterpriseCompanyProfileClient({ locale, initialProfile, initial
         </div>
         <div className="mt-6 flex gap-3">
           <div className="flex w-[100px] flex-col gap-3">
-            {mediaUrls.slice(0, 5).map((u, i) => (
+            {mediaUrls
+              .map((u) => safeImageSrc(u))
+              .filter((u): u is string => Boolean(u))
+              .slice(0, 5)
+              .map((u, i) => (
               // eslint-disable-next-line @next/next/no-img-element
               <img key={i} src={u} alt="" className="size-[100px] rounded-xl object-cover" />
             ))}
           </div>
           <div className="relative min-h-[300px] flex-1 overflow-hidden rounded-xl bg-[#0f172a]/5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={mainMedia} alt="" className="h-full w-full object-cover" />
+            <img
+              src={safeImageSrc(mainMedia, "https://picsum.photos/seed/hero/873/500")}
+              alt=""
+              className="h-full w-full object-cover"
+            />
             <span className="absolute inset-0 flex items-center justify-center">
               <span className="flex size-14 items-center justify-center rounded-full bg-black/40 text-white">▶</span>
             </span>
@@ -571,14 +738,22 @@ export function EnterpriseCompanyProfileClient({ locale, initialProfile, initial
             {!preview ? (
               <Link
                 href={`/${locale}/parcours/entreprise/mes-offres?add=1`}
-                className="inline-flex items-center gap-2 rounded-lg border-2 border-transparent bg-[#1E293B] px-[13px] py-2 text-base font-medium text-[#F1F9FE] [background:linear-gradient(#1E293B,#1E293B),linear-gradient(180deg,rgba(255,255,255,0.12)_0%,rgba(255,255,255,0)_100%)] [background-clip:padding-box,border-box]"
+                className={`${urbanist.className} inline-flex items-center gap-2 rounded-xl bg-[#157AB4] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#136ba0]`}
               >
-                <PlusIconSmall />
+                <span className="text-white">
+                  <PlusIconSmall />
+                </span>
                 {isEn ? "Add" : "Ajouter"}
               </Link>
             ) : null}
-            <Link href={`/${locale}/parcours/entreprise/mes-offres`} className="text-sm font-medium text-white/90 underline">
+            <Link
+              href={`/${locale}/parcours/entreprise/mes-offres`}
+              className={`${urbanist.className} inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-[#0F172A] shadow-sm transition hover:bg-slate-50`}
+            >
               {isEn ? "See all" : "Tout voir"}
+              <span className="text-[#0F172A]" aria-hidden>
+                <SeeAllArrowIcon />
+              </span>
             </Link>
           </div>
         </div>
@@ -592,6 +767,7 @@ export function EnterpriseCompanyProfileClient({ locale, initialProfile, initial
                   createdAtLabel={formatDate(o.createdAt)}
                   published={o.published}
                   isEn={isEn}
+                  applicantPreviewAvatarUrls={o.applicantPreviewAvatarUrls}
                   showViewButton={false}
                 />
               </div>

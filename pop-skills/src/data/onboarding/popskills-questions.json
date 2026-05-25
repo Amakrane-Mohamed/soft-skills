@@ -1,0 +1,44 @@
+[
+  {
+    "id": "ps_1",
+    "theme": 1,
+    "text": "Avant de commencer, quel secteur d'activité vous intéresse ?",
+    "options": [
+      "Finance",
+      "Industrie",
+      "Restauration",
+      "Éducation",
+      "Technologie",
+      "Santé",
+      "Tourisme"
+    ]
+  },
+  {
+    "id": "ps_2",
+    "theme": 2,
+    "text": "Comment communiquez-vous une idée complexe à votre équipe ? *",
+    "options": [
+      "J'utilise des schémas et des exemples concrets.",
+      "Je prépare une présentation détaillée.",
+      "J'en discute informellement avec chaque membre.",
+      "J'envoie un document écrit détaillé."
+    ]
+  },
+  {
+    "id": "ps_3",
+    "theme": 3,
+    "text": "Décrivez une situation professionnelle ou personnelle dans laquelle vous avez dû faire face à un défi important. *",
+    "options": []
+  },
+  {
+    "id": "ps_4",
+    "theme": 4,
+    "text": "Comment décririez-vous votre capacité d'analyse face à un problème complexe ? *",
+    "options": [
+      "Je décompose le problème en sous-parties pour mieux l'analyser.",
+      "Je fais confiance à mon intuition pour trouver une solution.",
+      "Je consulte des experts ou des ressources avant de décider.",
+      "Je teste plusieurs solutions rapidement."
+    ]
+  }
+]

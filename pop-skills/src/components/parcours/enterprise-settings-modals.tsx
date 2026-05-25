@@ -4,51 +4,17 @@ import { useEffect, useState } from "react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
 import type { CompanyProfilePayload } from "@/lib/onboarding/company-types";
 import type { EnterpriseSettings } from "@/lib/enterprise/enterprise-settings";
+import { companySectorOptions as sectors, companySizeOptions as sizes } from "@/lib/enterprise/sectors";
+import {
+  normalizeWebsiteUrl,
+  urlErrorMessage,
+  validateOptionalUrl,
+} from "@/lib/url-validation";
+import { settingsModalFieldClassName } from "@/lib/form-field-styles";
 
 type Locale = "fr" | "en";
 
-/** Light field surface; value text uses --field-foreground token */
-const modalFieldClassName =
-  "mt-1.5 h-11 w-full rounded-lg border border-[#DEDEE0] bg-[#F8FAFC] px-3 text-sm text-[var(--field-foreground,#18181B)] placeholder:text-[#71717A] outline-none focus:border-[#2399D4] focus:ring-2 focus:ring-[#2399D4]/30";
-
-type SectorOpt = { value: string; label: string };
-type SizeOpt = { value: string; label: string };
-
-const sectors: Record<Locale, SectorOpt[]> = {
-  fr: [
-    { value: "tech", label: "Technologie & numérique" },
-    { value: "rh", label: "Ressources humaines / Conseil" },
-    { value: "finance", label: "Finance & assurance" },
-    { value: "industry", label: "Industrie & production" },
-    { value: "retail", label: "Commerce & distribution" },
-    { value: "health", label: "Santé & social" },
-    { value: "other", label: "Autre" },
-  ],
-  en: [
-    { value: "tech", label: "Technology & digital" },
-    { value: "rh", label: "HR & consulting" },
-    { value: "finance", label: "Finance & insurance" },
-    { value: "industry", label: "Industry & manufacturing" },
-    { value: "retail", label: "Retail & distribution" },
-    { value: "health", label: "Health & social" },
-    { value: "other", label: "Other" },
-  ],
-};
-
-const sizes: Record<Locale, SizeOpt[]> = {
-  fr: [
-    { value: "1-10", label: "1 à 10 employés" },
-    { value: "11-50", label: "11 à 50 employés" },
-    { value: "51-200", label: "51 à 200 employés" },
-    { value: "200+", label: "Plus de 200 employés" },
-  ],
-  en: [
-    { value: "1-10", label: "1–10 employees" },
-    { value: "11-50", label: "11–50 employees" },
-    { value: "51-200", label: "51–200 employees" },
-    { value: "200+", label: "200+ employees" },
-  ],
-};
+const modalFieldClassName = settingsModalFieldClassName;
 
 async function patchProfile(body: {
   company_profile?: Partial<CompanyProfilePayload>;
@@ -117,6 +83,8 @@ export function EditCompanyModal({
           cancel: "Cancel",
           save: "Save",
           required: "Required fields are missing.",
+          websiteInvalid: "Invalid URL. Example: www.example.com",
+          websiteHint: "Example: www.example.com",
         }
       : {
           title: "Modifier les infos de l'entreprise",
@@ -130,12 +98,19 @@ export function EditCompanyModal({
           cancel: "Annuler",
           save: "Enregistrer",
           required: "Les champs obligatoires sont incomplets.",
+          websiteInvalid: "URL invalide. Exemple : www.exemple.com",
+          websiteHint: "Exemple : www.exemple.com",
         };
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!companyName.trim() || !siret.trim() || !industry || !size) {
       setErr(t.required);
+      return;
+    }
+    const urlCheck = validateOptionalUrl(website);
+    if (!urlCheck.ok) {
+      setErr(urlErrorMessage(urlCheck, lang));
       return;
     }
     setErr(null);
@@ -148,7 +123,7 @@ export function EditCompanyModal({
         city: city.trim(),
         industry,
         size,
-        website: website.trim(),
+        website: urlCheck.normalized,
         addressLine: addressLine.trim(),
       };
       await patchProfile({ company_profile: next });
@@ -293,8 +268,17 @@ export function EditCompanyModal({
               className={modalFieldClassName}
               value={website}
               onChange={(e) => setWebsite(e.target.value)}
-              type="url"
+              type="text"
+              inputMode="url"
+              placeholder={lang === "en" ? "www.example.com" : "www.exemple.com"}
+              onBlur={() => {
+                const trimmed = website.trim();
+                if (!trimmed) return;
+                const check = validateOptionalUrl(trimmed);
+                if (check.ok) setWebsite(check.normalized);
+              }}
             />
+            <p className="mt-1 text-xs text-[#64748B]">{t.websiteHint}</p>
           </label>
 
           <div className="mt-6 flex justify-end gap-3">
@@ -474,12 +458,15 @@ export function ChangePasswordModal({
   lang,
   userEmail,
   onPasswordChanged,
+  persistPasswordTimestamp,
 }: {
   open: boolean;
   onClose: () => void;
   lang: Locale;
   userEmail: string;
   onPasswordChanged: () => void;
+  /** When set, called instead of the default enterprise metadata patch. */
+  persistPasswordTimestamp?: (iso: string) => Promise<void>;
 }) {
   const [current, setCurrent] = useState("");
   const [nextPw, setNextPw] = useState("");
@@ -552,11 +539,16 @@ export function ChangePasswordModal({
         setSaving(false);
         return;
       }
-      await patchProfile({
-        enterprise_settings: {
-          security: { passwordUpdatedAt: new Date().toISOString() },
-        },
-      });
+      const iso = new Date().toISOString();
+      if (persistPasswordTimestamp) {
+        await persistPasswordTimestamp(iso);
+      } else {
+        await patchProfile({
+          enterprise_settings: {
+            security: { passwordUpdatedAt: iso },
+          },
+        });
+      }
       onPasswordChanged();
       setCurrent("");
       setNextPw("");
@@ -669,10 +661,4 @@ export function ChangePasswordModal({
   );
 }
 
-export function sectorLabel(lang: Locale, value: string): string {
-  return sectors[lang].find((s) => s.value === value)?.label ?? value;
-}
-
-export function sizeLabel(lang: Locale, value: string): string {
-  return sizes[lang].find((s) => s.value === value)?.label ?? value;
-}
+export { sectorLabel, sizeLabel } from "@/lib/enterprise/sectors";

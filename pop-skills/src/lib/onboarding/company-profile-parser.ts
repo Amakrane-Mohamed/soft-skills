@@ -32,5 +32,6 @@ export function parseCompanyProfileFromMetadata(
     phone: typeof o.phone === "string" ? o.phone : "",
     contactFullName: typeof o.contactFullName === "string" ? o.contactFullName : "",
     addressLine: typeof o.addressLine === "string" ? o.addressLine : "",
+    logoUrl: typeof o.logoUrl === "string" ? o.logoUrl : "",
   };
 }

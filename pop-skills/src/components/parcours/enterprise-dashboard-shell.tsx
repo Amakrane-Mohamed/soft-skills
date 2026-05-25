@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Urbanist } from "next/font/google";
 import { EnterpriseDashboardNav } from "@/components/parcours/enterprise-dashboard-nav";
+import { DashboardSidebarAvatar } from "@/components/ui/dashboard-sidebar-avatar";
 
 const urbanist = Urbanist({
   subsets: ["latin"],
@@ -13,6 +14,7 @@ type Props = {
   locale: string;
   companyName: string;
   accountEmail: string;
+  avatarUrl?: string;
   collapseSidebarLabel: string;
   logoutAriaLabel: string;
   children: React.ReactNode;
@@ -22,6 +24,7 @@ export function EnterpriseDashboardShell({
   locale,
   companyName,
   accountEmail,
+  avatarUrl,
   collapseSidebarLabel,
   logoutAriaLabel,
   children,
@@ -29,7 +32,7 @@ export function EnterpriseDashboardShell({
   return (
     <main className="min-h-screen bg-[#EAF4FB] p-4">
       <div className="flex min-h-[calc(100vh-2rem)] gap-4">
-        <aside className="flex w-[271px] shrink-0 flex-col justify-between rounded-2xl border-r border-[#E4E4E7] bg-white px-4 pb-4 pt-6">
+        <aside className="flex w-[271px] shrink-0 flex-col rounded-2xl border-r border-[#E4E4E7] bg-white px-4 pb-4 pt-6">
           <div>
             <div className="flex items-center justify-between">
               <Image
@@ -59,15 +62,15 @@ export function EnterpriseDashboardShell({
             <EnterpriseDashboardNav locale={locale} urbanistClassName={urbanist.className} />
           </div>
 
-          <div className="flex items-center justify-between rounded-xl border border-[#E4E4E7] bg-white p-3">
-            <div className="flex items-center gap-2.5">
-              <div className="size-8 rounded-full bg-[#E4E4E7]" aria-hidden />
-              <div className={`${urbanist.className}`}>
-                <p className="text-sm font-medium text-[#18181B]">{companyName}</p>
-                <p className="text-xs text-[#71717A]">{accountEmail}</p>
+          <div className="mt-auto flex min-w-0 items-center gap-2 rounded-xl border border-[#E4E4E7] bg-white p-3">
+            <div className="flex min-w-0 flex-1 items-center gap-2.5">
+              <DashboardSidebarAvatar imageUrl={avatarUrl} />
+              <div className={`${urbanist.className} min-w-0`}>
+                <p className="truncate text-sm font-medium text-[#18181B]">{companyName}</p>
+                <p className="truncate text-xs text-[#71717A]">{accountEmail}</p>
               </div>
             </div>
-            <Link href={`/${locale}/auth/logout`} className="text-[#52525B]" aria-label={logoutAriaLabel}>
+            <Link href={`/${locale}/auth/logout`} className="shrink-0 text-[#52525B]" aria-label={logoutAriaLabel}>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
                 <path
                   d="M6 2.5H4.5C3.94772 2.5 3.5 2.94772 3.5 3.5V12.5C3.5 13.0523 3.94772 13.5 4.5 13.5H6"

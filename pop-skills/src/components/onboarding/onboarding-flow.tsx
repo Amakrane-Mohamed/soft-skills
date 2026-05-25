@@ -14,11 +14,11 @@ type OnboardingFlowProps = {
 };
 
 function getProfileTarget(locale: Locale, profile: OnboardingProfileKind) {
-  if (profile === "student") {
-    return `/${locale}/onboarding/etudiant`;
-  }
   if (profile === "company") {
     return `/${locale}/onboarding/entreprise/info`;
+  }
+  if (profile === "student" || profile === "remobilization" || profile === "reconversion") {
+    return `/${locale}/onboarding/etudiant/welcome`;
   }
   return `/${locale}/onboarding/profile`;
 }

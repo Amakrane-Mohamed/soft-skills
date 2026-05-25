@@ -13,7 +13,8 @@ import {
   signupPrimaryButtonClass,
 } from "@/lib/auth-ui";
 import { SHOW_GOOGLE_AUTH } from "@/lib/auth-features";
-import { signupSchema, type SignupInput } from "@/lib/schemas/auth";
+import { signInWithOAuthAndRedirect } from "@/lib/supabase/oauth-browser";
+import { createSignupSchema, type SignupInput } from "@/lib/schemas/auth";
 import type { OnboardingProfileKind } from "@/components/onboarding/profile-role-step";
 import {
   getPostSignupDestination,
@@ -46,6 +47,7 @@ const copy: Record<
     /** Shown when e-mail confirmation is required on entreprise signup */
     checkEmailCompanyHint: string;
     genericError: string;
+    emailRateLimitError: string;
   }
 > = {
   fr: {
@@ -70,6 +72,8 @@ const copy: Record<
     checkEmailCompanyHint:
       "Pour l’espace entreprise, la suite est l’étape « Informations de l’entreprise ». Si vous êtes déjà confirmé, connectez-vous ci-dessous.",
     genericError: "Impossible de créer le compte. Réessayez.",
+    emailRateLimitError:
+      "Limite d’envoi d’e-mails Supabase atteinte. Réessayez plus tard, ou désactivez la confirmation par e-mail dans Supabase (Authentication).",
   },
   en: {
     badge: "Sign up",
@@ -93,14 +97,30 @@ const copy: Record<
     checkEmailCompanyHint:
       "For the company path, you’ll continue with “Company information”. Already confirmed? Sign in below.",
     genericError: "Could not create account. Please try again.",
+    emailRateLimitError:
+      "Supabase email limit reached. Try again later, or disable email confirmation in Supabase (Authentication).",
   },
 };
+
+function formatSignupAuthError(
+  message: string | undefined,
+  t: (typeof copy)["fr"],
+): string {
+  const m = (message ?? "").toLowerCase();
+  if (
+    m.includes("email rate limit") ||
+    m.includes("over_email_send_rate")
+  ) {
+    return t.emailRateLimitError;
+  }
+  return message?.trim() || t.genericError;
+}
 
 const labelClass = "text-sm font-medium leading-[143%] text-[#18181B]";
 
 type SignupFormProps = {
   locale: Locale;
-  /** From `/auth/signup?profile=company` after choosing on `/rejoindre` */
+  /** Optional `?profile=` from `/rejoindre`; if omitted, user picks role after sign-up on `/onboarding/profile`. */
   profileQuery: string | null;
   className?: string;
 };
@@ -120,15 +140,15 @@ export function SignupForm({ locale, profileQuery, className }: SignupFormProps)
   const companySignup = selectedProfile === "company";
 
   const form = useForm<SignupInput>({
-    resolver: zodResolver(signupSchema),
+    resolver: zodResolver(createSignupSchema(locale)),
     defaultValues: {
       lastName: "",
       firstName: "",
       email: "",
       password: "",
     },
-    mode: "onSubmit",
-    reValidateMode: "onSubmit",
+    mode: "onBlur",
+    reValidateMode: "onChange",
   });
 
   const onSubmit = form.handleSubmit(async (values) => {
@@ -139,15 +159,13 @@ export function SignupForm({ locale, profileQuery, className }: SignupFormProps)
     const origin = window.location.origin;
     const fullName = `${values.firstName} ${values.lastName}`.trim();
 
-    const profileMeta =
+    const profileMeta: Record<string, string> =
       selectedProfile !== null
         ? {
             onboarding_profile: selectedProfile,
             role: roleForProfile(selectedProfile),
           }
-        : {
-            role: "pending" as const,
-          };
+        : {};
 
     const callbackUrl =
       selectedProfile !== null
@@ -171,7 +189,7 @@ export function SignupForm({ locale, profileQuery, className }: SignupFormProps)
     setSubmitting(false);
 
     if (error) {
-      setAuthError(error.message || t.genericError);
+      setAuthError(formatSignupAuthError(error.message, t));
       return;
     }
 
@@ -188,18 +206,22 @@ export function SignupForm({ locale, profileQuery, className }: SignupFormProps)
     setOauthLoading(true);
     setAuthError(null);
     const origin = window.location.origin;
-    const redirectTo =
-      selectedProfile !== null
-        ? `${origin}/${locale}/auth/callback?profile=${encodeURIComponent(selectedProfile)}`
-        : `${origin}/${locale}/auth/callback`;
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo },
-    });
-    if (error) {
-      setAuthError(error.message);
-      setOauthLoading(false);
+    const params = new URLSearchParams();
+    if (selectedProfile !== null) {
+      params.set("profile", selectedProfile);
     }
+    const qs = params.toString();
+    const redirectTo = `${origin}/${locale}/auth/callback${qs ? `?${qs}` : ""}`;
+
+    await signInWithOAuthAndRedirect({
+      supabase,
+      provider: "google",
+      redirectTo,
+      onError: (message) => {
+        setAuthError(message);
+        setOauthLoading(false);
+      },
+    });
   }
 
   const cardMax = companySignup ? "max-w-[640px]" : "max-w-[840px]";
