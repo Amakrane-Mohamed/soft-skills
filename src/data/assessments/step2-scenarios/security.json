@@ -1,0 +1,108 @@
+{
+  "sectorId": "security",
+  "labelFr": "Sécurité-Défense (Cybersécurité, Sécurité privée, Armée, Police)",
+  "labelEn": "Security & Defense (Cybersecurity, Private Security, Military, Police)",
+  "softSkills": ["Maîtrise de soi", "Rigueur", "Capacité d'analyse", "Réactivité", "Discrétion", "Prise de décision sous pression", "Travail en équipe"],
+  "scenarios": [
+    {
+      "id": "sec_s1",
+      "textFr": "Lors d'une ronde de surveillance, vous remarquez un comportement suspect. Comment réagissez-vous ?",
+      "textEn": "During a patrol, you notice suspicious behavior. How do you react?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous observez discrètement et informez votre supérieur.", "labelEn": "You observe discreetly and inform your supervisor.", "score": 3 },
+        { "key": "B", "labelFr": "Vous interpellez directement la personne sans analyse.", "labelEn": "You confront the person directly without analysis.", "score": 0 },
+        { "key": "C", "labelFr": "Vous ignorez la situation.", "labelEn": "You ignore the situation.", "score": 0 }
+      ]
+    },
+    {
+      "id": "sec_s2",
+      "textFr": "Une alerte est déclenchée sur un potentiel cyberattaque. Quelle est votre première action ?",
+      "textEn": "An alert is triggered for a potential cyberattack. What is your first action?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous analysez la menace et appliquez le protocole de sécurité.", "labelEn": "You analyze the threat and apply security protocol.", "score": 3 },
+        { "key": "B", "labelFr": "Vous attendez que quelqu'un d'autre intervienne.", "labelEn": "You wait for someone else to intervene.", "score": 0 },
+        { "key": "C", "labelFr": "Vous coupez tous les systèmes sans analyse.", "labelEn": "You shut down all systems without analysis.", "score": 1 }
+      ]
+    },
+    {
+      "id": "sec_s3",
+      "textFr": "Un collègue divulgue des informations confidentielles en dehors du cadre professionnel. Que faites-vous ?",
+      "textEn": "A colleague discloses confidential information outside work. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous lui rappelez les règles de confidentialité.", "labelEn": "You remind them of confidentiality rules.", "score": 3 },
+        { "key": "B", "labelFr": "Vous ne dites rien pour éviter des conflits.", "labelEn": "You say nothing to avoid conflict.", "score": 0 },
+        { "key": "C", "labelFr": "Vous signalez immédiatement l'incident à votre supérieur.", "labelEn": "You immediately report the incident to your supervisor.", "score": 2 }
+      ]
+    },
+    {
+      "id": "sec_s4",
+      "textFr": "Vous êtes confronté(e) à une situation d'urgence nécessitant une décision rapide. Comment agissez-vous ?",
+      "textEn": "You face an emergency requiring a quick decision. How do you act?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous appliquez les procédures et gardez votre sang-froid.", "labelEn": "You apply procedures and keep your composure.", "score": 3 },
+        { "key": "B", "labelFr": "Vous attendez des ordres avant d'agir.", "labelEn": "You wait for orders before acting.", "score": 1 },
+        { "key": "C", "labelFr": "Vous agissez de manière instinctive sans évaluer la situation.", "labelEn": "You act instinctively without evaluating the situation.", "score": 0 }
+      ]
+    },
+    {
+      "id": "sec_s5",
+      "textFr": "Un collègue reçoit un email suspect lui demandant des informations confidentielles. Il vous consulte. Que faites-vous ?",
+      "textEn": "A colleague receives a suspicious email asking for confidential info. They consult you. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Je lui recommande de ne pas cliquer sur le lien et d'alerter l'équipe cybersécurité.", "labelEn": "I recommend not clicking the link and alerting the cybersecurity team.", "score": 3 },
+        { "key": "B", "labelFr": "J'ouvre moi-même le lien pour voir de quoi il s'agit.", "labelEn": "I open the link myself to see what it is.", "score": 0 },
+        { "key": "C", "labelFr": "Je lui dis de ne pas s'inquiéter et de supprimer l'email.", "labelEn": "I tell them not to worry and delete the email.", "score": 0 }
+      ]
+    },
+    {
+      "id": "sec_s6",
+      "textFr": "En analysant un serveur, vous remarquez une vulnérabilité critique. Que faites-vous ?",
+      "textEn": "Analyzing a server, you notice a critical vulnerability. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Je documente la faille, alerte mon équipe et propose une solution temporaire.", "labelEn": "I document the flaw, alert my team and propose a temporary fix.", "score": 3 },
+        { "key": "B", "labelFr": "Je corrige la faille discrètement sans en informer personne.", "labelEn": "I fix it discreetly without informing anyone.", "score": 1 },
+        { "key": "C", "labelFr": "J'en parle uniquement à mon manager et attends ses instructions.", "labelEn": "I only tell my manager and wait for instructions.", "score": 2 }
+      ]
+    },
+    {
+      "id": "sec_s7",
+      "textFr": "Un message inquiétant apparaît : tous les fichiers sont cryptés et une rançon est demandée. Que faites-vous ?",
+      "textEn": "A worrying message appears: files are encrypted and ransom is demanded. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "J'isole immédiatement les machines infectées du réseau et j'informe l'équipe IT.", "labelEn": "I immediately isolate infected machines and inform IT.", "score": 3 },
+        { "key": "B", "labelFr": "Je redémarre les ordinateurs en espérant que cela règle le problème.", "labelEn": "I restart computers hoping it fixes the problem.", "score": 0 },
+        { "key": "C", "labelFr": "Je contacte les hackers pour négocier une réduction de la rançon.", "labelEn": "I contact hackers to negotiate a lower ransom.", "score": 0 }
+      ]
+    },
+    {
+      "id": "sec_s8",
+      "textFr": "Vous surprenez un collègue en train de donner son mot de passe professionnel à un autre employé. Que faites-vous ?",
+      "textEn": "You catch a colleague sharing their work password. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Je lui explique les risques et l'encourage à changer immédiatement son code d'accès.", "labelEn": "I explain the risks and encourage them to change their password immediately.", "score": 3 },
+        { "key": "B", "labelFr": "Je le signale immédiatement à la direction.", "labelEn": "I immediately report to management.", "score": 2 },
+        { "key": "C", "labelFr": "Je ne dis rien, ce n'est pas mon problème.", "labelEn": "I say nothing, it's not my problem.", "score": 0 }
+      ]
+    },
+    {
+      "id": "sec_s9",
+      "textFr": "Un client signale avoir reçu des emails contenant des données internes de votre entreprise. Que faites-vous ?",
+      "textEn": "A client reports receiving emails with your company's internal data. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "J'alerte immédiatement l'équipe cybersécurité et j'analyse les logs.", "labelEn": "I immediately alert cybersecurity and analyze logs.", "score": 3 },
+        { "key": "B", "labelFr": "J'en parle à mes supérieurs, mais j'attends avant d'entreprendre quoi que ce soit.", "labelEn": "I tell superiors but wait before doing anything.", "score": 1 },
+        { "key": "C", "labelFr": "J'essaie de contacter directement le client pour plus de détails avant d'agir.", "labelEn": "I try to contact the client for more details before acting.", "score": 2 }
+      ]
+    },
+    {
+      "id": "sec_s10",
+      "textFr": "Vous remarquez qu'un collègue installe un programme non approuvé sur son poste. Que faites-vous ?",
+      "textEn": "You notice a colleague installing unapproved software on their workstation. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Je lui explique les risques et je lui recommande de désinstaller le logiciel.", "labelEn": "I explain risks and recommend uninstalling the software.", "score": 3 },
+        { "key": "B", "labelFr": "Je ne dis rien tant qu'aucun problème n'apparaît.", "labelEn": "I say nothing as long as no problem appears.", "score": 0 },
+        { "key": "C", "labelFr": "J'informe directement l'équipe cybersécurité.", "labelEn": "I directly inform the cybersecurity team.", "score": 2 }
+      ]
+    }
+  ]
+}

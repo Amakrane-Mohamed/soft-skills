@@ -16,7 +16,7 @@ export function DashboardNavSettingsIcon({ stroke }: { stroke: string }) {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <path
+      <path  
         d="M8 13C9.10457 13 10 12.1046 10 11C10 9.89543 9.10457 9 8 9C6.89543 9 6 9.89543 6 11C6 12.1046 6.89543 13 8 13Z"
         stroke={stroke}
         strokeWidth="1.5"

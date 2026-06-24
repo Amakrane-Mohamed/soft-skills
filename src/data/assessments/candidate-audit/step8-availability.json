@@ -1,0 +1,23 @@
+{
+  "titleFr": "Disponibilité",
+  "titleEn": "Availability",
+  "contractsTitleFr": "Je recherche :",
+  "contractsTitleEn": "I am looking for:",
+  "mobilityTitleFr": "Mobilité :",
+  "mobilityTitleEn": "Mobility:",
+  "contractTypes": [
+    { "id": "stage", "labelFr": "Stage", "labelEn": "Internship" },
+    { "id": "alternance", "labelFr": "Alternance", "labelEn": "Work-study" },
+    { "id": "cdd", "labelFr": "CDD", "labelEn": "Fixed-term contract" },
+    { "id": "cdi", "labelFr": "CDI", "labelEn": "Permanent contract" },
+    { "id": "freelance", "labelFr": "Freelance", "labelEn": "Freelance" },
+    { "id": "immersion", "labelFr": "Immersion professionnelle", "labelEn": "Professional immersion" }
+  ],
+  "mobilityOptions": [
+    { "id": "ville", "labelFr": "Ma ville uniquement", "labelEn": "My city only" },
+    { "id": "departement", "labelFr": "Mon département", "labelEn": "My department" },
+    { "id": "region", "labelFr": "Ma région", "labelEn": "My region" },
+    { "id": "france", "labelFr": "Toute la France", "labelEn": "All of France" },
+    { "id": "international", "labelFr": "International", "labelEn": "International" }
+  ]
+}

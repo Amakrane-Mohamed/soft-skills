@@ -1,0 +1,22 @@
+{
+  "titleFr": "Capacité d'intégration",
+  "titleEn": "Integration capacity",
+  "welcomeCapacity": [
+    { "id": "1", "labelFr": "1 candidat", "labelEn": "1 candidate" },
+    { "id": "2-5", "labelFr": "2 à 5 candidats", "labelEn": "2 to 5 candidates" },
+    { "id": "5-10", "labelFr": "5 à 10 candidats", "labelEn": "5 to 10 candidates" },
+    { "id": "10+", "labelFr": "Plus de 10 candidats", "labelEn": "More than 10 candidates" }
+  ],
+  "supervisionCapacity": [
+    { "id": "forte", "labelFr": "Forte", "labelEn": "Strong" },
+    { "id": "moyenne", "labelFr": "Moyenne", "labelEn": "Medium" },
+    { "id": "faible", "labelFr": "Faible", "labelEn": "Low" }
+  ],
+  "successOutcomes": [
+    { "id": "stage", "labelFr": "Stage", "labelEn": "Internship" },
+    { "id": "alternance", "labelFr": "Alternance", "labelEn": "Work-study" },
+    { "id": "cdd", "labelFr": "CDD", "labelEn": "Fixed-term" },
+    { "id": "cdi", "labelFr": "CDI", "labelEn": "Permanent" },
+    { "id": "freelance", "labelFr": "Freelance", "labelEn": "Freelance" }
+  ]
+}

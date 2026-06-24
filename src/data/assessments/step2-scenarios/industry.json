@@ -1,0 +1,119 @@
+{
+  "sectorId": "industry",
+  "labelFr": "Industrie",
+  "labelEn": "Industry",
+  "softSkills": [
+    "Rigueur",
+    "Sécurité",
+    "Travail en équipe",
+    "Organisation",
+    "Adaptabilité",
+    "Résolution de problèmes",
+    "Communication",
+    "Fiabilité",
+    "Gestion du stress",
+    "Initiative"
+  ],
+  "scenarios": [
+    {
+      "id": "industry_s1",
+      "textFr": "Vous constatez un défaut de qualité sur une ligne de production. Que faites-vous ?",
+      "textEn": "You notice a quality defect on a production line. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous arrêtez la ligne, signalez et analysez la cause.", "labelEn": "You stop the line, report and analyze the cause.", "score": 3 },
+        { "key": "B", "labelFr": "Vous continuez la production pour respecter les délais.", "labelEn": "You continue production to meet deadlines.", "score": 0 },
+        { "key": "C", "labelFr": "Vous corrigez discrètement sans informer l'équipe.", "labelEn": "You fix discreetly without informing the team.", "score": 1 }
+      ]
+    },
+    {
+      "id": "industry_s2",
+      "textFr": "Une machine tombe en panne en pleine production. Comment réagissez-vous ?",
+      "textEn": "A machine breaks down during production. How do you react?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous alertez la maintenance et réorganisez les tâches.", "labelEn": "You alert maintenance and reorganize tasks.", "score": 3 },
+        { "key": "B", "labelFr": "Vous attendez sans rien faire.", "labelEn": "You wait without doing anything.", "score": 0 },
+        { "key": "C", "labelFr": "Vous tentez une réparation sans compétence.", "labelEn": "You attempt repair without skills.", "score": 0 }
+      ]
+    },
+    {
+      "id": "industry_s3",
+      "textFr": "Un collègue ne porte pas ses équipements de protection. Que faites-vous ?",
+      "textEn": "A colleague isn't wearing protective equipment. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous lui rappelez les règles de sécurité avec bienveillance.", "labelEn": "You kindly remind them of safety rules.", "score": 3 },
+        { "key": "B", "labelFr": "Vous ignorez la situation.", "labelEn": "You ignore the situation.", "score": 0 },
+        { "key": "C", "labelFr": "Vous signalez immédiatement sans lui en parler.", "labelEn": "You report immediately without talking to them.", "score": 2 }
+      ]
+    },
+    {
+      "id": "industry_s4",
+      "textFr": "Vous devez respecter un délai serré avec des matières premières limitées. Comment priorisez-vous ?",
+      "textEn": "You must meet a tight deadline with limited raw materials. How do you prioritize?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous planifiez la production avec l'équipe et optimisez les ressources.", "labelEn": "You plan production with the team and optimize resources.", "score": 3 },
+        { "key": "B", "labelFr": "Vous travaillez plus vite sans coordination.", "labelEn": "You work faster without coordination.", "score": 1 },
+        { "key": "C", "labelFr": "Vous abandonnez une partie de la commande.", "labelEn": "You abandon part of the order.", "score": 0 }
+      ]
+    },
+    {
+      "id": "industry_s5",
+      "textFr": "Un nouveau process de fabrication est introduit. Comment vous adaptez-vous ?",
+      "textEn": "A new manufacturing process is introduced. How do you adapt?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous vous formez activement et posez des questions.", "labelEn": "You actively train and ask questions.", "score": 3 },
+        { "key": "B", "labelFr": "Vous continuez comme avant.", "labelEn": "You continue as before.", "score": 0 },
+        { "key": "C", "labelFr": "Vous critiquez le changement sans essayer.", "labelEn": "You criticize the change without trying.", "score": 0 }
+      ]
+    },
+    {
+      "id": "industry_s6",
+      "textFr": "Vous détectez une anomalie sur un produit fini avant expédition. Que faites-vous ?",
+      "textEn": "You detect an anomaly on a finished product before shipping. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous isolez le lot et informez le responsable qualité.", "labelEn": "You isolate the batch and inform quality manager.", "score": 3 },
+        { "key": "B", "labelFr": "Vous laissez partir la marchandise.", "labelEn": "You let the goods ship.", "score": 0 },
+        { "key": "C", "labelFr": "Vous corrigez seul sans traçabilité.", "labelEn": "You fix alone without traceability.", "score": 1 }
+      ]
+    },
+    {
+      "id": "industry_s7",
+      "textFr": "L'équipe est en tension après un incident. Comment contribuez-vous à l'apaisement ?",
+      "textEn": "The team is tense after an incident. How do you help calm things?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous favorisez le dialogue et proposez un debrief constructif.", "labelEn": "You encourage dialogue and propose constructive debrief.", "score": 3 },
+        { "key": "B", "labelFr": "Vous prenez parti et alimentez le conflit.", "labelEn": "You take sides and fuel conflict.", "score": 0 },
+        { "key": "C", "labelFr": "Vous évitez toute discussion.", "labelEn": "You avoid any discussion.", "score": 1 }
+      ]
+    },
+    {
+      "id": "industry_s8",
+      "textFr": "Vous recevez une consigne de production peu claire. Comment procédez-vous ?",
+      "textEn": "You receive unclear production instructions. How do you proceed?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous demandez des précisions avant de démarrer.", "labelEn": "You ask for clarification before starting.", "score": 3 },
+        { "key": "B", "labelFr": "Vous improvisez selon votre interprétation.", "labelEn": "You improvise based on your interpretation.", "score": 1 },
+        { "key": "C", "labelFr": "Vous refusez de travailler.", "labelEn": "You refuse to work.", "score": 0 }
+      ]
+    },
+    {
+      "id": "industry_s9",
+      "textFr": "Un pic de commandes nécessite des heures supplémentaires. Comment réagissez-vous ?",
+      "textEn": "An order peak requires overtime. How do you react?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous vous organisez avec l'équipe pour maintenir la qualité.", "labelEn": "You organize with the team to maintain quality.", "score": 3 },
+        { "key": "B", "labelFr": "Vous sacrifiez la qualité pour aller plus vite.", "labelEn": "You sacrifice quality to go faster.", "score": 0 },
+        { "key": "C", "labelFr": "Vous refusez toute adaptation.", "labelEn": "You refuse any adaptation.", "score": 0 }
+      ]
+    },
+    {
+      "id": "industry_s10",
+      "textFr": "Vous devez transmettre un savoir-faire à un nouvel opérateur. Comment l'accompagnez-vous ?",
+      "textEn": "You must pass know-how to a new operator. How do you support them?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous démontrez les gestes et vérifiez leur compréhension.", "labelEn": "You demonstrate gestures and verify understanding.", "score": 3 },
+        { "key": "B", "labelFr": "Vous lui donnez un document technique seul.", "labelEn": "You give them a technical document alone.", "score": 1 },
+        { "key": "C", "labelFr": "Vous le laissez observer sans explication.", "labelEn": "You let them observe without explanation.", "score": 0 }
+      ]
+    }
+  ]
+}

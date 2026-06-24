@@ -1,0 +1,31 @@
+{
+  "titleFr": "Formation & fidélisation",
+  "titleEn": "Training & retention",
+  "trainsSoftSkills": [
+    { "id": "oui-regulier", "labelFr": "Oui régulièrement", "labelEn": "Yes, regularly" },
+    { "id": "oui-ponctuel", "labelFr": "Oui ponctuellement", "labelEn": "Yes, occasionally" },
+    { "id": "reflexion", "labelFr": "En réflexion", "labelEn": "Considering it" },
+    { "id": "non", "labelFr": "Non", "labelEn": "No" }
+  ],
+  "trainingTopics": [
+    { "id": "communication", "labelFr": "Communication", "labelEn": "Communication" },
+    { "id": "leadership", "labelFr": "Leadership", "labelEn": "Leadership" },
+    { "id": "gestion-stress", "labelFr": "Gestion du stress", "labelEn": "Stress management" },
+    { "id": "management", "labelFr": "Management", "labelEn": "Management" },
+    { "id": "ie", "labelFr": "Intelligence émotionnelle", "labelEn": "Emotional intelligence" },
+    { "id": "diversite", "labelFr": "Diversité & Inclusion", "labelEn": "Diversity & Inclusion" },
+    { "id": "cohesion", "labelFr": "Cohésion d'équipe", "labelEn": "Team cohesion" },
+    { "id": "conflit", "labelFr": "Gestion de conflit", "labelEn": "Conflict management" },
+    { "id": "prise-parole", "labelFr": "Prise de parole", "labelEn": "Public speaking" },
+    { "id": "relation-client", "labelFr": "Relation client", "labelEn": "Customer relations" },
+    { "id": "confiance", "labelFr": "Confiance en soi", "labelEn": "Self-confidence" }
+  ],
+  "hrPriorities": [
+    { "id": "recruter", "labelFr": "Recruter", "labelEn": "Recruit" },
+    { "id": "fideliser", "labelFr": "Fidéliser", "labelEn": "Retain talent" },
+    { "id": "evoluer", "labelFr": "Faire évoluer les talents", "labelEn": "Develop talent" },
+    { "id": "cohesion", "labelFr": "Renforcer la cohésion", "labelEn": "Strengthen cohesion" },
+    { "id": "managers", "labelFr": "Développer les managers", "labelEn": "Develop managers" },
+    { "id": "turnover", "labelFr": "Réduire le turn-over", "labelEn": "Reduce turnover" }
+  ]
+}

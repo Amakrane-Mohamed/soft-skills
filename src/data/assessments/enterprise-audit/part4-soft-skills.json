@@ -1,0 +1,28 @@
+{
+  "titleFr": "Les soft-skills que vous recherchez",
+  "titleEn": "Soft skills you seek",
+  "pickCount": 10,
+  "rankCount": 5,
+  "skills": [
+    { "id": "communication", "labelFr": "Communication", "labelEn": "Communication", "referentialIds": ["communication-orale", "communication-ecrite"] },
+    { "id": "esprit-equipe", "labelFr": "Esprit d'équipe", "labelEn": "Team spirit", "referentialIds": ["travail-equipe", "sens-collectif"] },
+    { "id": "leadership", "labelFr": "Leadership", "labelEn": "Leadership", "referentialIds": ["leadership", "federer"] },
+    { "id": "gestion-stress", "labelFr": "Gestion du stress", "labelEn": "Stress management", "referentialIds": ["gestion-stress"] },
+    { "id": "adaptabilite", "labelFr": "Adaptabilité", "labelEn": "Adaptability", "referentialIds": ["flexibilite", "gestion-changement"] },
+    { "id": "creativite", "labelFr": "Créativité", "labelEn": "Creativity", "referentialIds": ["creativite", "innovation"] },
+    { "id": "empathie", "labelFr": "Empathie", "labelEn": "Empathy", "referentialIds": ["empathie", "ecoute-active"] },
+    { "id": "sens-service", "labelFr": "Sens du service", "labelEn": "Customer service", "referentialIds": ["sens-service"] },
+    { "id": "organisation", "labelFr": "Organisation", "labelEn": "Organization", "referentialIds": ["organisation", "priorisation"] },
+    { "id": "gestion-priorites", "labelFr": "Gestion des priorités", "labelEn": "Prioritization", "referentialIds": ["priorisation", "gestion-temps"] },
+    { "id": "resolution-problemes", "labelFr": "Résolution de problèmes", "labelEn": "Problem solving", "referentialIds": ["resolution-problemes", "analyse"] },
+    { "id": "esprit-critique", "labelFr": "Esprit critique", "labelEn": "Critical thinking", "referentialIds": ["esprit-critique", "analyse"] },
+    { "id": "resilience", "labelFr": "Résilience", "labelEn": "Resilience", "referentialIds": ["resilience"] },
+    { "id": "autonomie", "labelFr": "Autonomie", "labelEn": "Autonomy", "referentialIds": ["initiative", "responsabilisation"] },
+    { "id": "ethique", "labelFr": "Éthique professionnelle", "labelEn": "Professional ethics", "referentialIds": ["ethique", "integrite"] },
+    { "id": "apprentissage", "labelFr": "Capacité d'apprentissage", "labelEn": "Learning ability", "referentialIds": ["apprentissage-continu", "curiosite"] },
+    { "id": "negociation", "labelFr": "Négociation", "labelEn": "Negotiation", "referentialIds": ["negociation"] },
+    { "id": "intelligence-emotionnelle", "labelFr": "Intelligence émotionnelle", "labelEn": "Emotional intelligence", "referentialIds": ["empathie", "gestion-emotions"] },
+    { "id": "initiative", "labelFr": "Initiative", "labelEn": "Initiative", "referentialIds": ["initiative"] },
+    { "id": "rigueur", "labelFr": "Rigueur", "labelEn": "Rigor", "referentialIds": ["rigueur", "fiabilite"] }
+  ]
+}

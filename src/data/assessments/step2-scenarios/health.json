@@ -1,0 +1,108 @@
+{
+  "sectorId": "health",
+  "labelFr": "Santé",
+  "labelEn": "Healthcare",
+  "softSkills": ["Empathie", "Gestion du stress", "Communication professionnelle", "Esprit d'équipe", "Adaptabilité", "Responsabilité"],
+  "scenarios": [
+    {
+      "id": "health_s1",
+      "textFr": "Un patient refuse un traitement que vous jugez nécessaire. Que faites-vous ?",
+      "textEn": "A patient refuses treatment you consider necessary. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous prenez le temps de réexpliquer le traitement en répondant à ses craintes.", "labelEn": "You take time to re-explain the treatment addressing their fears.", "score": 3 },
+        { "key": "B", "labelFr": "Vous insistez fermement pour qu'il accepte.", "labelEn": "You insist firmly that they accept.", "score": 0 },
+        { "key": "C", "labelFr": "Vous abandonnez l'idée et passez au patient suivant.", "labelEn": "You give up and move to the next patient.", "score": 1 }
+      ]
+    },
+    {
+      "id": "health_s2",
+      "textFr": "Une erreur mineure est commise dans l'administration d'un soin. Que faites-vous ?",
+      "textEn": "A minor error is made administering care. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous signalez immédiatement l'erreur et corrigez la situation.", "labelEn": "You immediately report the error and correct the situation.", "score": 3 },
+        { "key": "B", "labelFr": "Vous corrigez discrètement sans en parler à personne.", "labelEn": "You fix it discreetly without telling anyone.", "score": 1 },
+        { "key": "C", "labelFr": "Vous ignorez l'erreur s'il n'y a pas de conséquence apparente.", "labelEn": "You ignore the error if there's no apparent consequence.", "score": 0 }
+      ]
+    },
+    {
+      "id": "health_s3",
+      "textFr": "Vous devez annoncer une mauvaise nouvelle à un patient ou à sa famille. Que faites-vous ?",
+      "textEn": "You must deliver bad news to a patient or their family. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous choisissez un cadre calme et adaptez votre ton avec empathie.", "labelEn": "You choose a calm setting and adapt your tone with empathy.", "score": 3 },
+        { "key": "B", "labelFr": "Vous annoncez directement la nouvelle sans trop entrer dans les détails.", "labelEn": "You announce directly without much detail.", "score": 1 },
+        { "key": "C", "labelFr": "Vous laissez un collègue le faire à votre place.", "labelEn": "You let a colleague do it instead.", "score": 0 }
+      ]
+    },
+    {
+      "id": "health_s4",
+      "textFr": "Vous êtes confronté(e) à une situation d'urgence dans votre service. Que faites-vous ?",
+      "textEn": "You face an emergency in your unit. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous appliquez les protocoles et collaborez rapidement avec vos collègues.", "labelEn": "You apply protocols and collaborate quickly with colleagues.", "score": 3 },
+        { "key": "B", "labelFr": "Vous attendez les consignes du médecin chef avant d'agir.", "labelEn": "You wait for the chief doctor's instructions before acting.", "score": 1 },
+        { "key": "C", "labelFr": "Vous paniquez et quittez la pièce pour appeler à l'aide.", "labelEn": "You panic and leave to call for help.", "score": 0 }
+      ]
+    },
+    {
+      "id": "health_s5",
+      "textFr": "Un collègue se montre agressif et tendu pendant son service. Que faites-vous ?",
+      "textEn": "A colleague is aggressive and tense during their shift. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous essayez de comprendre la source de sa tension et lui proposez un soutien.", "labelEn": "You try to understand the source of tension and offer support.", "score": 3 },
+        { "key": "B", "labelFr": "Vous répondez sur le même ton pour lui montrer vos limites.", "labelEn": "You respond in the same tone to show your limits.", "score": 0 },
+        { "key": "C", "labelFr": "Vous évitez tout contact avec lui pendant le reste de la journée.", "labelEn": "You avoid all contact for the rest of the day.", "score": 1 }
+      ]
+    },
+    {
+      "id": "health_s6",
+      "textFr": "Un patient vous fait des remarques désobligeantes ou discriminantes. Que faites-vous ?",
+      "textEn": "A patient makes offensive or discriminatory remarks. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous restez professionnel(le) et continuez à assurer les soins dans le respect.", "labelEn": "You stay professional and continue care with respect.", "score": 3 },
+        { "key": "B", "labelFr": "Vous le confrontez directement de manière sèche.", "labelEn": "You confront them bluntly.", "score": 0 },
+        { "key": "C", "labelFr": "Vous quittez la chambre sans terminer le soin.", "labelEn": "You leave the room without finishing care.", "score": 0 }
+      ]
+    },
+    {
+      "id": "health_s7",
+      "textFr": "Votre supérieur vous demande de rester en poste au-delà de vos horaires à cause d'un imprévu. Que faites-vous ?",
+      "textEn": "Your supervisor asks you to stay beyond your hours due to an unexpected event. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous évaluez vos capacités et acceptez si vous êtes en état de continuer.", "labelEn": "You assess your capacity and accept if you can continue.", "score": 3 },
+        { "key": "B", "labelFr": "Vous refusez systématiquement, même si l'unité est en sous-effectif.", "labelEn": "You systematically refuse even if understaffed.", "score": 0 },
+        { "key": "C", "labelFr": "Vous restez mais sans être pleinement impliqué(e).", "labelEn": "You stay but aren't fully engaged.", "score": 1 }
+      ]
+    },
+    {
+      "id": "health_s8",
+      "textFr": "Vous devez vous adapter à un nouveau logiciel de gestion des dossiers médicaux. Que faites-vous ?",
+      "textEn": "You must adapt to new medical records software. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous suivez une formation ou vous entraînez pour être opérationnel(le).", "labelEn": "You take training or practice to become operational.", "score": 3 },
+        { "key": "B", "labelFr": "Vous demandez aux autres de faire à votre place pendant un temps.", "labelEn": "You ask others to do it for you for a while.", "score": 1 },
+        { "key": "C", "labelFr": "Vous continuez avec vos anciennes méthodes, même si elles ne sont plus autorisées.", "labelEn": "You continue with old methods even if no longer allowed.", "score": 0 }
+      ]
+    },
+    {
+      "id": "health_s9",
+      "textFr": "Vous constatez qu'un protocole d'hygiène n'a pas été respecté par un collègue. Que faites-vous ?",
+      "textEn": "You notice a colleague didn't follow hygiene protocol. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous lui rappelez calmement les règles et proposez de le refaire ensemble.", "labelEn": "You calmly remind them of rules and offer to redo together.", "score": 3 },
+        { "key": "B", "labelFr": "Vous le signalez immédiatement sans en parler avec lui.", "labelEn": "You report immediately without talking to them.", "score": 2 },
+        { "key": "C", "labelFr": "Vous ne dites rien pour éviter un conflit.", "labelEn": "You say nothing to avoid conflict.", "score": 0 }
+      ]
+    },
+    {
+      "id": "health_s10",
+      "textFr": "Vous accompagnez une personne en fin de vie et sentez que la famille est perdue. Que faites-vous ?",
+      "textEn": "You accompany someone at end of life and sense the family is lost. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous prenez un moment pour les rassurer et répondre à leurs questions.", "labelEn": "You take a moment to reassure them and answer questions.", "score": 3 },
+        { "key": "B", "labelFr": "Vous leur dites que tout est entre les mains des médecins.", "labelEn": "You say everything is in the doctors' hands.", "score": 1 },
+        { "key": "C", "labelFr": "Vous évitez le contact pour ne pas vous impliquer émotionnellement.", "labelEn": "You avoid contact to not get emotionally involved.", "score": 0 }
+      ]
+    }
+  ]
+}

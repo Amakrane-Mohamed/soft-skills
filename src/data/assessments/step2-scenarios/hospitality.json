@@ -1,0 +1,108 @@
+{
+  "sectorId": "hospitality",
+  "labelFr": "Hôtellerie & Bien-être",
+  "labelEn": "Hospitality & Wellness",
+  "softSkills": ["Sens du service", "Empathie", "Communication professionnelle", "Adaptabilité", "Réactivité", "Sens du détail", "Esprit d'équipe", "Organisation", "Gestion du stress", "Leadership"],
+  "scenarios": [
+    {
+      "id": "hosp_s1",
+      "textFr": "Un client VIP arrive et la chambre qu'il a réservée n'est pas prête. Comment réagissez-vous ?",
+      "textEn": "A VIP guest arrives and their reserved room isn't ready. How do you react?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous l'accueillez avec une boisson, proposez un upgrade ou un espace lounge en attendant.", "labelEn": "You welcome them with a drink, offer an upgrade or lounge while waiting.", "score": 3 },
+        { "key": "B", "labelFr": "Vous lui expliquez que la chambre n'est pas prête et le laissez attendre dans le hall.", "labelEn": "You explain the room isn't ready and let them wait in the lobby.", "score": 1 },
+        { "key": "C", "labelFr": "Vous lui demandez de revenir plus tard.", "labelEn": "You ask them to come back later.", "score": 0 }
+      ]
+    },
+    {
+      "id": "hosp_s2",
+      "textFr": "Un client se plaint bruyamment du bruit dans son voisinage à 23h. Que faites-vous ?",
+      "textEn": "A guest loudly complains about noise from neighbors at 11pm. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous intervenez discrètement auprès des voisins et proposez une solution au client.", "labelEn": "You discreetly address neighbors and offer a solution to the guest.", "score": 3 },
+        { "key": "B", "labelFr": "Vous lui dites qu'il n'y a rien à faire à cette heure.", "labelEn": "You say there's nothing to be done at this hour.", "score": 0 },
+        { "key": "C", "labelFr": "Vous proposez un changement de chambre sans vérifier la disponibilité.", "labelEn": "You offer a room change without checking availability.", "score": 1 }
+      ]
+    },
+    {
+      "id": "hosp_s3",
+      "textFr": "Un client mécontent critique ouvertement l'établissement sur les réseaux sociaux en direct. Comment gérez-vous la situation ?",
+      "textEn": "An unhappy guest openly criticizes the hotel on social media in person. How do you handle it?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous l'écoutez, proposez une solution personnalisée et restez professionnel(le).", "labelEn": "You listen, offer a personalized solution and stay professional.", "score": 3 },
+        { "key": "B", "labelFr": "Vous ignorez ses remarques et passez à un autre client.", "labelEn": "You ignore their remarks and move to another guest.", "score": 0 },
+        { "key": "C", "labelFr": "Vous lui demandez de contacter le service client sans chercher à comprendre.", "labelEn": "You ask them to contact customer service without understanding.", "score": 1 }
+      ]
+    },
+    {
+      "id": "hosp_s4",
+      "textFr": "Un événement de l'hôtel subit un changement de dernière minute (salle indisponible). Comment vous adaptez-vous ?",
+      "textEn": "A hotel event has a last-minute change (room unavailable). How do you adapt?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous trouvez une solution alternative rapide avec votre équipe.", "labelEn": "You quickly find an alternative solution with your team.", "score": 3 },
+        { "key": "B", "labelFr": "Vous attendez les consignes de votre manager sans agir.", "labelEn": "You wait for manager instructions without acting.", "score": 1 },
+        { "key": "C", "labelFr": "Vous reportez l'événement à une date ultérieure.", "labelEn": "You postpone the event.", "score": 0 }
+      ]
+    },
+    {
+      "id": "hosp_s5",
+      "textFr": "Un client hésite longuement avant de réserver un spa coûteux. Comment le rassurez-vous ?",
+      "textEn": "A guest hesitates before booking an expensive spa treatment. How do you reassure them?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous valorisez la qualité de l'expérience et les bienfaits personnalisés.", "labelEn": "You highlight the quality and personalized benefits.", "score": 3 },
+        { "key": "B", "labelFr": "Vous attendez qu'il prenne sa décision seul.", "labelEn": "You wait for them to decide alone.", "score": 1 },
+        { "key": "C", "labelFr": "Vous lui proposez un rabais pour le convaincre.", "labelEn": "You offer a discount to convince them.", "score": 0 }
+      ]
+    },
+    {
+      "id": "hosp_s6",
+      "textFr": "Votre équipe est en sous-effectif pendant une période de forte affluence. Comment gérez-vous la situation ?",
+      "textEn": "Your team is understaffed during a busy period. How do you handle it?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous optimisez le travail en vous répartissant les tâches efficacement.", "labelEn": "You optimize work by distributing tasks efficiently.", "score": 3 },
+        { "key": "B", "labelFr": "Vous faites au mieux, mais sans changer votre rythme habituel.", "labelEn": "You do your best without changing your usual pace.", "score": 1 },
+        { "key": "C", "labelFr": "Vous prévenez la direction et demandez du renfort immédiatement.", "labelEn": "You alert management and request immediate backup.", "score": 2 }
+      ]
+    },
+    {
+      "id": "hosp_s7",
+      "textFr": "Un fournisseur important annule une livraison au dernier moment. Comment trouvez-vous une alternative ?",
+      "textEn": "An important supplier cancels a delivery at the last minute. How do you find an alternative?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous cherchez un autre fournisseur et adaptez votre organisation.", "labelEn": "You find another supplier and adapt your organization.", "score": 3 },
+        { "key": "B", "labelFr": "Vous abandonnez le service concerné.", "labelEn": "You abandon the affected service.", "score": 0 },
+        { "key": "C", "labelFr": "Vous attendez que votre manager trouve une solution.", "labelEn": "You wait for your manager to find a solution.", "score": 1 }
+      ]
+    },
+    {
+      "id": "hosp_s8",
+      "textFr": "Un client demande un service spécial qui n'est pas prévu (ex. petit-déjeuner en chambre à 4h). Que faites-vous ?",
+      "textEn": "A guest requests a special unplanned service (e.g. 4am room service). What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous essayez de personnaliser son expérience dans la mesure du possible.", "labelEn": "You try to personalize their experience as much as possible.", "score": 3 },
+        { "key": "B", "labelFr": "Vous lui expliquez que ce n'est pas faisable.", "labelEn": "You explain it's not feasible.", "score": 1 },
+        { "key": "C", "labelFr": "Vous acceptez sans savoir si vous pourrez répondre à sa demande.", "labelEn": "You accept without knowing if you can fulfill the request.", "score": 0 }
+      ]
+    },
+    {
+      "id": "hosp_s9",
+      "textFr": "Vous devez former un nouvel employé aux standards de l'hôtellerie haut de gamme. Comment vous y prenez-vous ?",
+      "textEn": "You must train a new employee on high-end hospitality standards. How do you proceed?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous l'accompagnez en lui expliquant les attentes et standards du secteur.", "labelEn": "You accompany them explaining sector standards and expectations.", "score": 3 },
+        { "key": "B", "labelFr": "Vous le laissez observer sans réelle explication.", "labelEn": "You let them observe without real explanation.", "score": 1 },
+        { "key": "C", "labelFr": "Vous lui donnez un manuel et lui demandez de s'adapter seul.", "labelEn": "You give them a manual and ask them to adapt alone.", "score": 0 }
+      ]
+    },
+    {
+      "id": "hosp_s10",
+      "textFr": "Un imprévu empêche la préparation d'un événement clé (mariage, séminaire). Que faites-vous ?",
+      "textEn": "An unexpected issue prevents preparation of a key event (wedding, seminar). What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous trouvez une alternative et adaptez l'organisation.", "labelEn": "You find an alternative and adapt the organization.", "score": 3 },
+        { "key": "B", "labelFr": "Vous informez les organisateurs et reportez l'événement.", "labelEn": "You inform organizers and postpone the event.", "score": 2 },
+        { "key": "C", "labelFr": "Vous attendez que la situation se résolve d'elle-même.", "labelEn": "You wait for the situation to resolve itself.", "score": 0 }
+      ]
+    }
+  ]
+}

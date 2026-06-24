@@ -1,0 +1,21 @@
+{
+  "titleFr": "Mon projet professionnel",
+  "titleEn": "My career project",
+  "targetJobLabelFr": "Quel métier vous attire le plus ?",
+  "targetJobLabelEn": "Which job attracts you most?",
+  "discoverJobLabelFr": "Quel métier aimeriez-vous découvrir ?",
+  "discoverJobLabelEn": "Which job would you like to explore?",
+  "expectationsTitleFr": "Qu'attendez-vous principalement de votre futur emploi ?",
+  "expectationsTitleEn": "What do you mainly expect from your future job?",
+  "expectations": [
+    { "id": "salaire", "labelFr": "Salaire", "labelEn": "Salary" },
+    { "id": "evolution", "labelFr": "Évolution", "labelEn": "Career growth" },
+    { "id": "stabilite", "labelFr": "Stabilité", "labelEn": "Stability" },
+    { "id": "sens", "labelFr": "Sens", "labelEn": "Meaning" },
+    { "id": "impact", "labelFr": "Impact", "labelEn": "Impact" },
+    { "id": "equilibre", "labelFr": "Équilibre vie pro / perso", "labelEn": "Work-life balance" },
+    { "id": "innovation", "labelFr": "Innovation", "labelEn": "Innovation" },
+    { "id": "apprentissage", "labelFr": "Apprentissage", "labelEn": "Learning" },
+    { "id": "ambiance", "labelFr": "Ambiance d'équipe", "labelEn": "Team atmosphere" }
+  ]
+}

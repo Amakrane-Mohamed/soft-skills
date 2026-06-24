@@ -1,0 +1,108 @@
+{
+  "sectorId": "law",
+  "labelFr": "Secteur du Droit",
+  "labelEn": "Legal Sector",
+  "softSkills": ["Rigueur", "Confidentialité", "Esprit d'analyse", "Communication", "Éthique", "Gestion du stress", "Posture professionnelle"],
+  "scenarios": [
+    {
+      "id": "law_s1",
+      "textFr": "Vous êtes stagiaire dans un cabinet d'avocats. Un client vous pose une question juridique complexe. Que faites-vous ?",
+      "textEn": "As a legal intern, a client asks you a complex legal question. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Je lui dis que je vais consulter mon responsable avant de lui répondre.", "labelEn": "I say I will consult my supervisor before answering.", "score": 3 },
+        { "key": "B", "labelFr": "Je lui réponds comme je le peux, même si je ne suis pas sûr(e).", "labelEn": "I answer as best I can even if I'm not sure.", "score": 0 },
+        { "key": "C", "labelFr": "Je lui dis que ce n'est pas mon rôle et je l'oriente vers Google.", "labelEn": "I say it's not my role and direct them to Google.", "score": 1 }
+      ]
+    },
+    {
+      "id": "law_s2",
+      "textFr": "Un collègue vous demande de modifier un détail mineur dans un dossier pour que cela colle avec la stratégie du client. Cela vous semble discutable. Que faites-vous ?",
+      "textEn": "A colleague asks you to modify a minor detail in a file to match the client's strategy. It seems questionable. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Je refuse de le faire et j'en parle à mon supérieur.", "labelEn": "I refuse and speak to my supervisor.", "score": 3 },
+        { "key": "B", "labelFr": "Je le fais pour ne pas créer de conflit.", "labelEn": "I do it to avoid conflict.", "score": 0 },
+        { "key": "C", "labelFr": "Je modifie en partie mais garde une trace au cas où.", "labelEn": "I partially modify but keep a record just in case.", "score": 1 }
+      ]
+    },
+    {
+      "id": "law_s3",
+      "textFr": "Vous êtes chargé(e) de relire un contrat important. Vous repérez une incohérence, mais vous êtes pressé(e) par le temps. Que faites-vous ?",
+      "textEn": "You're reviewing an important contract and spot an inconsistency but are pressed for time. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Je le signale tout de suite, même si cela retarde la livraison.", "labelEn": "I flag it immediately even if it delays delivery.", "score": 3 },
+        { "key": "B", "labelFr": "Je passe outre pour ne pas retarder le processus.", "labelEn": "I overlook it to avoid delaying the process.", "score": 0 },
+        { "key": "C", "labelFr": "Je le note dans un coin mais n'en parle que si on me pose la question.", "labelEn": "I note it but only mention it if asked.", "score": 1 }
+      ]
+    },
+    {
+      "id": "law_s4",
+      "textFr": "Lors d'une réunion avec un client, votre tuteur vous demande votre avis devant lui. Vous n'avez pas toutes les informations. Que faites-vous ?",
+      "textEn": "In a client meeting, your mentor asks your opinion in front of them. You don't have all the information. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Je donne un avis partiel avec précaution, et propose de compléter après.", "labelEn": "I give a cautious partial opinion and offer to complete it later.", "score": 3 },
+        { "key": "B", "labelFr": "Je tente de répondre pour ne pas perdre la face.", "labelEn": "I try to answer to save face.", "score": 0 },
+        { "key": "C", "labelFr": "Je réponds que je ne suis pas à l'aise de m'exprimer sur ce sujet.", "labelEn": "I say I'm not comfortable speaking on this topic.", "score": 2 }
+      ]
+    },
+    {
+      "id": "law_s5",
+      "textFr": "Vous avez accès à des documents confidentiels. Un ami vous demande s'ils concernent une entreprise qu'il connaît. Que faites-vous ?",
+      "textEn": "You have access to confidential documents. A friend asks if they concern a company they know. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Je lui dis clairement que je n'ai pas le droit d'en parler.", "labelEn": "I clearly say I'm not allowed to discuss it.", "score": 3 },
+        { "key": "B", "labelFr": "Je donne des indices flous sans être trop explicite.", "labelEn": "I give vague hints without being explicit.", "score": 0 },
+        { "key": "C", "labelFr": "Je lui en parle mais en lui demandant de ne rien dire.", "labelEn": "I tell them but ask them to keep it secret.", "score": 0 }
+      ]
+    },
+    {
+      "id": "law_s6",
+      "textFr": "Un client insiste pour adopter une stratégie que vous jugez risquée ou contraire à l'éthique. Que faites-vous ?",
+      "textEn": "A client insists on a strategy you consider risky or unethical. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Je lui expose les risques et lui propose des alternatives.", "labelEn": "I explain the risks and propose alternatives.", "score": 3 },
+        { "key": "B", "labelFr": "Je le laisse faire, après tout, il paie.", "labelEn": "I let them do it since they're paying.", "score": 0 },
+        { "key": "C", "labelFr": "Je transmets la question à mon responsable sans intervenir.", "labelEn": "I pass the question to my supervisor without intervening.", "score": 2 }
+      ]
+    },
+    {
+      "id": "law_s7",
+      "textFr": "Vous recevez un appel important en pleine rédaction d'un mémoire urgent. Que faites-vous ?",
+      "textEn": "You receive an important call while writing an urgent memo. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Je prends l'appel brièvement et je reprends mon travail juste après.", "labelEn": "I take the call briefly and resume work right after.", "score": 3 },
+        { "key": "B", "labelFr": "Je laisse sonner pour ne pas me déconcentrer.", "labelEn": "I let it ring to stay focused.", "score": 1 },
+        { "key": "C", "labelFr": "Je prends l'appel et oublie temporairement le mémoire.", "labelEn": "I take the call and temporarily forget the memo.", "score": 0 }
+      ]
+    },
+    {
+      "id": "law_s8",
+      "textFr": "Vous faites une erreur dans la rédaction d'un acte. Votre superviseur ne s'en rend pas compte. Que faites-vous ?",
+      "textEn": "You make an error drafting a document. Your supervisor doesn't notice. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Je la corrige discrètement et je l'en informe pour éviter les répétitions.", "labelEn": "I fix it discreetly and inform them to avoid repeats.", "score": 3 },
+        { "key": "B", "labelFr": "Je la corrige sans rien dire.", "labelEn": "I fix it without saying anything.", "score": 1 },
+        { "key": "C", "labelFr": "Je laisse comme ça, c'est trop tard.", "labelEn": "I leave it as is, it's too late.", "score": 0 }
+      ]
+    },
+    {
+      "id": "law_s9",
+      "textFr": "On vous demande de vulgariser un texte juridique complexe pour un client peu à l'aise avec le vocabulaire. Que faites-vous ?",
+      "textEn": "You're asked to simplify complex legal text for a client uncomfortable with legal vocabulary. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Je reformule de manière simple sans déformer le sens.", "labelEn": "I rephrase simply without distorting the meaning.", "score": 3 },
+        { "key": "B", "labelFr": "Je résume très brièvement sans explication.", "labelEn": "I summarize very briefly without explanation.", "score": 1 },
+        { "key": "C", "labelFr": "Je dis que c'est trop compliqué et que seul un avocat peut l'expliquer.", "labelEn": "I say it's too complicated for anyone but a lawyer to explain.", "score": 0 }
+      ]
+    },
+    {
+      "id": "law_s10",
+      "textFr": "Une audience a été avancée et vous avez peu de temps pour finaliser un dossier. Que faites-vous ?",
+      "textEn": "A hearing was moved up and you have little time to finalize a file. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Je priorise les éléments essentiels, quitte à laisser des détails de côté.", "labelEn": "I prioritize essential elements even if details are left aside.", "score": 3 },
+        { "key": "B", "labelFr": "Je travaille dans la précipitation sans me relire.", "labelEn": "I rush without proofreading.", "score": 0 },
+        { "key": "C", "labelFr": "Je reporte tout le reste de mon travail pour ne me concentrer que là-dessus.", "labelEn": "I postpone all other work to focus only on this.", "score": 2 }
+      ]
+    }
+  ]
+}

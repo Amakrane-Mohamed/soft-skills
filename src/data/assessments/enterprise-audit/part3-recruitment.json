@@ -1,0 +1,25 @@
+{
+  "titleFr": "Recrutement",
+  "titleEn": "Recruitment",
+  "currentlyRecruiting": [
+    { "id": "oui", "labelFr": "Oui", "labelEn": "Yes" },
+    { "id": "non", "labelFr": "Non", "labelEn": "No" },
+    { "id": "prevu-6mois", "labelFr": "Prévu dans les 6 mois", "labelEn": "Planned within 6 months" }
+  ],
+  "difficulties": [
+    { "id": "manque-candidats", "labelFr": "Manque de candidats", "labelEn": "Lack of candidates" },
+    { "id": "manque-technique", "labelFr": "Manque de compétences techniques", "labelEn": "Lack of technical skills" },
+    { "id": "manque-soft-skills", "labelFr": "Manque de soft-skills", "labelEn": "Lack of soft skills" },
+    { "id": "manque-culture", "labelFr": "Manque d'adéquation culturelle", "labelEn": "Cultural misfit" },
+    { "id": "turnover", "labelFr": "Turn-over important", "labelEn": "High turnover" },
+    { "id": "temps-long", "labelFr": "Temps de recrutement trop long", "labelEn": "Recruitment too slow" }
+  ],
+  "failureReasons": [
+    { "id": "mauvaise-integration", "labelFr": "Mauvaise intégration", "labelEn": "Poor onboarding" },
+    { "id": "manque-autonomie", "labelFr": "Manque d'autonomie", "labelEn": "Lack of autonomy" },
+    { "id": "difficultes-relationnelles", "labelFr": "Difficultés relationnelles", "labelEn": "Relationship issues" },
+    { "id": "manque-engagement", "labelFr": "Manque d'engagement", "labelEn": "Lack of engagement" },
+    { "id": "inadequation-culture", "labelFr": "Inadéquation avec la culture d'entreprise", "labelEn": "Culture mismatch" },
+    { "id": "technique-insuffisante", "labelFr": "Compétences techniques insuffisantes", "labelEn": "Insufficient technical skills" }
+  ]
+}

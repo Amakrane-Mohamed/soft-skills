@@ -1,0 +1,108 @@
+{
+  "sectorId": "construction",
+  "labelFr": "Secteur du BTP",
+  "labelEn": "Construction & Building",
+  "softSkills": ["Rigueur", "Sécurité", "Coordination", "Initiative", "Gestion du stress", "Communication sur le terrain", "Adaptabilité", "Travail d'équipe"],
+  "scenarios": [
+    {
+      "id": "btp_s1",
+      "textFr": "Un collègue ne porte pas son équipement de protection sur le chantier. Que faites-vous ?",
+      "textEn": "A colleague isn't wearing protective equipment on site. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Je lui rappelle calmement l'importance de la sécurité.", "labelEn": "I calmly remind them of the importance of safety.", "score": 3 },
+        { "key": "B", "labelFr": "Je n'interviens pas, ce n'est pas mon rôle.", "labelEn": "I don't intervene, it's not my role.", "score": 0 },
+        { "key": "C", "labelFr": "Je le signale directement au chef de chantier.", "labelEn": "I report directly to the site manager.", "score": 2 }
+      ]
+    },
+    {
+      "id": "btp_s2",
+      "textFr": "Vous constatez qu'un plan transmis aux ouvriers contient une erreur. Le chantier pourrait avancer dans la mauvaise direction. Que faites-vous ?",
+      "textEn": "You notice an error in plans given to workers. The site could proceed wrongly. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "J'interromps l'exécution et je demande une vérification immédiate.", "labelEn": "I stop execution and request immediate verification.", "score": 3 },
+        { "key": "B", "labelFr": "J'attends de voir si cela pose vraiment un problème.", "labelEn": "I wait to see if it really causes a problem.", "score": 1 },
+        { "key": "C", "labelFr": "Je continue les travaux pour ne pas prendre de retard.", "labelEn": "I continue work to avoid delays.", "score": 0 }
+      ]
+    },
+    {
+      "id": "btp_s3",
+      "textFr": "Un chef vous donne deux consignes contradictoires à quelques heures d'intervalle. Que faites-vous ?",
+      "textEn": "A supervisor gives you two contradictory instructions hours apart. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Je vais le voir directement pour clarifier les priorités.", "labelEn": "I go directly to clarify priorities.", "score": 3 },
+        { "key": "B", "labelFr": "Je fais ce que je crois être le mieux sans rien dire.", "labelEn": "I do what I think is best without saying anything.", "score": 1 },
+        { "key": "C", "labelFr": "Je demande à un collègue ce qu'il ferait à ma place.", "labelEn": "I ask a colleague what they would do.", "score": 2 }
+      ]
+    },
+    {
+      "id": "btp_s4",
+      "textFr": "Un nouveau collègue ne comprend pas le fonctionnement d'un engin de chantier. Que faites-vous ?",
+      "textEn": "A new colleague doesn't understand how site equipment works. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Je prends le temps de lui expliquer les bases, en veillant à la sécurité.", "labelEn": "I take time to explain basics while ensuring safety.", "score": 3 },
+        { "key": "B", "labelFr": "Je le laisse essayer par lui-même, il apprendra vite.", "labelEn": "I let them try alone, they'll learn fast.", "score": 0 },
+        { "key": "C", "labelFr": "Je l'envoie voir un autre collègue plus expérimenté.", "labelEn": "I send them to a more experienced colleague.", "score": 2 }
+      ]
+    },
+    {
+      "id": "btp_s5",
+      "textFr": "Il pleut fortement et les conditions de travail deviennent dangereuses. La direction n'a pas encore réagi. Que faites-vous ?",
+      "textEn": "Heavy rain makes working conditions dangerous. Management hasn't reacted. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "J'interpelle le chef de chantier pour réévaluer les conditions de sécurité.", "labelEn": "I alert the site manager to reassess safety conditions.", "score": 3 },
+        { "key": "B", "labelFr": "Je continue à travailler en espérant que ça passe.", "labelEn": "I keep working hoping it passes.", "score": 0 },
+        { "key": "C", "labelFr": "Je quitte le chantier de mon propre chef.", "labelEn": "I leave the site on my own.", "score": 1 }
+      ]
+    },
+    {
+      "id": "btp_s6",
+      "textFr": "Vous êtes sous pression pour terminer une tâche rapidement, mais vous sentez que cela pourrait compromettre la qualité. Que faites-vous ?",
+      "textEn": "You're pressured to finish quickly but quality may suffer. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "J'alerte sur les risques et propose un ajustement du planning.", "labelEn": "I alert on risks and propose schedule adjustment.", "score": 3 },
+        { "key": "B", "labelFr": "Je termine vite pour respecter les délais.", "labelEn": "I finish quickly to meet deadlines.", "score": 0 },
+        { "key": "C", "labelFr": "Je ralentis sans prévenir, pour prendre le temps nécessaire.", "labelEn": "I slow down without warning to take necessary time.", "score": 1 }
+      ]
+    },
+    {
+      "id": "btp_s7",
+      "textFr": "Une livraison de matériaux arrive, mais la zone de stockage n'est pas prête. Que faites-vous ?",
+      "textEn": "Materials arrive but storage area isn't ready. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "J'organise rapidement un espace sécurisé avec les moyens disponibles.", "labelEn": "I quickly organize a safe space with available means.", "score": 3 },
+        { "key": "B", "labelFr": "Je demande aux livreurs de repasser plus tard.", "labelEn": "I ask drivers to come back later.", "score": 2 },
+        { "key": "C", "labelFr": "Je laisse le matériel là où c'est possible, sans précaution particulière.", "labelEn": "I leave materials wherever possible without precautions.", "score": 0 }
+      ]
+    },
+    {
+      "id": "btp_s8",
+      "textFr": "Vous êtes en conflit avec un autre ouvrier qui n'écoute jamais vos remarques. Que faites-vous ?",
+      "textEn": "You're in conflict with a worker who never listens to your remarks. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Je lui parle calmement en dehors du chantier pour rétablir la communication.", "labelEn": "I talk calmly off-site to restore communication.", "score": 3 },
+        { "key": "B", "labelFr": "Je le confronte directement devant les autres.", "labelEn": "I confront them directly in front of others.", "score": 0 },
+        { "key": "C", "labelFr": "Je l'ignore complètement pour éviter les tensions.", "labelEn": "I ignore them completely to avoid tension.", "score": 1 }
+      ]
+    },
+    {
+      "id": "btp_s9",
+      "textFr": "Un contremaître vous confie une nouvelle tâche que vous ne maîtrisez pas encore. Que faites-vous ?",
+      "textEn": "A foreman assigns a task you don't yet master. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Je lui dis honnêtement que j'aurais besoin d'un accompagnement.", "labelEn": "I honestly say I need guidance.", "score": 3 },
+        { "key": "B", "labelFr": "Je tente de la faire seul sans poser de questions.", "labelEn": "I try alone without asking questions.", "score": 0 },
+        { "key": "C", "labelFr": "Je refuse en disant que ce n'est pas mon travail.", "labelEn": "I refuse saying it's not my job.", "score": 0 }
+      ]
+    },
+    {
+      "id": "btp_s10",
+      "textFr": "En fin de journée, une partie du chantier reste en désordre. Votre équipe est fatiguée. Que faites-vous ?",
+      "textEn": "At day's end, part of the site is messy. Your team is tired. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Je propose de faire un dernier effort collectif pour ranger rapidement.", "labelEn": "I propose a final collective effort to tidy up quickly.", "score": 3 },
+        { "key": "B", "labelFr": "Je laisse tout en l'état, on verra demain.", "labelEn": "I leave everything as is, we'll see tomorrow.", "score": 1 },
+        { "key": "C", "labelFr": "Je fais ma part et je pars sans m'assurer que les autres suivent.", "labelEn": "I do my part and leave without ensuring others follow.", "score": 2 }
+      ]
+    }
+  ]
+}

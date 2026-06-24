@@ -1,0 +1,108 @@
+{
+  "sectorId": "sport",
+  "labelFr": "Sport",
+  "labelEn": "Sport",
+  "softSkills": ["Résilience", "Travail d'équipe", "Discipline", "Gestion du stress", "Capacité d'apprentissage", "Éthique et fair-play", "Réactivité", "Motivation", "Esprit de compétition", "Gestion de l'échec"],
+  "scenarios": [
+    {
+      "id": "sport_s1",
+      "textFr": "Votre équipe est en difficulté lors d'une compétition. Comment motivez-vous les autres ?",
+      "textEn": "Your team is struggling in a competition. How do you motivate others?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous les encouragez et proposez une nouvelle stratégie.", "labelEn": "You encourage them and propose a new strategy.", "score": 3 },
+        { "key": "B", "labelFr": "Vous critiquez ceux qui font des erreurs.", "labelEn": "You criticize those making mistakes.", "score": 0 },
+        { "key": "C", "labelFr": "Vous attendez que le coach intervienne.", "labelEn": "You wait for the coach to intervene.", "score": 1 }
+      ]
+    },
+    {
+      "id": "sport_s2",
+      "textFr": "Vous subissez une blessure avant un événement clé. Comment réagissez-vous ?",
+      "textEn": "You suffer an injury before a key event. How do you react?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous adaptez votre entraînement et suivez les conseils médicaux.", "labelEn": "You adapt training and follow medical advice.", "score": 3 },
+        { "key": "B", "labelFr": "Vous continuez à jouer malgré la douleur.", "labelEn": "You keep playing despite the pain.", "score": 0 },
+        { "key": "C", "labelFr": "Vous abandonnez sans chercher d'alternative.", "labelEn": "You give up without seeking alternatives.", "score": 1 }
+      ]
+    },
+    {
+      "id": "sport_s3",
+      "textFr": "Un arbitre prend une décision injuste à votre encontre. Comment gérez-vous votre frustration ?",
+      "textEn": "A referee makes an unfair call against you. How do you handle frustration?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous restez concentré(e) et poursuivez le jeu.", "labelEn": "You stay focused and continue playing.", "score": 3 },
+        { "key": "B", "labelFr": "Vous protestez bruyamment et refusez de continuer.", "labelEn": "You protest loudly and refuse to continue.", "score": 0 },
+        { "key": "C", "labelFr": "Vous faites appel à votre entraîneur pour discuter calmement.", "labelEn": "You appeal to your coach to discuss calmly.", "score": 2 }
+      ]
+    },
+    {
+      "id": "sport_s4",
+      "textFr": "Un coéquipier refuse de passer la balle et joue individuellement. Que faites-vous ?",
+      "textEn": "A teammate won't pass and plays individually. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous lui en parlez calmement après le match.", "labelEn": "You talk calmly after the match.", "score": 3 },
+        { "key": "B", "labelFr": "Vous l'ignorez et jouez pour vous-même.", "labelEn": "You ignore them and play for yourself.", "score": 0 },
+        { "key": "C", "labelFr": "Vous lui criez dessus pour qu'il change d'attitude.", "labelEn": "You yell at them to change attitude.", "score": 0 }
+      ]
+    },
+    {
+      "id": "sport_s5",
+      "textFr": "Vous devez rapidement changer de stratégie pendant un match. Comment prenez-vous la décision ?",
+      "textEn": "You must quickly change strategy during a match. How do you decide?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous observez le jeu et proposez un ajustement efficace.", "labelEn": "You observe the game and propose an effective adjustment.", "score": 3 },
+        { "key": "B", "labelFr": "Vous attendez que quelqu'un d'autre réagisse.", "labelEn": "You wait for someone else to react.", "score": 1 },
+        { "key": "C", "labelFr": "Vous continuez comme prévu, même si cela ne fonctionne pas.", "labelEn": "You continue as planned even if it's not working.", "score": 0 }
+      ]
+    },
+    {
+      "id": "sport_s6",
+      "textFr": "Un sponsor potentiel hésite à vous soutenir. Comment le convainquez-vous ?",
+      "textEn": "A potential sponsor hesitates to support you. How do you convince them?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous lui présentez votre vision et vos résultats concrets.", "labelEn": "You present your vision and concrete results.", "score": 3 },
+        { "key": "B", "labelFr": "Vous insistez sans argument concret.", "labelEn": "You insist without concrete arguments.", "score": 0 },
+        { "key": "C", "labelFr": "Vous abandonnez et cherchez un autre sponsor.", "labelEn": "You give up and look for another sponsor.", "score": 1 }
+      ]
+    },
+    {
+      "id": "sport_s7",
+      "textFr": "Vous devez faire face à une forte pression médiatique après une défaite. Comment gérez-vous cela ?",
+      "textEn": "You face heavy media pressure after a defeat. How do you handle it?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous restez professionnel(le) et communiquez avec maturité.", "labelEn": "You stay professional and communicate maturely.", "score": 3 },
+        { "key": "B", "labelFr": "Vous évitez la presse et refusez de répondre.", "labelEn": "You avoid the press and refuse to answer.", "score": 1 },
+        { "key": "C", "labelFr": "Vous critiquez l'équipe adverse pour justifier votre échec.", "labelEn": "You criticize the opposing team to justify your failure.", "score": 0 }
+      ]
+    },
+    {
+      "id": "sport_s8",
+      "textFr": "Un membre de votre équipe est démotivé et enchaîne les erreurs. Comment le soutenez-vous ?",
+      "textEn": "A team member is demotivated and keeps making errors. How do you support them?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous lui proposez votre aide et des conseils d'amélioration.", "labelEn": "You offer help and improvement advice.", "score": 3 },
+        { "key": "B", "labelFr": "Vous le laissez se débrouiller seul.", "labelEn": "You let them manage alone.", "score": 1 },
+        { "key": "C", "labelFr": "Vous demandez au coach de le remplacer.", "labelEn": "You ask the coach to replace them.", "score": 0 }
+      ]
+    },
+    {
+      "id": "sport_s9",
+      "textFr": "Vous êtes en phase d'entraînement et devez améliorer vos performances. Quelle stratégie mettez-vous en place ?",
+      "textEn": "You're in training and need to improve performance. What strategy do you use?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous ajustez votre programme et demandez conseil aux experts.", "labelEn": "You adjust your program and seek expert advice.", "score": 3 },
+        { "key": "B", "labelFr": "Vous suivez toujours la même routine, même si elle ne fonctionne pas.", "labelEn": "You keep the same routine even if it's not working.", "score": 0 },
+        { "key": "C", "labelFr": "Vous augmentez drastiquement l'intensité sans plan précis.", "labelEn": "You drastically increase intensity without a plan.", "score": 1 }
+      ]
+    },
+    {
+      "id": "sport_s10",
+      "textFr": "Un entraîneur vous demande de modifier radicalement votre technique. Comment réagissez-vous ?",
+      "textEn": "A coach asks you to radically change your technique. How do you react?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous testez la nouvelle approche et demandez des retours.", "labelEn": "You test the new approach and ask for feedback.", "score": 3 },
+        { "key": "B", "labelFr": "Vous refusez et continuez à faire comme avant.", "labelEn": "You refuse and continue as before.", "score": 0 },
+        { "key": "C", "labelFr": "Vous changez immédiatement sans poser de questions.", "labelEn": "You change immediately without asking questions.", "score": 1 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "titleFr": "Confiance en soi",
+  "titleEn": "Self-confidence",
+  "subtitleFr": "Pilier Pop'Skills essentiel pour l'employabilité — notez-vous de 1 à 5",
+  "subtitleEn": "Essential Pop'Skills pillar for employability — rate yourself 1 to 5",
+  "skills": [
+    { "id": "estime-soi", "labelFr": "Estime de soi", "labelEn": "Self-esteem" },
+    { "id": "assertivite", "labelFr": "Assertivité", "labelEn": "Assertiveness" },
+    { "id": "se-presenter", "labelFr": "Capacité à se présenter", "labelEn": "Ability to present oneself" },
+    { "id": "audace", "labelFr": "Audace", "labelEn": "Boldness" },
+    { "id": "projection-pro", "labelFr": "Projection professionnelle", "labelEn": "Professional projection" }
+  ]
+}

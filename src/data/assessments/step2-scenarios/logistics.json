@@ -1,0 +1,108 @@
+{
+  "sectorId": "logistics",
+  "labelFr": "Logistique",
+  "labelEn": "Logistics",
+  "softSkills": ["Organisation", "Réactivité", "Esprit d'analyse", "Collaboration", "Résistance au stress", "Prise de décision rapide", "Sens des responsabilités"],
+  "scenarios": [
+    {
+      "id": "log_s1",
+      "textFr": "Une livraison urgente a du retard en raison d'un problème de transport. Comment gérez-vous la situation ?",
+      "textEn": "An urgent delivery is delayed due to a transport problem. How do you handle it?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous cherchez une alternative rapide avec un autre transporteur.", "labelEn": "You seek a quick alternative with another carrier.", "score": 3 },
+        { "key": "B", "labelFr": "Vous attendez que la situation se règle d'elle-même.", "labelEn": "You wait for the situation to resolve itself.", "score": 0 },
+        { "key": "C", "labelFr": "Vous informez immédiatement le client et proposez un délai clair.", "labelEn": "You immediately inform the client and propose a clear deadline.", "score": 2 }
+      ]
+    },
+    {
+      "id": "log_s2",
+      "textFr": "Vous devez optimiser l'agencement d'un entrepôt pour gagner en efficacité. Quelle approche adoptez-vous ?",
+      "textEn": "You must optimize warehouse layout for efficiency. What approach do you take?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous analysez les flux et proposez des ajustements.", "labelEn": "You analyze flows and propose adjustments.", "score": 3 },
+        { "key": "B", "labelFr": "Vous appliquez des changements sans consulter les équipes.", "labelEn": "You apply changes without consulting teams.", "score": 1 },
+        { "key": "C", "labelFr": "Vous laissez les choses comme elles sont.", "labelEn": "You leave things as they are.", "score": 0 }
+      ]
+    },
+    {
+      "id": "log_s3",
+      "textFr": "Un client réclame une marchandise qui n'a pas été expédiée à temps. Comment réagissez-vous ?",
+      "textEn": "A client claims goods that weren't shipped on time. How do you react?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous proposez une solution alternative et un suivi précis.", "labelEn": "You propose an alternative solution and precise follow-up.", "score": 3 },
+        { "key": "B", "labelFr": "Vous l'ignorez et attendez qu'il rappelle.", "labelEn": "You ignore them and wait for them to call back.", "score": 0 },
+        { "key": "C", "labelFr": "Vous lui dites que ce n'est pas de votre responsabilité.", "labelEn": "You say it's not your responsibility.", "score": 0 }
+      ]
+    },
+    {
+      "id": "log_s4",
+      "textFr": "Un incident technique bloque le chargement des marchandises. Quelle est votre première réaction ?",
+      "textEn": "A technical incident blocks loading. What is your first reaction?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous cherchez une solution rapide et prévenez votre équipe.", "labelEn": "You seek a quick solution and alert your team.", "score": 3 },
+        { "key": "B", "labelFr": "Vous attendez que quelqu'un d'autre intervienne.", "labelEn": "You wait for someone else to intervene.", "score": 1 },
+        { "key": "C", "labelFr": "Vous arrêtez tout en attendant des consignes.", "labelEn": "You stop everything waiting for instructions.", "score": 0 }
+      ]
+    },
+    {
+      "id": "log_s5",
+      "textFr": "Un collègue ne suit pas les procédures de sécurité lors de la manutention. Que faites-vous ?",
+      "textEn": "A colleague doesn't follow safety procedures during handling. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous lui rappelez discrètement les règles et l'aidez à corriger.", "labelEn": "You discreetly remind them of rules and help correct.", "score": 3 },
+        { "key": "B", "labelFr": "Vous ne dites rien, ce n'est pas votre problème.", "labelEn": "You say nothing, it's not your problem.", "score": 0 },
+        { "key": "C", "labelFr": "Vous signalez immédiatement la situation à votre supérieur.", "labelEn": "You immediately report to your supervisor.", "score": 2 }
+      ]
+    },
+    {
+      "id": "log_s6",
+      "textFr": "Votre équipe manque de personnel pour gérer un pic d'activité imprévu. Comment vous adaptez-vous ?",
+      "textEn": "Your team lacks staff for an unexpected activity peak. How do you adapt?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous réorganisez le travail pour optimiser la productivité.", "labelEn": "You reorganize work to optimize productivity.", "score": 3 },
+        { "key": "B", "labelFr": "Vous ralentissez le rythme pour éviter d'être débordé(e).", "labelEn": "You slow down to avoid being overwhelmed.", "score": 1 },
+        { "key": "C", "labelFr": "Vous attendez des instructions sans prendre d'initiative.", "labelEn": "You wait for instructions without taking initiative.", "score": 0 }
+      ]
+    },
+    {
+      "id": "log_s7",
+      "textFr": "Vous devez gérer plusieurs livraisons en simultané avec des délais serrés. Comment établissez-vous vos priorités ?",
+      "textEn": "You must manage multiple simultaneous deliveries with tight deadlines. How do you prioritize?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous classez les commandes par niveau d'urgence et optimisez les trajets.", "labelEn": "You rank orders by urgency and optimize routes.", "score": 3 },
+        { "key": "B", "labelFr": "Vous traitez les commandes au hasard.", "labelEn": "You process orders randomly.", "score": 0 },
+        { "key": "C", "labelFr": "Vous essayez de tout gérer en même temps sans organisation.", "labelEn": "You try to manage everything at once without organization.", "score": 0 }
+      ]
+    },
+    {
+      "id": "log_s8",
+      "textFr": "Un fournisseur vous annonce un retard imprévu. Comment réagissez-vous ?",
+      "textEn": "A supplier announces an unexpected delay. How do you react?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous contactez d'autres fournisseurs pour trouver une alternative.", "labelEn": "You contact other suppliers to find an alternative.", "score": 3 },
+        { "key": "B", "labelFr": "Vous attendez la livraison sans prévenir vos clients.", "labelEn": "You wait for delivery without informing clients.", "score": 0 },
+        { "key": "C", "labelFr": "Vous abandonnez l'idée de livrer à temps.", "labelEn": "You give up on delivering on time.", "score": 0 }
+      ]
+    },
+    {
+      "id": "log_s9",
+      "textFr": "Une erreur d'inventaire entraîne un manque de stock sur un produit clé. Que faites-vous ?",
+      "textEn": "An inventory error causes a stock shortage on a key product. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous mettez en place un suivi plus précis pour éviter que cela se reproduise.", "labelEn": "You implement tighter tracking to prevent recurrence.", "score": 3 },
+        { "key": "B", "labelFr": "Vous ignorez le problème et attendez que le stock se renouvelle.", "labelEn": "You ignore the problem and wait for stock renewal.", "score": 0 },
+        { "key": "C", "labelFr": "Vous blâmez l'équipe en charge sans chercher de solution.", "labelEn": "You blame the team without seeking a solution.", "score": 0 }
+      ]
+    },
+    {
+      "id": "log_s10",
+      "textFr": "Vous devez former un nouveau collègue aux bonnes pratiques logistiques. Comment procédez-vous ?",
+      "textEn": "You must train a new colleague on logistics best practices. How do you proceed?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous l'accompagnez et lui montrez les procédures en détail.", "labelEn": "You accompany them and show procedures in detail.", "score": 3 },
+        { "key": "B", "labelFr": "Vous lui donnez un document et le laissez se débrouiller.", "labelEn": "You give them a document and let them manage.", "score": 1 },
+        { "key": "C", "labelFr": "Vous lui laissez observer sans explication.", "labelEn": "You let them observe without explanation.", "score": 0 }
+      ]
+    }
+  ]
+}

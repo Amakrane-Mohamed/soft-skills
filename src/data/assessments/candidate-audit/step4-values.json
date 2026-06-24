@@ -1,0 +1,31 @@
+{
+  "titleFr": "Mes valeurs",
+  "titleEn": "My values",
+  "pickCount": 10,
+  "rankCount": 5,
+  "pickHintFr": "Choisissez les 10 valeurs qui vous ressemblent le plus",
+  "pickHintEn": "Choose the 10 values that best represent you",
+  "rankHintFr": "Classez vos 5 valeurs principales",
+  "rankHintEn": "Rank your top 5 values",
+  "values": [
+    { "id": "excellence", "labelFr": "Excellence", "labelEn": "Excellence" },
+    { "id": "respect", "labelFr": "Respect", "labelEn": "Respect" },
+    { "id": "performance", "labelFr": "Performance", "labelEn": "Performance" },
+    { "id": "creativite", "labelFr": "Créativité", "labelEn": "Creativity" },
+    { "id": "innovation", "labelFr": "Innovation", "labelEn": "Innovation" },
+    { "id": "inclusion", "labelFr": "Inclusion", "labelEn": "Inclusion" },
+    { "id": "diversite", "labelFr": "Diversité", "labelEn": "Diversity" },
+    { "id": "bienveillance", "labelFr": "Bienveillance", "labelEn": "Kindness" },
+    { "id": "leadership", "labelFr": "Leadership", "labelEn": "Leadership" },
+    { "id": "esprit-equipe", "labelFr": "Esprit d'équipe", "labelEn": "Team spirit" },
+    { "id": "responsabilite", "labelFr": "Responsabilité", "labelEn": "Responsibility" },
+    { "id": "transparence", "labelFr": "Transparence", "labelEn": "Transparency" },
+    { "id": "courage", "labelFr": "Courage", "labelEn": "Courage" },
+    { "id": "engagement", "labelFr": "Engagement", "labelEn": "Commitment" },
+    { "id": "curiosite", "labelFr": "Curiosité", "labelEn": "Curiosity" },
+    { "id": "ambition", "labelFr": "Ambition", "labelEn": "Ambition" },
+    { "id": "esprit-entrepreneurial", "labelFr": "Esprit entrepreneurial", "labelEn": "Entrepreneurial spirit" },
+    { "id": "impact-social", "labelFr": "Impact social", "labelEn": "Social impact" },
+    { "id": "impact-environnemental", "labelFr": "Impact environnemental", "labelEn": "Environmental impact" }
+  ]
+}

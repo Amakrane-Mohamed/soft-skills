@@ -1,0 +1,119 @@
+{
+  "sectorId": "tech",
+  "labelFr": "Informatique & Tech (IT, Digital)",
+  "labelEn": "IT & Technology (Digital)",
+  "softSkills": [
+    "Esprit d'analyse",
+    "Résolution de problèmes",
+    "Adaptabilité",
+    "Communication",
+    "Créativité",
+    "Collaboration",
+    "Autonomie",
+    "Curiosité",
+    "Gestion du stress",
+    "Rigueur"
+  ],
+  "scenarios": [
+    {
+      "id": "tech_s1",
+      "textFr": "Un bug critique est signalé en production juste avant un déploiement important. Que faites-vous ?",
+      "textEn": "A critical bug is reported in production just before a major release. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous analysez le problème, priorisez un correctif et informez l'équipe.", "labelEn": "You analyze the issue, prioritize a fix, and inform the team.", "score": 3 },
+        { "key": "B", "labelFr": "Vous déployez quand même pour respecter la date.", "labelEn": "You deploy anyway to meet the deadline.", "score": 0 },
+        { "key": "C", "labelFr": "Vous attendez que quelqu'un d'autre s'en occupe.", "labelEn": "You wait for someone else to handle it.", "score": 0 }
+      ]
+    },
+    {
+      "id": "tech_s2",
+      "textFr": "Un collègue non technique ne comprend pas une fonctionnalité que vous avez développée. Comment réagissez-vous ?",
+      "textEn": "A non-technical colleague doesn't understand a feature you built. How do you respond?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous expliquez avec des exemples concrets et un vocabulaire accessible.", "labelEn": "You explain with concrete examples and accessible language.", "score": 3 },
+        { "key": "B", "labelFr": "Vous lui envoyez la documentation technique sans explication.", "labelEn": "You send technical documentation without explanation.", "score": 1 },
+        { "key": "C", "labelFr": "Vous lui dites que c'est trop complexe à expliquer.", "labelEn": "You say it's too complex to explain.", "score": 0 }
+      ]
+    },
+    {
+      "id": "tech_s3",
+      "textFr": "Vous devez apprendre une nouvelle technologie pour un projet urgent. Quelle approche adoptez-vous ?",
+      "textEn": "You must learn a new technology for an urgent project. What approach do you take?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous structurez votre apprentissage et testez sur un petit périmètre.", "labelEn": "You structure your learning and test on a small scope.", "score": 3 },
+        { "key": "B", "labelFr": "Vous copiez du code sans comprendre pour aller vite.", "labelEn": "You copy code without understanding to go fast.", "score": 0 },
+        { "key": "C", "labelFr": "Vous demandez à changer de projet.", "labelEn": "You ask to switch projects.", "score": 0 }
+      ]
+    },
+    {
+      "id": "tech_s4",
+      "textFr": "Un membre de l'équipe propose une solution différente de la vôtre lors d'une revue de code. Comment réagissez-vous ?",
+      "textEn": "A teammate proposes a different solution during a code review. How do you react?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous écoutez, comparez les options et choisissez la meilleure pour le produit.", "labelEn": "You listen, compare options, and choose the best for the product.", "score": 3 },
+        { "key": "B", "labelFr": "Vous défendez votre solution sans écouter les arguments.", "labelEn": "You defend your solution without listening.", "score": 0 },
+        { "key": "C", "labelFr": "Vous acceptez sans discussion pour éviter le conflit.", "labelEn": "You accept without discussion to avoid conflict.", "score": 1 }
+      ]
+    },
+    {
+      "id": "tech_s5",
+      "textFr": "Un client signale un dysfonctionnement que vous n'arrivez pas à reproduire. Que faites-vous ?",
+      "textEn": "A client reports an issue you cannot reproduce. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous collectez des informations précises et investiguez méthodiquement.", "labelEn": "You gather precise information and investigate methodically.", "score": 3 },
+        { "key": "B", "labelFr": "Vous concluez que le problème n'existe pas.", "labelEn": "You conclude the problem doesn't exist.", "score": 0 },
+        { "key": "C", "labelFr": "Vous reportez le ticket sans suite.", "labelEn": "You close the ticket without follow-up.", "score": 0 }
+      ]
+    },
+    {
+      "id": "tech_s6",
+      "textFr": "Vous êtes en retard sur une tâche à cause d'un imprévu technique. Comment gérez-vous la situation ?",
+      "textEn": "You are behind on a task due to a technical setback. How do you handle it?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous informez l'équipe tôt, proposez un plan et demandez de l'aide si besoin.", "labelEn": "You inform the team early, propose a plan, and ask for help if needed.", "score": 3 },
+        { "key": "B", "labelFr": "Vous gardez le retard pour vous jusqu'à la dernière minute.", "labelEn": "You keep the delay to yourself until the last minute.", "score": 0 },
+        { "key": "C", "labelFr": "Vous livrez une solution incomplète sans prévenir.", "labelEn": "You deliver an incomplete solution without warning.", "score": 0 }
+      ]
+    },
+    {
+      "id": "tech_s7",
+      "textFr": "Vous découvrez une faille de sécurité mineure dans le code. Que faites-vous ?",
+      "textEn": "You discover a minor security flaw in the code. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous signalez le problème et proposez un correctif rapidement.", "labelEn": "You report the issue and propose a fix quickly.", "score": 3 },
+        { "key": "B", "labelFr": "Vous ignorez car personne ne s'en est aperçu.", "labelEn": "You ignore it because no one noticed.", "score": 0 },
+        { "key": "C", "labelFr": "Vous corrigez en silence sans documenter.", "labelEn": "You fix it silently without documenting.", "score": 1 }
+      ]
+    },
+    {
+      "id": "tech_s8",
+      "textFr": "L'équipe doit choisir entre deux architectures pour un nouveau module. Comment contribuez-vous ?",
+      "textEn": "The team must choose between two architectures for a new module. How do you contribute?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous analysez les avantages, risques et impacts pour recommander une option.", "labelEn": "You analyze pros, risks, and impacts to recommend an option.", "score": 3 },
+        { "key": "B", "labelFr": "Vous choisissez celle que vous connaissez déjà sans étude.", "labelEn": "You pick the one you already know without analysis.", "score": 1 },
+        { "key": "C", "labelFr": "Vous laissez les autres décider sans participer.", "labelEn": "You let others decide without participating.", "score": 0 }
+      ]
+    },
+    {
+      "id": "tech_s9",
+      "textFr": "Un utilisateur demande une fonctionnalité hors périmètre du sprint en cours. Comment répondez-vous ?",
+      "textEn": "A user requests a feature outside the current sprint scope. How do you respond?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous notez le besoin, clarifiez la priorité avec le produit et communiquez un délai réaliste.", "labelEn": "You note the need, clarify priority with product, and communicate a realistic timeline.", "score": 3 },
+        { "key": "B", "labelFr": "Vous promettez la fonctionnalité immédiatement.", "labelEn": "You promise the feature immediately.", "score": 0 },
+        { "key": "C", "labelFr": "Vous refusez sèchement sans explication.", "labelEn": "You refuse bluntly without explanation.", "score": 0 }
+      ]
+    },
+    {
+      "id": "tech_s10",
+      "textFr": "Vous devez former un nouveau développeur sur les outils de l'équipe. Comment procédez-vous ?",
+      "textEn": "You must onboard a new developer on the team's tools. How do you proceed?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous l'accompagnez pas à pas et lui donnez des ressources pour progresser.", "labelEn": "You guide them step by step and provide resources to progress.", "score": 3 },
+        { "key": "B", "labelFr": "Vous lui donnez accès aux outils sans explication.", "labelEn": "You give tool access without explanation.", "score": 0 },
+        { "key": "C", "labelFr": "Vous lui demandez de tout apprendre seul.", "labelEn": "You tell them to learn everything alone.", "score": 1 }
+      ]
+    }
+  ]
+}

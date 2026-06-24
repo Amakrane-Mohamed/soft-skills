@@ -1,0 +1,119 @@
+{
+  "sectorId": "finance",
+  "labelFr": "Finance (Banque & Assurance)",
+  "labelEn": "Finance (Banking & Insurance)",
+  "softSkills": [
+    "Rigueur et attention aux détails",
+    "Esprit analytique",
+    "Gestion du stress",
+    "Communication et pédagogie",
+    "Capacité d'adaptation",
+    "Éthique et intégrité",
+    "Esprit d'initiative",
+    "Gestion des priorités",
+    "Résolution de problèmes",
+    "Leadership"
+  ],
+  "scenarios": [
+    {
+      "id": "finance_s1",
+      "textFr": "Vous remarquez une erreur dans un rapport financier que personne n'a relevée. Que faites-vous ?",
+      "textEn": "You notice an error in a financial report that no one has flagged. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous corrigez l'erreur immédiatement sans en informer votre supérieur.", "labelEn": "You fix the error immediately without informing your manager.", "score": 1 },
+        { "key": "B", "labelFr": "Vous signalez l'erreur et vérifiez avec votre équipe avant de l'envoyer.", "labelEn": "You report the error and verify with your team before sending.", "score": 3 },
+        { "key": "C", "labelFr": "Vous laissez le rapport tel quel pour éviter de perdre du temps.", "labelEn": "You leave the report as is to avoid wasting time.", "score": 0 }
+      ]
+    },
+    {
+      "id": "finance_s2",
+      "textFr": "Un client ne comprend pas un produit d'investissement et hésite. Comment l'aidez-vous ?",
+      "textEn": "A client doesn't understand an investment product and is hesitant. How do you help?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous reformulez avec des exemples concrets adaptés à son profil.", "labelEn": "You rephrase with concrete examples suited to their profile.", "score": 3 },
+        { "key": "B", "labelFr": "Vous lui envoyez la documentation en lui disant de la lire.", "labelEn": "You send documentation and tell them to read it.", "score": 1 },
+        { "key": "C", "labelFr": "Vous lui proposez un autre produit, même s'il ne correspond pas totalement à son besoin.", "labelEn": "You suggest another product even if it doesn't fully match their needs.", "score": 0 }
+      ]
+    },
+    {
+      "id": "finance_s3",
+      "textFr": "Un collègue vous propose de \"moduler\" légèrement des chiffres pour améliorer un dossier. Comment réagissez-vous ?",
+      "textEn": "A colleague suggests slightly adjusting figures to improve a file. How do you react?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous refusez fermement et rappelez les règles d'éthique.", "labelEn": "You firmly refuse and remind them of ethical rules.", "score": 3 },
+        { "key": "B", "labelFr": "Vous ajustez les chiffres pour ne pas nuire au dossier.", "labelEn": "You adjust the figures to avoid harming the file.", "score": 0 },
+        { "key": "C", "labelFr": "Vous demandez à un supérieur ce qu'il faut faire avant d'agir.", "labelEn": "You ask a manager what to do before acting.", "score": 2 }
+      ]
+    },
+    {
+      "id": "finance_s4",
+      "textFr": "Vous êtes sous pression pour finaliser une analyse complexe avant une réunion importante. Que faites-vous ?",
+      "textEn": "You're under pressure to finish a complex analysis before an important meeting. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous priorisez les points essentiels et finalisez au mieux.", "labelEn": "You prioritize key points and finish as well as possible.", "score": 3 },
+        { "key": "B", "labelFr": "Vous bâclez le travail pour respecter le délai.", "labelEn": "You rush the work to meet the deadline.", "score": 0 },
+        { "key": "C", "labelFr": "Vous demandez un délai supplémentaire.", "labelEn": "You request an extension.", "score": 2 }
+      ]
+    },
+    {
+      "id": "finance_s5",
+      "textFr": "Une nouvelle réglementation impacte votre service, mais vos collègues ne s'en préoccupent pas. Comment gérez-vous cela ?",
+      "textEn": "A new regulation affects your department but colleagues aren't concerned. How do you handle it?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous organisez une réunion pour les sensibiliser.", "labelEn": "You organize a meeting to raise awareness.", "score": 3 },
+        { "key": "B", "labelFr": "Vous appliquez les changements sans en parler aux autres.", "labelEn": "You apply changes without telling others.", "score": 1 },
+        { "key": "C", "labelFr": "Vous attendez que votre supérieur en parle.", "labelEn": "You wait for your manager to address it.", "score": 2 }
+      ]
+    },
+    {
+      "id": "finance_s6",
+      "textFr": "Votre manager vous demande d'assumer une tâche urgente alors que vous êtes déjà surchargé(e). Comment réagissez-vous ?",
+      "textEn": "Your manager asks you to take on an urgent task when you're already overloaded. How do you react?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous évaluez vos priorités et négociez un délai.", "labelEn": "You assess priorities and negotiate a deadline.", "score": 3 },
+        { "key": "B", "labelFr": "Vous refusez immédiatement.", "labelEn": "You refuse immediately.", "score": 1 },
+        { "key": "C", "labelFr": "Vous acceptez sans poser de questions, même si cela impacte votre travail.", "labelEn": "You accept without questions even if it impacts your work.", "score": 0 }
+      ]
+    },
+    {
+      "id": "finance_s7",
+      "textFr": "Vous avez identifié une faille dans un processus interne qui pourrait être amélioré. Comment intervenez-vous ?",
+      "textEn": "You've identified a flaw in an internal process that could be improved. How do you intervene?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous proposez une amélioration à votre manager.", "labelEn": "You propose an improvement to your manager.", "score": 3 },
+        { "key": "B", "labelFr": "Vous ne faites rien, ce n'est pas votre rôle.", "labelEn": "You do nothing, it's not your role.", "score": 0 },
+        { "key": "C", "labelFr": "Vous essayez d'expérimenter une solution de votre côté.", "labelEn": "You try experimenting with a solution on your own.", "score": 2 }
+      ]
+    },
+    {
+      "id": "finance_s8",
+      "textFr": "Un client exige une réponse immédiate sur un sujet que vous ne maîtrisez pas totalement. Comment gérez-vous la situation ?",
+      "textEn": "A client demands an immediate answer on a topic you don't fully master. How do you handle it?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous lui expliquez que vous devez vérifier avant de répondre.", "labelEn": "You explain you need to verify before answering.", "score": 3 },
+        { "key": "B", "labelFr": "Vous improvisez une réponse sans être sûr(e).", "labelEn": "You improvise an answer without being sure.", "score": 0 },
+        { "key": "C", "labelFr": "Vous transférez la demande à un collègue compétent.", "labelEn": "You transfer the request to a competent colleague.", "score": 2 }
+      ]
+    },
+    {
+      "id": "finance_s9",
+      "textFr": "Une grosse transaction nécessite une validation rapide, mais votre supérieur n'est pas disponible. Que faites-vous ?",
+      "textEn": "A large transaction needs quick approval but your manager is unavailable. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous attendez son retour, même si cela prend du temps.", "labelEn": "You wait for their return even if it takes time.", "score": 2 },
+        { "key": "B", "labelFr": "Vous validez vous-même pour ne pas retarder l'opération.", "labelEn": "You approve yourself to avoid delaying the operation.", "score": 0 },
+        { "key": "C", "labelFr": "Vous consultez un autre responsable qualifié.", "labelEn": "You consult another qualified manager.", "score": 3 }
+      ]
+    },
+    {
+      "id": "finance_s10",
+      "textFr": "Votre entreprise intègre un nouveau logiciel de gestion financière. Comment vous adaptez-vous ?",
+      "textEn": "Your company integrates new financial management software. How do you adapt?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous suivez une formation et testez le logiciel.", "labelEn": "You take training and test the software.", "score": 3 },
+        { "key": "B", "labelFr": "Vous l'ignorez et continuez avec l'ancien système.", "labelEn": "You ignore it and continue with the old system.", "score": 0 },
+        { "key": "C", "labelFr": "Vous attendez que d'autres l'aient maîtrisé avant de vous y intéresser.", "labelEn": "You wait for others to master it before getting involved.", "score": 1 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "sectorId": "general",
+  "labelFr": "Général / Autre secteur",
+  "labelEn": "General / Other sector",
+  "softSkills": ["Adaptabilité", "Communication", "Travail en équipe", "Organisation", "Résolution de problèmes", "Autonomie", "Gestion du stress", "Empathie", "Résilience", "Esprit critique"],
+  "scenarios": [
+    {
+      "id": "general_s1",
+      "textFr": "Votre manager vous confie une tâche urgente que vous ne maîtrisez pas encore. Que faites-vous ?",
+      "textEn": "Your manager assigns you an urgent task you don't master yet. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous demandez des précisions et proposez un plan d'action.", "labelEn": "You ask for clarification and propose an action plan.", "score": 3 },
+        { "key": "B", "labelFr": "Vous refusez la tâche.", "labelEn": "You refuse the task.", "score": 0 },
+        { "key": "C", "labelFr": "Vous acceptez sans poser de questions.", "labelEn": "You accept without asking questions.", "score": 1 }
+      ]
+    },
+    {
+      "id": "general_s2",
+      "textFr": "Un collègue et vous n'êtes pas d'accord sur une décision. Comment réagissez-vous ?",
+      "textEn": "A colleague disagrees with you on a decision. How do you react?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous écoutez son point de vue et cherchez un compromis.", "labelEn": "You listen and seek a compromise.", "score": 3 },
+        { "key": "B", "labelFr": "Vous imposez votre solution.", "labelEn": "You impose your solution.", "score": 0 },
+        { "key": "C", "labelFr": "Vous évitez le sujet.", "labelEn": "You avoid the topic.", "score": 1 }
+      ]
+    },
+    {
+      "id": "general_s3",
+      "textFr": "Vous devez présenter un sujet devant votre équipe. Comment vous préparez-vous ?",
+      "textEn": "You must present a topic to your team. How do you prepare?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous structurez votre message et anticipez les questions.", "labelEn": "You structure your message and anticipate questions.", "score": 3 },
+        { "key": "B", "labelFr": "Vous improvisez sur le moment.", "labelEn": "You improvise on the spot.", "score": 1 },
+        { "key": "C", "labelFr": "Vous demandez à quelqu'un d'autre de le faire.", "labelEn": "You ask someone else to do it.", "score": 0 }
+      ]
+    },
+    {
+      "id": "general_s4",
+      "textFr": "Vous recevez un retour négatif sur votre travail. Comment réagissez-vous ?",
+      "textEn": "You receive negative feedback on your work. How do you react?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous analysez le feedback et ajustez votre approche.", "labelEn": "You analyze feedback and adjust your approach.", "score": 3 },
+        { "key": "B", "labelFr": "Vous le prenez personnellement et vous découragez.", "labelEn": "You take it personally and get discouraged.", "score": 0 },
+        { "key": "C", "labelFr": "Vous ignorez le retour.", "labelEn": "You ignore the feedback.", "score": 0 }
+      ]
+    },
+    {
+      "id": "general_s5",
+      "textFr": "Les priorités changent en cours de projet. Comment vous adaptez-vous ?",
+      "textEn": "Priorities change mid-project. How do you adapt?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous réorganisez votre travail et informez l'équipe.", "labelEn": "You reorganize work and inform the team.", "score": 3 },
+        { "key": "B", "labelFr": "Vous continuez comme prévu.", "labelEn": "You continue as planned.", "score": 0 },
+        { "key": "C", "labelFr": "Vous exprimez votre frustration sans proposer de solution.", "labelEn": "You express frustration without offering a solution.", "score": 1 }
+      ]
+    },
+    {
+      "id": "general_s6",
+      "textFr": "Un client ou utilisateur interne est insatisfait. Que faites-vous ?",
+      "textEn": "A client or internal user is dissatisfied. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous écoutez, reformulez le besoin et proposez une solution.", "labelEn": "You listen, rephrase the need and propose a solution.", "score": 3 },
+        { "key": "B", "labelFr": "Vous renvoyez la responsabilité à quelqu'un d'autre.", "labelEn": "You pass responsibility to someone else.", "score": 0 },
+        { "key": "C", "labelFr": "Vous minimise le problème.", "labelEn": "You downplay the problem.", "score": 0 }
+      ]
+    },
+    {
+      "id": "general_s7",
+      "textFr": "Vous devez apprendre un nouvel outil rapidement. Quelle est votre approche ?",
+      "textEn": "You must learn a new tool quickly. What is your approach?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous explorez, testez et demandez de l'aide si besoin.", "labelEn": "You explore, test and ask for help if needed.", "score": 3 },
+        { "key": "B", "labelFr": "Vous attendez une formation complète.", "labelEn": "You wait for full training.", "score": 1 },
+        { "key": "C", "labelFr": "Vous évitez d'utiliser l'outil.", "labelEn": "You avoid using the tool.", "score": 0 }
+      ]
+    },
+    {
+      "id": "general_s8",
+      "textFr": "Vous êtes sous pression avec plusieurs deadlines. Comment gérez-vous ?",
+      "textEn": "You are under pressure with multiple deadlines. How do you manage?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous priorisez et communiquez sur les délais réalistes.", "labelEn": "You prioritize and communicate realistic deadlines.", "score": 3 },
+        { "key": "B", "labelFr": "Vous travaillez sans pause jusqu'à l'épuisement.", "labelEn": "You work non-stop until burnout.", "score": 1 },
+        { "key": "C", "labelFr": "Vous laissez certaines tâches de côté sans prévenir.", "labelEn": "You drop tasks without warning.", "score": 0 }
+      ]
+    },
+    {
+      "id": "general_s9",
+      "textFr": "Vous remarquez une erreur dans le travail d'un collègue. Que faites-vous ?",
+      "textEn": "You notice an error in a colleague's work. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous en parlez discrètement et proposez votre aide.", "labelEn": "You discuss discreetly and offer help.", "score": 3 },
+        { "key": "B", "labelFr": "Vous le signalez publiquement.", "labelEn": "You report it publicly.", "score": 1 },
+        { "key": "C", "labelFr": "Vous ne dites rien.", "labelEn": "You say nothing.", "score": 0 }
+      ]
+    },
+    {
+      "id": "general_s10",
+      "textFr": "Vous intégrez une nouvelle équipe. Comment créez-vous des liens ?",
+      "textEn": "You join a new team. How do you build connections?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous échangez, écoutez et participez activement.", "labelEn": "You engage, listen and participate actively.", "score": 3 },
+        { "key": "B", "labelFr": "Vous restez isolé(e) le plus possible.", "labelEn": "You stay as isolated as possible.", "score": 0 },
+        { "key": "C", "labelFr": "Vous critiquez les méthodes existantes dès le départ.", "labelEn": "You criticize existing methods right away.", "score": 0 }
+      ]
+    }
+  ]
+}

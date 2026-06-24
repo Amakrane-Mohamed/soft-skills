@@ -1,0 +1,21 @@
+{
+  "titleFr": "Création du profil candidat",
+  "titleEn": "Candidate profile",
+  "educationLevels": [
+    { "id": "bac", "labelFr": "Bac", "labelEn": "High school diploma" },
+    { "id": "bac2", "labelFr": "Bac+2", "labelEn": "Associate degree" },
+    { "id": "bac3", "labelFr": "Bac+3", "labelEn": "Bachelor's degree" },
+    { "id": "bac5", "labelFr": "Bac+5", "labelEn": "Master's degree" },
+    { "id": "doctorat", "labelFr": "Doctorat", "labelEn": "Doctorate" },
+    { "id": "autre", "labelFr": "Autre", "labelEn": "Other" }
+  ],
+  "currentSituations": [
+    { "id": "lyceen", "labelFr": "Lycéen", "labelEn": "High school student" },
+    { "id": "etudiant", "labelFr": "Étudiant", "labelEn": "Student" },
+    { "id": "alternant", "labelFr": "Alternant", "labelEn": "Work-study student" },
+    { "id": "recherche-emploi", "labelFr": "Recherche d'emploi", "labelEn": "Job seeker" },
+    { "id": "salarie", "labelFr": "Salarié", "labelEn": "Employed" },
+    { "id": "reconversion", "labelFr": "Reconversion", "labelEn": "Career change" },
+    { "id": "entrepreneur", "labelFr": "Entrepreneur", "labelEn": "Entrepreneur" }
+  ]
+}

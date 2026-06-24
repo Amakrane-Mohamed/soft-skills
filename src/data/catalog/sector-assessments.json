@@ -1,0 +1,264 @@
+[
+  {
+    "id": "luxe",
+    "emoji": "👚",
+    "labelFr": "Luxe (Mode, Cosmétique)",
+    "labelEn": "Luxury (Fashion, Cosmetics)",
+    "experienceFr": "PopSkills Luxury Brand Experience",
+    "experienceEn": "PopSkills Luxury Brand Experience",
+    "softSkills": [
+      "Sens du détail",
+      "Empathie",
+      "Communication professionnelle",
+      "Adaptabilité",
+      "Créativité",
+      "Réactivité",
+      "Esprit d'équipe",
+      "Éthique & discrétion",
+      "Sens du service",
+      "Leadership"
+    ]
+  },
+  {
+    "id": "finance",
+    "emoji": "📈",
+    "labelFr": "Finance (Banque & Assurance)",
+    "labelEn": "Finance (Banking & Insurance)",
+    "experienceFr": "PopSkills Finance",
+    "experienceEn": "PopSkills Finance",
+    "softSkills": [
+      "Rigueur",
+      "Éthique & discrétion",
+      "Communication professionnelle",
+      "Esprit d'analyse",
+      "Gestion du stress",
+      "Organisation",
+      "Adaptabilité",
+      "Prise de décision",
+      "Sens des responsabilités",
+      "Esprit d'équipe"
+    ]
+  },
+  {
+    "id": "hospitality",
+    "emoji": "🛎️",
+    "labelFr": "Hôtellerie & Bien-être",
+    "labelEn": "Hospitality & Wellness",
+    "experienceFr": "PopSkills Hospitality & Experience",
+    "experienceEn": "PopSkills Hospitality & Experience",
+    "softSkills": [
+      "Sens du service",
+      "Empathie",
+      "Communication professionnelle",
+      "Réactivité",
+      "Adaptabilité",
+      "Sens du détail",
+      "Esprit d'équipe",
+      "Organisation",
+      "Gestion du stress",
+      "Leadership"
+    ]
+  },
+  {
+    "id": "law",
+    "emoji": "⚖️",
+    "labelFr": "Secteur du Droit",
+    "labelEn": "Legal Sector",
+    "experienceFr": "PopSkills Law & Leadership",
+    "experienceEn": "PopSkills Law & Leadership",
+    "softSkills": [
+      "Rigueur",
+      "Esprit d'analyse",
+      "Communication professionnelle",
+      "Leadership",
+      "Éthique & discrétion",
+      "Gestion du stress",
+      "Prise de décision",
+      "Adaptabilité",
+      "Négociation",
+      "Esprit d'équipe"
+    ]
+  },
+  {
+    "id": "real-estate",
+    "emoji": "🏡",
+    "labelFr": "Secteur de l'Immobilier",
+    "labelEn": "Real Estate",
+    "experienceFr": "PopSkills Real Estate & Negotiation",
+    "experienceEn": "PopSkills Real Estate & Negotiation",
+    "softSkills": [
+      "Communication professionnelle",
+      "Négociation",
+      "Performance",
+      "Organisation",
+      "Réactivité",
+      "Adaptabilité",
+      "Sens du service",
+      "Éthique & discrétion",
+      "Rigueur",
+      "Résilience"
+    ]
+  },
+  {
+    "id": "sport",
+    "emoji": "🏆",
+    "labelFr": "Sport",
+    "labelEn": "Sport",
+    "experienceFr": "PopSkills Sport Performance & Discipline",
+    "experienceEn": "PopSkills Sport Performance & Discipline",
+    "softSkills": [
+      "Résilience",
+      "Esprit d'équipe",
+      "Rigueur",
+      "Gestion du stress",
+      "Adaptabilité",
+      "Leadership",
+      "Prise de décision",
+      "Sens des responsabilités",
+      "Organisation",
+      "Créativité"
+    ]
+  },
+  {
+    "id": "logistics",
+    "emoji": "🚚",
+    "labelFr": "Logistique",
+    "labelEn": "Logistics",
+    "experienceFr": "PopSkills Logistics & Operations",
+    "experienceEn": "PopSkills Logistics & Operations",
+    "softSkills": [
+      "Organisation",
+      "Réactivité",
+      "Rigueur",
+      "Gestion du stress",
+      "Esprit d'équipe",
+      "Esprit d'analyse",
+      "Communication professionnelle",
+      "Adaptabilité",
+      "Sens des responsabilités",
+      "Prise de décision"
+    ]
+  },
+  {
+    "id": "agrofood",
+    "emoji": "🍝",
+    "labelFr": "Agroalimentaire",
+    "labelEn": "Food Industry",
+    "experienceFr": "PopSkills Food Excellence & Operations",
+    "experienceEn": "PopSkills Food Excellence & Operations",
+    "softSkills": [
+      "Rigueur",
+      "Sens des responsabilités",
+      "Réactivité",
+      "Organisation",
+      "Esprit d'équipe",
+      "Esprit d'analyse",
+      "Communication professionnelle",
+      "Adaptabilité",
+      "Gestion du stress",
+      "Éthique & discrétion"
+    ]
+  },
+  {
+    "id": "culinary",
+    "emoji": "🥐",
+    "labelFr": "Métiers de bouche (Restauration, Boulangerie, Pâtisserie)",
+    "labelEn": "Culinary (Restaurant, Bakery, Pastry)",
+    "experienceFr": "PopSkills Culinary & Client Experience",
+    "experienceEn": "PopSkills Culinary & Client Experience",
+    "softSkills": [
+      "Sens du service",
+      "Rigueur",
+      "Gestion du stress",
+      "Esprit d'équipe",
+      "Réactivité",
+      "Communication professionnelle",
+      "Adaptabilité",
+      "Organisation",
+      "Créativité",
+      "Sens des responsabilités"
+    ]
+  },
+  {
+    "id": "security",
+    "emoji": "🔐",
+    "labelFr": "Sécurité-Défense (Cybersécurité, Sécurité privée, Armée, Police)",
+    "labelEn": "Security & Defense (Cybersecurity, Private Security, Military, Police)",
+    "experienceFr": "PopSkills Cyber & Security Leadership",
+    "experienceEn": "PopSkills Cyber & Security Leadership",
+    "softSkills": [
+      "Gestion du stress",
+      "Rigueur",
+      "Esprit d'analyse",
+      "Réactivité",
+      "Éthique",
+      "Discrétion",
+      "Prise de décision",
+      "Esprit d'équipe",
+      "Leadership",
+      "Communication professionnelle",
+      "Sens des responsabilités"
+    ]
+  },
+  {
+    "id": "construction",
+    "emoji": "🏗️",
+    "labelFr": "Secteur du BTP",
+    "labelEn": "Construction (BTP)",
+    "experienceFr": "PopSkills Construction & Project Leadership",
+    "experienceEn": "PopSkills Construction & Project Leadership",
+    "softSkills": [
+      "Rigueur",
+      "Sens des responsabilités",
+      "Esprit d'équipe",
+      "Réactivité",
+      "Gestion du stress",
+      "Communication professionnelle",
+      "Adaptabilité",
+      "Organisation",
+      "Leadership",
+      "Culture sécurité"
+    ]
+  },
+  {
+    "id": "health",
+    "emoji": "🍃",
+    "labelFr": "Santé",
+    "labelEn": "Healthcare",
+    "experienceFr": "PopSkills Care & Responsibility",
+    "experienceEn": "PopSkills Care & Responsibility",
+    "softSkills": [
+      "Empathie",
+      "Gestion du stress",
+      "Communication professionnelle",
+      "Esprit d'équipe",
+      "Adaptabilité",
+      "Rigueur",
+      "Éthique",
+      "Discrétion",
+      "Organisation",
+      "Sens des responsabilités",
+      "Résilience"
+    ]
+  },
+  {
+    "id": "tech",
+    "emoji": "💻",
+    "labelFr": "Informatique & Tech (IT, Digital)",
+    "labelEn": "IT & Technology (Digital)",
+    "experienceFr": "PopSkills Tech & Innovation",
+    "experienceEn": "PopSkills Tech & Innovation",
+    "softSkills": [
+      "Esprit d'analyse",
+      "Résolution de problèmes",
+      "Adaptabilité",
+      "Communication professionnelle",
+      "Créativité",
+      "Esprit d'équipe",
+      "Autonomie",
+      "Curiosité",
+      "Gestion du stress",
+      "Rigueur"
+    ]
+  }
+]

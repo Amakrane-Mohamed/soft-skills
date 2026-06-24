@@ -1,0 +1,108 @@
+{
+  "sectorId": "agrofood",
+  "labelFr": "Agroalimentaire",
+  "labelEn": "Food Industry",
+  "softSkills": ["Respect des normes", "Autonomie", "Esprit critique", "Résistance au stress", "Travail en équipe", "Sens des responsabilités", "Gestion des imprévus"],
+  "scenarios": [
+    {
+      "id": "agro_s1",
+      "textFr": "Vous remarquez qu'un collègue ne suit pas les règles d'hygiène en production. Comment réagissez-vous ?",
+      "textEn": "You notice a colleague not following hygiene rules in production. How do you react?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous lui rappelez les règles et l'aidez à corriger son comportement.", "labelEn": "You remind them of rules and help correct behavior.", "score": 3 },
+        { "key": "B", "labelFr": "Vous ignorez la situation pour éviter des tensions.", "labelEn": "You ignore the situation to avoid tension.", "score": 0 },
+        { "key": "C", "labelFr": "Vous en parlez immédiatement à votre supérieur.", "labelEn": "You immediately speak to your supervisor.", "score": 2 }
+      ]
+    },
+    {
+      "id": "agro_s2",
+      "textFr": "Une machine essentielle tombe en panne en pleine production. Comment gérez-vous la situation ?",
+      "textEn": "An essential machine breaks down during production. How do you handle it?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous alertez immédiatement votre responsable et proposez une alternative.", "labelEn": "You immediately alert your manager and propose an alternative.", "score": 3 },
+        { "key": "B", "labelFr": "Vous attendez que le technicien intervienne sans rien faire.", "labelEn": "You wait for the technician without doing anything.", "score": 1 },
+        { "key": "C", "labelFr": "Vous essayez de réparer la machine sans formation adéquate.", "labelEn": "You try to repair without adequate training.", "score": 0 }
+      ]
+    },
+    {
+      "id": "agro_s3",
+      "textFr": "Une livraison de matières premières arrive en retard et risque d'impacter la production. Que faites-vous ?",
+      "textEn": "A raw materials delivery is late and may impact production. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous informez l'équipe et trouvez une solution temporaire.", "labelEn": "You inform the team and find a temporary solution.", "score": 3 },
+        { "key": "B", "labelFr": "Vous attendez que la livraison arrive en espérant rattraper le retard.", "labelEn": "You wait for delivery hoping to catch up.", "score": 1 },
+        { "key": "C", "labelFr": "Vous ne dites rien et continuez le travail normalement.", "labelEn": "You say nothing and continue normally.", "score": 0 }
+      ]
+    },
+    {
+      "id": "agro_s4",
+      "textFr": "Un produit ne respecte pas les standards de qualité. Que faites-vous avant qu'il ne soit distribué ?",
+      "textEn": "A product doesn't meet quality standards. What do you do before distribution?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous signalez le problème et demandez une inspection.", "labelEn": "You flag the problem and request inspection.", "score": 3 },
+        { "key": "B", "labelFr": "Vous laissez passer le produit pour ne pas retarder la production.", "labelEn": "You let it pass to avoid delaying production.", "score": 0 },
+        { "key": "C", "labelFr": "Vous essayez de corriger le défaut sans en informer votre responsable.", "labelEn": "You try to fix the defect without informing your manager.", "score": 1 }
+      ]
+    },
+    {
+      "id": "agro_s5",
+      "textFr": "Votre responsable vous demande de revoir un processus de fabrication pour l'optimiser. Comment proposez-vous des améliorations ?",
+      "textEn": "Your manager asks you to review a manufacturing process for optimization. How do you propose improvements?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous analysez les étapes et suggérez des ajustements concrets.", "labelEn": "You analyze steps and suggest concrete adjustments.", "score": 3 },
+        { "key": "B", "labelFr": "Vous appliquez des changements sans en discuter avec l'équipe.", "labelEn": "You apply changes without discussing with the team.", "score": 1 },
+        { "key": "C", "labelFr": "Vous attendez que votre responsable trouve une solution.", "labelEn": "You wait for your manager to find a solution.", "score": 0 }
+      ]
+    },
+    {
+      "id": "agro_s6",
+      "textFr": "Vous travaillez en équipe sur une chaîne de production et un collègue ralentit le rythme. Comment l'aidez-vous ?",
+      "textEn": "A colleague slows down the production line. How do you help?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous lui proposez votre aide et optimisez l'organisation.", "labelEn": "You offer help and optimize organization.", "score": 3 },
+        { "key": "B", "labelFr": "Vous le laissez se débrouiller seul.", "labelEn": "You let them manage alone.", "score": 1 },
+        { "key": "C", "labelFr": "Vous lui mettez la pression pour qu'il accélère.", "labelEn": "You pressure them to speed up.", "score": 0 }
+      ]
+    },
+    {
+      "id": "agro_s7",
+      "textFr": "Une nouvelle réglementation impose des changements dans vos méthodes de travail. Comment vous adaptez-vous ?",
+      "textEn": "New regulations require changes in your work methods. How do you adapt?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous suivez une formation et appliquez les nouvelles règles.", "labelEn": "You take training and apply new rules.", "score": 3 },
+        { "key": "B", "labelFr": "Vous attendez de voir si les règles seront réellement appliquées.", "labelEn": "You wait to see if rules will actually be enforced.", "score": 1 },
+        { "key": "C", "labelFr": "Vous continuez à travailler comme avant.", "labelEn": "You continue working as before.", "score": 0 }
+      ]
+    },
+    {
+      "id": "agro_s8",
+      "textFr": "Un client se plaint du goût ou de la texture d'un produit. Comment répondez-vous ?",
+      "textEn": "A client complains about a product's taste or texture. How do you respond?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous recueillez son avis et transmettez les informations à l'équipe qualité.", "labelEn": "You collect feedback and pass it to the quality team.", "score": 3 },
+        { "key": "B", "labelFr": "Vous lui dites que le produit est conforme et qu'il ne peut pas être modifié.", "labelEn": "You say the product is compliant and can't be changed.", "score": 0 },
+        { "key": "C", "labelFr": "Vous l'ignorez et ne faites aucun retour à votre équipe.", "labelEn": "You ignore them and give no feedback to your team.", "score": 0 }
+      ]
+    },
+    {
+      "id": "agro_s9",
+      "textFr": "Vous devez respecter un rythme de travail soutenu pour garantir les délais de production. Comment gérez-vous cela ?",
+      "textEn": "You must maintain a fast pace to meet production deadlines. How do you manage?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous organisez votre travail pour éviter de perdre du temps.", "labelEn": "You organize your work to avoid wasting time.", "score": 3 },
+        { "key": "B", "labelFr": "Vous faites au mieux sans chercher à optimiser votre temps.", "labelEn": "You do your best without trying to optimize time.", "score": 1 },
+        { "key": "C", "labelFr": "Vous laissez les autres accélérer pendant que vous suivez votre propre rythme.", "labelEn": "You let others speed up while you keep your own pace.", "score": 0 }
+      ]
+    },
+    {
+      "id": "agro_s10",
+      "textFr": "Un contrôle sanitaire inopiné a lieu dans votre atelier. Comment réagissez-vous ?",
+      "textEn": "An unexpected health inspection takes place in your workshop. How do you react?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous appliquez les protocoles de contrôle qualité habituels et suivez les consignes.", "labelEn": "You apply usual quality protocols and follow instructions.", "score": 3 },
+        { "key": "B", "labelFr": "Vous vous stressez et essayez de cacher certaines anomalies.", "labelEn": "You stress and try to hide anomalies.", "score": 0 },
+        { "key": "C", "labelFr": "Vous attendez que votre supérieur s'en occupe.", "labelEn": "You wait for your supervisor to handle it.", "score": 1 }
+      ]
+    }
+  ]
+}

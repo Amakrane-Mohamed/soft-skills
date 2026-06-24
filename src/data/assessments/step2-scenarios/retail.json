@@ -1,0 +1,119 @@
+{
+  "sectorId": "retail",
+  "labelFr": "Retail",
+  "labelEn": "Retail",
+  "softSkills": [
+    "Sens du service",
+    "Communication",
+    "Adaptabilité",
+    "Organisation",
+    "Travail en équipe",
+    "Gestion du stress",
+    "Empathie",
+    "Esprit commercial",
+    "Résolution de problèmes",
+    "Résilience"
+  ],
+  "scenarios": [
+    {
+      "id": "retail_s1",
+      "textFr": "Un client est mécontent d'un produit défectueux en magasin. Comment gérez-vous la situation ?",
+      "textEn": "A customer is unhappy about a defective product in store. How do you handle it?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous écoutez, vous excusez et proposez un échange ou remboursement.", "labelEn": "You listen, apologize and offer an exchange or refund.", "score": 3 },
+        { "key": "B", "labelFr": "Vous renvoyez le client vers le service après-vente sans l'accompagner.", "labelEn": "You redirect them to after-sales without support.", "score": 1 },
+        { "key": "C", "labelFr": "Vous minimise le problème et refusez toute solution.", "labelEn": "You downplay the issue and refuse any solution.", "score": 0 }
+      ]
+    },
+    {
+      "id": "retail_s2",
+      "textFr": "Le magasin est bondé et les files d'attente s'allongent. Que faites-vous ?",
+      "textEn": "The store is crowded and queues are growing. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous réorganisez l'équipe et ouvrez une caisse supplémentaire.", "labelEn": "You reorganize the team and open an extra checkout.", "score": 3 },
+        { "key": "B", "labelFr": "Vous continuez à votre rythme habituel.", "labelEn": "You continue at your usual pace.", "score": 0 },
+        { "key": "C", "labelFr": "Vous informez les clients du délai et restez disponible.", "labelEn": "You inform customers of the wait and stay available.", "score": 2 }
+      ]
+    },
+    {
+      "id": "retail_s3",
+      "textFr": "Un client hésite entre deux produits. Comment l'aidez-vous à choisir ?",
+      "textEn": "A customer hesitates between two products. How do you help them choose?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous posez des questions sur ses besoins et comparez objectivement.", "labelEn": "You ask about their needs and compare objectively.", "score": 3 },
+        { "key": "B", "labelFr": "Vous poussez le produit le plus cher.", "labelEn": "You push the most expensive product.", "score": 0 },
+        { "key": "C", "labelFr": "Vous lui laissez choisir sans conseil.", "labelEn": "You let them choose without advice.", "score": 1 }
+      ]
+    },
+    {
+      "id": "retail_s4",
+      "textFr": "Vous constatez une erreur de prix sur une étiquette. Comment réagissez-vous ?",
+      "textEn": "You notice a pricing error on a label. How do you react?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous corrigez l'étiquette et informez votre responsable.", "labelEn": "You fix the label and inform your manager.", "score": 3 },
+        { "key": "B", "labelFr": "Vous ignorez l'erreur.", "labelEn": "You ignore the error.", "score": 0 },
+        { "key": "C", "labelFr": "Vous attendez la fin de journée pour signaler.", "labelEn": "You wait until end of day to report.", "score": 1 }
+      ]
+    },
+    {
+      "id": "retail_s5",
+      "textFr": "Un collègue est absent et la charge de travail augmente. Comment vous adaptez-vous ?",
+      "textEn": "A colleague is absent and workload increases. How do you adapt?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous priorisez les tâches essentielles avec l'équipe.", "labelEn": "You prioritize essential tasks with the team.", "score": 3 },
+        { "key": "B", "labelFr": "Vous ralentissez volontairement.", "labelEn": "You deliberately slow down.", "score": 0 },
+        { "key": "C", "labelFr": "Vous refusez de prendre des tâches supplémentaires.", "labelEn": "You refuse additional tasks.", "score": 0 }
+      ]
+    },
+    {
+      "id": "retail_s6",
+      "textFr": "Un client demande un produit en rupture de stock. Que proposez-vous ?",
+      "textEn": "A customer asks for an out-of-stock product. What do you offer?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous proposez une alternative ou une commande avec suivi.", "labelEn": "You suggest an alternative or order with follow-up.", "score": 3 },
+        { "key": "B", "labelFr": "Vous dites simplement que ce n'est pas disponible.", "labelEn": "You simply say it's not available.", "score": 1 },
+        { "key": "C", "labelFr": "Vous l'ignorez et passez au client suivant.", "labelEn": "You ignore them and move to the next customer.", "score": 0 }
+      ]
+    },
+    {
+      "id": "retail_s7",
+      "textFr": "Vous devez mettre en avant une nouvelle collection en magasin. Comment procédez-vous ?",
+      "textEn": "You must promote a new collection in store. How do you proceed?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous créez une mise en avant attractive et informez l'équipe.", "labelEn": "You create an attractive display and inform the team.", "score": 3 },
+        { "key": "B", "labelFr": "Vous empilez les produits sans soin.", "labelEn": "You stack products carelessly.", "score": 0 },
+        { "key": "C", "labelFr": "Vous attendez les consignes du manager.", "labelEn": "You wait for manager instructions.", "score": 1 }
+      ]
+    },
+    {
+      "id": "retail_s8",
+      "textFr": "Un client utilise un langage agressif envers vous. Comment réagissez-vous ?",
+      "textEn": "A customer uses aggressive language toward you. How do you react?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous restez calme, reformulez et cherchez une solution.", "labelEn": "You stay calm, rephrase and seek a solution.", "score": 3 },
+        { "key": "B", "labelFr": "Vous répondez sur le même ton.", "labelEn": "You respond in the same tone.", "score": 0 },
+        { "key": "C", "labelFr": "Vous appelez immédiatement la sécurité sans écouter.", "labelEn": "You immediately call security without listening.", "score": 1 }
+      ]
+    },
+    {
+      "id": "retail_s9",
+      "textFr": "Vous remarquez un vol suspect en rayon. Que faites-vous ?",
+      "textEn": "You notice suspected shoplifting. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous suivez la procédure interne et alertez discrètement.", "labelEn": "You follow internal procedure and alert discreetly.", "score": 3 },
+        { "key": "B", "labelFr": "Vous confrontez la personne publiquement.", "labelEn": "You confront the person publicly.", "score": 0 },
+        { "key": "C", "labelFr": "Vous ne faites rien.", "labelEn": "You do nothing.", "score": 0 }
+      ]
+    },
+    {
+      "id": "retail_s10",
+      "textFr": "Vous devez former un nouveau vendeur aux standards du magasin. Comment l'accompagnez-vous ?",
+      "textEn": "You must train a new salesperson on store standards. How do you support them?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous lui montrez les procédures et restez disponible pour ses questions.", "labelEn": "You show procedures and stay available for questions.", "score": 3 },
+        { "key": "B", "labelFr": "Vous lui donnez un manuel sans explication.", "labelEn": "You give them a manual without explanation.", "score": 1 },
+        { "key": "C", "labelFr": "Vous le laissez apprendre seul sur le terrain.", "labelEn": "You let them learn alone on the floor.", "score": 0 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "titleFr": "Bilan de Compétences",
+  "titleEn": "Skills Assessment",
+  "questionsPerPage": 5,
+  "profiles": {
+    "stabilite": {
+      "labelFr": "Profil Stabilité & Rigueur",
+      "labelEn": "Stability & Rigor Profile",
+      "summaryFr": "Vous recherchez la sécurité, la structure et des processus clairs. Vous excellez dans l'organisation et la fiabilité.",
+      "summaryEn": "You seek security, structure, and clear processes. You excel at organization and reliability."
+    },
+    "innovation": {
+      "labelFr": "Profil Innovation & Défis",
+      "labelEn": "Innovation & Challenge Profile",
+      "summaryFr": "Vous êtes motivé(e) par les défis, l'innovation et l'exploration de nouvelles approches.",
+      "summaryEn": "You are motivated by challenges, innovation, and exploring new approaches."
+    },
+    "relationnel": {
+      "labelFr": "Profil Relationnel & Impact",
+      "labelEn": "Relational & Impact Profile",
+      "summaryFr": "Vous privilégiez l'impact humain, la collaboration et les échanges avec les autres.",
+      "summaryEn": "You prioritize human impact, collaboration, and interaction with others."
+    },
+    "autonomie": {
+      "labelFr": "Profil Autonomie & Créativité",
+      "labelEn": "Autonomy & Creativity Profile",
+      "summaryFr": "Vous valorisez la liberté de décision, la créativité et l'apprentissage autonome.",
+      "summaryEn": "You value decision-making freedom, creativity, and self-directed learning."
+    }
+  },
+  "questions": [
+    {
+      "id": "bilan_1",
+      "textFr": "Qu'est-ce qui vous motive le plus dans votre travail ?",
+      "textEn": "What motivates you most at work?",
+      "options": [
+        { "key": "A", "labelFr": "La stabilité et la sécurité de l'emploi", "labelEn": "Job stability and security", "profile": "stabilite", "sectors": { "finance": 3, "logistics": 2, "agrofood": 2, "construction": 2 } },
+        { "key": "B", "labelFr": "Les défis et l'innovation", "labelEn": "Challenges and innovation", "profile": "innovation", "sectors": { "security": 3, "sport": 2, "luxe": 2 } },
+        { "key": "C", "labelFr": "L'impact social et l'utilité", "labelEn": "Social impact and usefulness", "profile": "relationnel", "sectors": { "health": 3, "hospitality": 2, "law": 1 } },
+        { "key": "D", "labelFr": "L'autonomie et la créativité", "labelEn": "Autonomy and creativity", "profile": "autonomie", "sectors": { "luxe": 3, "culinary": 2, "real-estate": 2 } }
+      ]
+    },
+    {
+      "id": "bilan_2",
+      "textFr": "Quel environnement de travail préférez-vous ?",
+      "textEn": "What work environment do you prefer?",
+      "options": [
+        { "key": "A", "labelFr": "Structuré avec des processus clairs", "labelEn": "Structured with clear processes", "profile": "stabilite", "sectors": { "finance": 3, "logistics": 2, "agrofood": 2 } },
+        { "key": "B", "labelFr": "Dynamique et changeant", "labelEn": "Dynamic and changing", "profile": "innovation", "sectors": { "sport": 3, "security": 2, "luxe": 1 } },
+        { "key": "C", "labelFr": "Collaboratif et orienté échanges", "labelEn": "Collaborative and exchange-oriented", "profile": "relationnel", "sectors": { "health": 3, "hospitality": 3, "culinary": 1 } },
+        { "key": "D", "labelFr": "Autonome avec liberté de décision", "labelEn": "Autonomous with decision freedom", "profile": "autonomie", "sectors": { "real-estate": 3, "law": 2, "construction": 1 } }
+      ]
+    },
+    {
+      "id": "bilan_3",
+      "textFr": "Comment gérez-vous les défis professionnels ?",
+      "textEn": "How do you handle professional challenges?",
+      "options": [
+        { "key": "A", "labelFr": "J'applique des solutions éprouvées", "labelEn": "I apply proven solutions", "profile": "stabilite", "sectors": { "finance": 2, "agrofood": 3, "logistics": 2 } },
+        { "key": "B", "labelFr": "Je teste de nouvelles approches", "labelEn": "I test new approaches", "profile": "innovation", "sectors": { "security": 3, "sport": 2, "luxe": 2 } },
+        { "key": "C", "labelFr": "Je sollicite l'avis de mon réseau", "labelEn": "I seek input from my network", "profile": "relationnel", "sectors": { "health": 2, "hospitality": 3, "law": 2 } },
+        { "key": "D", "labelFr": "Je me débrouille en autodidacte", "labelEn": "I figure it out on my own", "profile": "autonomie", "sectors": { "real-estate": 2, "culinary": 2, "construction": 2 } }
+      ]
+    },
+    {
+      "id": "bilan_4",
+      "textFr": "Quelles sont vos compétences clés ?",
+      "textEn": "What are your key skills?",
+      "options": [
+        { "key": "A", "labelFr": "Organisation et rigueur", "labelEn": "Organization and rigor", "profile": "stabilite", "sectors": { "finance": 3, "logistics": 3, "agrofood": 2 } },
+        { "key": "B", "labelFr": "Créativité et innovation", "labelEn": "Creativity and innovation", "profile": "innovation", "sectors": { "luxe": 3, "culinary": 2, "sport": 1 } },
+        { "key": "C", "labelFr": "Communication et leadership", "labelEn": "Communication and leadership", "profile": "relationnel", "sectors": { "hospitality": 3, "health": 2, "law": 2 } },
+        { "key": "D", "labelFr": "Adaptabilité et gestion de projet", "labelEn": "Adaptability and project management", "profile": "autonomie", "sectors": { "construction": 3, "real-estate": 2, "security": 2 } }
+      ]
+    },
+    {
+      "id": "bilan_5",
+      "textFr": "Quel type de mission préférez-vous ?",
+      "textEn": "What type of mission do you prefer?",
+      "options": [
+        { "key": "A", "labelFr": "Exécuter avec qualité", "labelEn": "Execute with quality", "profile": "stabilite", "sectors": { "agrofood": 3, "logistics": 2, "finance": 2 } },
+        { "key": "B", "labelFr": "Concevoir et innover", "labelEn": "Design and innovate", "profile": "innovation", "sectors": { "luxe": 3, "security": 2, "sport": 1 } },
+        { "key": "C", "labelFr": "Coordonner une équipe", "labelEn": "Coordinate a team", "profile": "relationnel", "sectors": { "health": 3, "hospitality": 2, "construction": 2 } },
+        { "key": "D", "labelFr": "Gérer en autonomie", "labelEn": "Manage autonomously", "profile": "autonomie", "sectors": { "real-estate": 3, "law": 2, "culinary": 1 } }
+      ]
+    },
+    {
+      "id": "bilan_6",
+      "textFr": "Comment apprenez-vous ?",
+      "textEn": "How do you learn?",
+      "options": [
+        { "key": "A", "labelFr": "Formations diplômantes", "labelEn": "Degree programs", "profile": "stabilite", "sectors": { "finance": 3, "law": 2, "health": 2 } },
+        { "key": "B", "labelFr": "Expérience terrain", "labelEn": "Field experience", "profile": "innovation", "sectors": { "sport": 3, "construction": 2, "security": 2 } },
+        { "key": "C", "labelFr": "Échanges avec mentors", "labelEn": "Mentor exchanges", "profile": "relationnel", "sectors": { "health": 3, "hospitality": 2, "culinary": 2 } },
+        { "key": "D", "labelFr": "Autoformation en ligne", "labelEn": "Self-learning online", "profile": "autonomie", "sectors": { "security": 3, "real-estate": 2, "luxe": 1 } }
+      ]
+    },
+    {
+      "id": "bilan_7",
+      "textFr": "Quel est votre objectif principal ?",
+      "textEn": "What is your main goal?",
+      "options": [
+        { "key": "A", "labelFr": "Emploi stable et rémunérateur", "labelEn": "Stable and well-paid job", "profile": "stabilite", "sectors": { "finance": 3, "logistics": 2, "agrofood": 2 } },
+        { "key": "B", "labelFr": "Monter en compétences", "labelEn": "Develop skills", "profile": "innovation", "sectors": { "security": 3, "sport": 2, "luxe": 2 } },
+        { "key": "C", "labelFr": "Travailler sur des projets utiles", "labelEn": "Work on meaningful projects", "profile": "relationnel", "sectors": { "health": 3, "law": 2, "hospitality": 2 } },
+        { "key": "D", "labelFr": "Créer mon activité", "labelEn": "Start my own business", "profile": "autonomie", "sectors": { "real-estate": 3, "culinary": 3, "luxe": 1 } }
+      ]
+    },
+    {
+      "id": "bilan_8",
+      "textFr": "Votre manière de travailler ?",
+      "textEn": "Your way of working?",
+      "options": [
+        { "key": "A", "labelFr": "Méthodique et structurée", "labelEn": "Methodical and structured", "profile": "stabilite", "sectors": { "finance": 3, "agrofood": 2, "logistics": 2 } },
+        { "key": "B", "labelFr": "Exploratoire et créative", "labelEn": "Exploratory and creative", "profile": "innovation", "sectors": { "luxe": 3, "culinary": 2, "sport": 1 } },
+        { "key": "C", "labelFr": "Interactive et en équipe", "labelEn": "Interactive and team-based", "profile": "relationnel", "sectors": { "health": 3, "hospitality": 3, "construction": 1 } },
+        { "key": "D", "labelFr": "Autonome et flexible", "labelEn": "Autonomous and flexible", "profile": "autonomie", "sectors": { "real-estate": 3, "law": 2, "security": 1 } }
+      ]
+    },
+    {
+      "id": "bilan_9",
+      "textFr": "Votre rapport à la décision ?",
+      "textEn": "Your approach to decision-making?",
+      "options": [
+        { "key": "A", "labelFr": "Suivre des directives", "labelEn": "Follow directives", "profile": "stabilite", "sectors": { "logistics": 3, "agrofood": 2, "finance": 2 } },
+        { "key": "B", "labelFr": "Analyser les options", "labelEn": "Analyze options", "profile": "innovation", "sectors": { "finance": 3, "law": 3, "security": 2 } },
+        { "key": "C", "labelFr": "Décider en concertation", "labelEn": "Decide collaboratively", "profile": "relationnel", "sectors": { "health": 3, "hospitality": 2, "construction": 2 } },
+        { "key": "D", "labelFr": "Suivre mon instinct", "labelEn": "Follow my instinct", "profile": "autonomie", "sectors": { "real-estate": 3, "sport": 2, "culinary": 2 } }
+      ]
+    },
+    {
+      "id": "bilan_10",
+      "textFr": "Gestion du stress ?",
+      "textEn": "Stress management?",
+      "options": [
+        { "key": "A", "labelFr": "Anticipation et organisation", "labelEn": "Anticipation and organization", "profile": "stabilite", "sectors": { "finance": 2, "logistics": 3, "agrofood": 2 } },
+        { "key": "B", "labelFr": "Transformation en motivation", "labelEn": "Transform into motivation", "profile": "innovation", "sectors": { "sport": 3, "security": 2, "construction": 2 } },
+        { "key": "C", "labelFr": "Appui sur le réseau", "labelEn": "Support from network", "profile": "relationnel", "sectors": { "health": 3, "hospitality": 2, "culinary": 2 } },
+        { "key": "D", "labelFr": "Prise de recul et techniques adaptées", "labelEn": "Step back and adapted techniques", "profile": "autonomie", "sectors": { "law": 2, "real-estate": 2, "luxe": 2 } }
+      ]
+    }
+  ]
+}

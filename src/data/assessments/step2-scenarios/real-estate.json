@@ -1,0 +1,108 @@
+{
+  "sectorId": "real-estate",
+  "labelFr": "Secteur de l'Immobilier",
+  "labelEn": "Real Estate",
+  "softSkills": ["Communication", "Négociation", "Rigueur", "Gestion du stress", "Écoute client", "Éthique", "Organisation", "Adaptabilité"],
+  "scenarios": [
+    {
+      "id": "re_s1",
+      "textFr": "Un client intéressé par un bien tarde à signer le compromis. Vous sentez qu'il hésite. Que faites-vous ?",
+      "textEn": "A client interested in a property is slow to sign. You sense hesitation. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Je prends le temps d'échanger avec lui pour comprendre ses doutes et répondre à ses questions.", "labelEn": "I take time to discuss their doubts and answer their questions.", "score": 3 },
+        { "key": "B", "labelFr": "Je le relance avec insistance pour éviter de perdre la vente.", "labelEn": "I push insistently to avoid losing the sale.", "score": 1 },
+        { "key": "C", "labelFr": "Je laisse passer, un autre client viendra.", "labelEn": "I let it go, another client will come.", "score": 0 }
+      ]
+    },
+    {
+      "id": "re_s2",
+      "textFr": "Un acheteur potentiel souhaite visiter un bien un dimanche, en dehors de vos horaires. Que faites-vous ?",
+      "textEn": "A potential buyer wants to visit on Sunday outside your hours. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Je m'organise pour le recevoir à ce moment si cela reste ponctuel.", "labelEn": "I organize to receive them if it's occasional.", "score": 3 },
+        { "key": "B", "labelFr": "Je refuse, en rappelant que ce n'est pas dans mes horaires habituels.", "labelEn": "I refuse citing my usual hours.", "score": 1 },
+        { "key": "C", "labelFr": "Je reporte la visite à une date ultérieure sans lui demander ses disponibilités.", "labelEn": "I postpone without asking their availability.", "score": 0 }
+      ]
+    },
+    {
+      "id": "re_s3",
+      "textFr": "Vous découvrez un défaut non signalé dans un logement à vendre (fuite, moisissure, etc.). Que faites-vous ?",
+      "textEn": "You discover an undisclosed defect in a property for sale. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Je préviens immédiatement le vendeur et l'acheteur pour clarifier la situation.", "labelEn": "I immediately inform seller and buyer to clarify.", "score": 3 },
+        { "key": "B", "labelFr": "Je continue la vente et espère que personne ne le remarquera.", "labelEn": "I continue the sale hoping no one notices.", "score": 0 },
+        { "key": "C", "labelFr": "Je le signale discrètement à l'acheteur mais ne fais rien officiellement.", "labelEn": "I discreetly tell the buyer but do nothing officially.", "score": 1 }
+      ]
+    },
+    {
+      "id": "re_s4",
+      "textFr": "Un client vous demande des informations techniques très précises sur un bien que vous ne maîtrisez pas. Que faites-vous ?",
+      "textEn": "A client asks technical questions about a property you don't know well. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Je note ses questions, me renseigne, puis reviens vers lui rapidement avec des réponses fiables.", "labelEn": "I note questions, research, and return with reliable answers.", "score": 3 },
+        { "key": "B", "labelFr": "Je tente de répondre vaguement pour ne pas perdre la face.", "labelEn": "I answer vaguely to save face.", "score": 0 },
+        { "key": "C", "labelFr": "Je l'invite à contacter directement le propriétaire.", "labelEn": "I direct them to contact the owner.", "score": 1 }
+      ]
+    },
+    {
+      "id": "re_s5",
+      "textFr": "Vous êtes en retard sur la publication de plusieurs annonces. Votre supérieur vous met la pression. Que faites-vous ?",
+      "textEn": "You're behind on listing publications and your manager pressures you. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Je priorise les annonces les plus urgentes tout en respectant la qualité.", "labelEn": "I prioritize urgent listings while maintaining quality.", "score": 3 },
+        { "key": "B", "labelFr": "Je bâcle les annonces pour les publier plus vite.", "labelEn": "I rush listings to publish faster.", "score": 0 },
+        { "key": "C", "labelFr": "Je reporte tout à demain car je préfère travailler à mon rythme.", "labelEn": "I postpone everything to tomorrow.", "score": 1 }
+      ]
+    },
+    {
+      "id": "re_s6",
+      "textFr": "Vous accueillez un couple en désaccord sur leur projet immobilier. Ils se disputent pendant la visite. Que faites-vous ?",
+      "textEn": "A couple disagrees on their property project during a visit. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Je reste neutre, recentre la visite et propose de les recontacter plus tard.", "labelEn": "I stay neutral, refocus the visit and offer to follow up later.", "score": 3 },
+        { "key": "B", "labelFr": "Je fais semblant de ne rien entendre et continue la visite.", "labelEn": "I pretend not to hear and continue the visit.", "score": 1 },
+        { "key": "C", "labelFr": "Je leur donne mon avis personnel sur ce qu'ils devraient choisir.", "labelEn": "I give my personal opinion on what they should choose.", "score": 0 }
+      ]
+    },
+    {
+      "id": "re_s7",
+      "textFr": "Une collègue est en congé et vous devez gérer ses clients urgents. Que faites-vous ?",
+      "textEn": "A colleague is on leave and you must handle their urgent clients. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Je me rends disponible pour les dossiers essentiels en gardant une trace des actions menées.", "labelEn": "I handle essential files and keep a record of actions.", "score": 3 },
+        { "key": "B", "labelFr": "Je leur explique que je suis trop occupé(e) pour m'en charger.", "labelEn": "I explain I'm too busy to handle them.", "score": 0 },
+        { "key": "C", "labelFr": "Je leur réponds rapidement sans vraiment approfondir leurs demandes.", "labelEn": "I reply quickly without really addressing their requests.", "score": 1 }
+      ]
+    },
+    {
+      "id": "re_s8",
+      "textFr": "Un client vous met la pression pour baisser les honoraires d'agence. Que faites-vous ?",
+      "textEn": "A client pressures you to lower agency fees. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Je lui rappelle la valeur de mon accompagnement tout en restant ouvert à la discussion.", "labelEn": "I remind them of my value while staying open to discussion.", "score": 3 },
+        { "key": "B", "labelFr": "Je cède immédiatement pour conclure la vente.", "labelEn": "I give in immediately to close the sale.", "score": 1 },
+        { "key": "C", "labelFr": "Je refuse sans explication et coupe court à la négociation.", "labelEn": "I refuse without explanation and end negotiation.", "score": 0 }
+      ]
+    },
+    {
+      "id": "re_s9",
+      "textFr": "Vous avez plusieurs rendez-vous dans la même journée à des endroits éloignés. Que faites-vous ?",
+      "textEn": "You have several appointments far apart on the same day. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "J'organise mon planning à l'avance pour optimiser mes trajets et prévenir les clients.", "labelEn": "I plan ahead to optimize routes and inform clients.", "score": 3 },
+        { "key": "B", "labelFr": "Je tente de faire tous les rendez-vous sans tenir compte des retards possibles.", "labelEn": "I try all appointments without accounting for delays.", "score": 1 },
+        { "key": "C", "labelFr": "J'annule les moins prioritaires au dernier moment.", "labelEn": "I cancel less priority ones at the last minute.", "score": 0 }
+      ]
+    },
+    {
+      "id": "re_s10",
+      "textFr": "Un locataire potentiel vous fait bonne impression mais son dossier est incomplet. Que faites-vous ?",
+      "textEn": "A potential tenant makes a good impression but their file is incomplete. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Je l'informe clairement des pièces manquantes et lui laisse un délai pour compléter.", "labelEn": "I clearly inform them of missing documents and give a deadline.", "score": 3 },
+        { "key": "B", "labelFr": "Je le sélectionne tout de même, le feeling est bon.", "labelEn": "I select them anyway based on gut feeling.", "score": 0 },
+        { "key": "C", "labelFr": "Je refuse sans lui donner plus d'explication.", "labelEn": "I refuse without further explanation.", "score": 1 }
+      ]
+    }
+  ]
+}

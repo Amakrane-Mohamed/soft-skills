@@ -1,0 +1,18 @@
+{
+  "titleFr": "Pop'Skills Entreprise",
+  "titleEn": "Pop'Skills for companies",
+  "interests": [
+    { "id": "matching", "labelFr": "Matching candidats / entreprises", "labelEn": "Candidate / company matching" },
+    { "id": "evaluation", "labelFr": "Évaluation des soft-skills", "labelEn": "Soft-skills assessment" },
+    { "id": "vivier", "labelFr": "Vivier de talents", "labelEn": "Talent pool" },
+    { "id": "formations", "labelFr": "Formations collaborateurs", "labelEn": "Employee training" },
+    { "id": "accompagnement", "labelFr": "Accompagnement recrutement", "labelEn": "Recruitment support" },
+    { "id": "diagnostic", "labelFr": "Diagnostic culture d'entreprise", "labelEn": "Culture diagnostic" },
+    { "id": "diversite", "labelFr": "Diversité & Inclusion", "labelEn": "Diversity & Inclusion" },
+    { "id": "cohesion", "labelFr": "Cohésion d'équipe", "labelEn": "Team cohesion" }
+  ],
+  "wantsScore": [
+    { "id": "oui", "labelFr": "Oui", "labelEn": "Yes" },
+    { "id": "non", "labelFr": "Non", "labelEn": "No" }
+  ]
+}

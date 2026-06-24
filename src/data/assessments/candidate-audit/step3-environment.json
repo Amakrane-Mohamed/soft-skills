@@ -1,0 +1,50 @@
+{
+  "titleFr": "Mon environnement idéal",
+  "titleEn": "My ideal work environment",
+  "questions": [
+    {
+      "id": "team_preference",
+      "textFr": "Je préfère travailler :",
+      "textEn": "I prefer to work:",
+      "options": [
+        { "key": "alone", "labelFr": "Seul", "labelEn": "Alone" },
+        { "key": "small_team", "labelFr": "En petite équipe", "labelEn": "In a small team" },
+        { "key": "large_team", "labelFr": "En grande équipe", "labelEn": "In a large team" },
+        { "key": "no_preference", "labelFr": "Peu importe", "labelEn": "No preference" }
+      ]
+    },
+    {
+      "id": "company_type",
+      "textFr": "Je me sens plus à l'aise dans :",
+      "textEn": "I feel most comfortable in:",
+      "options": [
+        { "key": "startup", "labelFr": "Une start-up", "labelEn": "A startup" },
+        { "key": "pme", "labelFr": "Une PME", "labelEn": "An SME" },
+        { "key": "large", "labelFr": "Une grande entreprise", "labelEn": "A large company" },
+        { "key": "public", "labelFr": "Une administration", "labelEn": "Public administration" },
+        { "key": "ngo", "labelFr": "Une association", "labelEn": "A nonprofit" }
+      ]
+    },
+    {
+      "id": "autonomy",
+      "textFr": "Je préfère :",
+      "textEn": "I prefer:",
+      "options": [
+        { "key": "structured", "labelFr": "Les tâches très cadrées", "labelEn": "Highly structured tasks" },
+        { "key": "balanced", "labelFr": "Un équilibre", "labelEn": "A balance" },
+        { "key": "autonomous", "labelFr": "Une forte autonomie", "labelEn": "Strong autonomy" }
+      ]
+    },
+    {
+      "id": "work_mode",
+      "textFr": "Je préfère :",
+      "textEn": "I prefer:",
+      "options": [
+        { "key": "office", "labelFr": "Travailler au bureau", "labelEn": "Working at the office" },
+        { "key": "field", "labelFr": "Sur le terrain", "labelEn": "Working in the field" },
+        { "key": "hybrid", "labelFr": "En hybride", "labelEn": "Hybrid work" },
+        { "key": "remote", "labelFr": "À distance", "labelEn": "Remote work" }
+      ]
+    }
+  ]
+}

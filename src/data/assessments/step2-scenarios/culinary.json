@@ -1,0 +1,108 @@
+{
+  "sectorId": "culinary",
+  "labelFr": "Métiers de bouche (Restauration, Boulangerie, Pâtisserie)",
+  "labelEn": "Culinary (Restaurant, Bakery, Pastry)",
+  "softSkills": ["Rapidité et efficacité", "Esprit d'équipe", "Patience", "Créativité", "Relation client", "Gestion du stress", "Organisation"],
+  "scenarios": [
+    {
+      "id": "cul_s1",
+      "textFr": "Un client insatisfait renvoie son plat. Comment réagissez-vous ?",
+      "textEn": "An unhappy customer sends back their dish. How do you react?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous lui proposez un nouveau plat ou une modification selon ses préférences.", "labelEn": "You offer a new dish or modification per their preferences.", "score": 3 },
+        { "key": "B", "labelFr": "Vous lui expliquez que la recette ne peut pas être changée.", "labelEn": "You explain the recipe can't be changed.", "score": 0 },
+        { "key": "C", "labelFr": "Vous lui demandez de commander autre chose sans proposition alternative.", "labelEn": "You ask them to order something else without alternatives.", "score": 1 }
+      ]
+    },
+    {
+      "id": "cul_s2",
+      "textFr": "En plein rush, un collègue est en difficulté et ralentit le service. Que faites-vous ?",
+      "textEn": "During rush hour, a colleague struggles and slows service. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous lui proposez de l'aider sans perturber votre propre rythme.", "labelEn": "You offer help without disrupting your own pace.", "score": 3 },
+        { "key": "B", "labelFr": "Vous lui demandez d'accélérer sans l'aider.", "labelEn": "You ask them to speed up without helping.", "score": 1 },
+        { "key": "C", "labelFr": "Vous ignorez la situation et continuez votre travail.", "labelEn": "You ignore the situation and continue your work.", "score": 0 }
+      ]
+    },
+    {
+      "id": "cul_s3",
+      "textFr": "Un ingrédient clé manque en cuisine. Comment gérez-vous l'imprévu ?",
+      "textEn": "A key ingredient is missing in the kitchen. How do you handle it?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous trouvez une alternative et adaptez la recette.", "labelEn": "You find an alternative and adapt the recipe.", "score": 3 },
+        { "key": "B", "labelFr": "Vous attendez que la livraison arrive, même si cela prend du temps.", "labelEn": "You wait for delivery even if it takes time.", "score": 1 },
+        { "key": "C", "labelFr": "Vous ne servez pas le plat concerné et ne cherchez pas d'alternative.", "labelEn": "You don't serve the dish and don't seek alternatives.", "score": 0 }
+      ]
+    },
+    {
+      "id": "cul_s4",
+      "textFr": "Un client demande une modification spéciale sur son plat. Comment répondez-vous ?",
+      "textEn": "A customer requests a special modification to their dish. How do you respond?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous vérifiez si la demande est réalisable et adaptez la recette.", "labelEn": "You check if feasible and adapt the recipe.", "score": 3 },
+        { "key": "B", "labelFr": "Vous refusez la modification sans explication.", "labelEn": "You refuse without explanation.", "score": 0 },
+        { "key": "C", "labelFr": "Vous faites la modification sans vérifier si elle respecte les standards.", "labelEn": "You make the modification without checking standards.", "score": 1 }
+      ]
+    },
+    {
+      "id": "cul_s5",
+      "textFr": "Un contrôle sanitaire inopiné a lieu dans votre établissement. Que faites-vous ?",
+      "textEn": "An unexpected health inspection takes place. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous appliquez les normes d'hygiène et suivez les consignes.", "labelEn": "You apply hygiene standards and follow instructions.", "score": 3 },
+        { "key": "B", "labelFr": "Vous attendez que le responsable s'en occupe.", "labelEn": "You wait for the manager to handle it.", "score": 1 },
+        { "key": "C", "labelFr": "Vous essayez de cacher certains manquements.", "labelEn": "You try to hide shortcomings.", "score": 0 }
+      ]
+    },
+    {
+      "id": "cul_s6",
+      "textFr": "Un client allergique demande des précisions sur un plat. Comment répondez-vous ?",
+      "textEn": "An allergic customer asks about a dish. How do you respond?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous vérifiez la composition et lui donnez une réponse claire.", "labelEn": "You check ingredients and give a clear answer.", "score": 3 },
+        { "key": "B", "labelFr": "Vous lui dites que vous n'êtes pas sûr(e) et lui conseillez d'éviter le plat.", "labelEn": "You say you're unsure and advise avoiding the dish.", "score": 2 },
+        { "key": "C", "labelFr": "Vous lui assurez qu'il n'y a aucun risque sans vérifier.", "labelEn": "You assure no risk without checking.", "score": 0 }
+      ]
+    },
+    {
+      "id": "cul_s7",
+      "textFr": "Une commande importante arrive à la dernière minute. Comment gérez-vous la situation ?",
+      "textEn": "A large order arrives at the last minute. How do you handle it?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous organisez votre équipe pour traiter la commande sans perturber le service.", "labelEn": "You organize the team to handle it without disrupting service.", "score": 3 },
+        { "key": "B", "labelFr": "Vous acceptez sans vérifier si cela est faisable.", "labelEn": "You accept without checking feasibility.", "score": 1 },
+        { "key": "C", "labelFr": "Vous refusez directement pour éviter la surcharge de travail.", "labelEn": "You refuse directly to avoid overload.", "score": 0 }
+      ]
+    },
+    {
+      "id": "cul_s8",
+      "textFr": "Vous remarquez qu'un collègue ne respecte pas les règles d'hygiène. Comment réagissez-vous ?",
+      "textEn": "You notice a colleague not following hygiene rules. How do you react?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous lui rappelez discrètement les règles d'hygiène.", "labelEn": "You discreetly remind them of hygiene rules.", "score": 3 },
+        { "key": "B", "labelFr": "Vous ne dites rien, ce n'est pas votre problème.", "labelEn": "You say nothing, it's not your problem.", "score": 0 },
+        { "key": "C", "labelFr": "Vous le signalez immédiatement à votre responsable.", "labelEn": "You immediately report to your manager.", "score": 2 }
+      ]
+    },
+    {
+      "id": "cul_s9",
+      "textFr": "Le four tombe en panne en plein service. Comment vous adaptez-vous ?",
+      "textEn": "The oven breaks down during service. How do you adapt?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous cherchez des alternatives pour cuire les plats différemment.", "labelEn": "You find alternatives to cook dishes differently.", "score": 3 },
+        { "key": "B", "labelFr": "Vous arrêtez complètement le service en attendant une réparation.", "labelEn": "You stop service completely waiting for repair.", "score": 1 },
+        { "key": "C", "labelFr": "Vous continuez comme si de rien n'était.", "labelEn": "You continue as if nothing happened.", "score": 0 }
+      ]
+    },
+    {
+      "id": "cul_s10",
+      "textFr": "Un client laisse un mauvais avis en ligne sur votre établissement. Comment répondez-vous ?",
+      "textEn": "A customer leaves a bad online review. How do you respond?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous lui répondez de manière professionnelle en lui proposant une solution.", "labelEn": "You respond professionally and offer a solution.", "score": 3 },
+        { "key": "B", "labelFr": "Vous l'ignorez, les avis en ligne ne sont pas importants.", "labelEn": "You ignore it, online reviews don't matter.", "score": 0 },
+        { "key": "C", "labelFr": "Vous répondez de manière agressive pour défendre votre travail.", "labelEn": "You respond aggressively to defend your work.", "score": 0 }
+      ]
+    }
+  ]
+}

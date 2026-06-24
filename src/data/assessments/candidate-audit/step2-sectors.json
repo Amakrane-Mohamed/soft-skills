@@ -1,0 +1,25 @@
+{
+  "titleFr": "Secteurs qui m'intéressent",
+  "titleEn": "Sectors that interest me",
+  "subtitleFr": "Quels sont les secteurs qui vous attirent ?",
+  "subtitleEn": "Which sectors attract you?",
+  "sectors": [
+    { "id": "finance", "labelFr": "Finance", "labelEn": "Finance", "scenarioPackId": "finance" },
+    { "id": "banque", "labelFr": "Banque", "labelEn": "Banking", "scenarioPackId": "finance" },
+    { "id": "assurance", "labelFr": "Assurance", "labelEn": "Insurance", "scenarioPackId": "finance" },
+    { "id": "luxe", "labelFr": "Luxe", "labelEn": "Luxury", "scenarioPackId": "luxe" },
+    { "id": "immobilier", "labelFr": "Immobilier", "labelEn": "Real estate", "scenarioPackId": "real-estate" },
+    { "id": "sante", "labelFr": "Santé", "labelEn": "Healthcare", "scenarioPackId": "health" },
+    { "id": "droit", "labelFr": "Droit", "labelEn": "Law", "scenarioPackId": "law" },
+    { "id": "btp", "labelFr": "BTP", "labelEn": "Construction", "scenarioPackId": "construction" },
+    { "id": "logistique", "labelFr": "Logistique", "labelEn": "Logistics", "scenarioPackId": "logistics" },
+    { "id": "agroalimentaire", "labelFr": "Agroalimentaire", "labelEn": "Agri-food", "scenarioPackId": "agrofood" },
+    { "id": "metiers-de-bouche", "labelFr": "Métiers de bouche", "labelEn": "Culinary", "scenarioPackId": "culinary" },
+    { "id": "hotellerie", "labelFr": "Hôtellerie", "labelEn": "Hospitality", "scenarioPackId": "hospitality" },
+    { "id": "cybersecurite", "labelFr": "Cybersécurité", "labelEn": "Cybersecurity", "scenarioPackId": "tech" },
+    { "id": "sport", "labelFr": "Sport", "labelEn": "Sport", "scenarioPackId": "sport" },
+    { "id": "retail", "labelFr": "Retail", "labelEn": "Retail", "scenarioPackId": "retail" },
+    { "id": "industrie", "labelFr": "Industrie", "labelEn": "Industry", "scenarioPackId": "industry" },
+    { "id": "autre", "labelFr": "Autre", "labelEn": "Other", "scenarioPackId": "general" }
+  ]
+}

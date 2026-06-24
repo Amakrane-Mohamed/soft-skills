@@ -1,0 +1,38 @@
+{
+  "titleFr": "Identification",
+  "titleEn": "Identification",
+  "functions": [
+    { "id": "dg", "labelFr": "Direction Générale", "labelEn": "General Management" },
+    { "id": "rh", "labelFr": "Direction RH", "labelEn": "HR Management" },
+    { "id": "ta", "labelFr": "Talent Acquisition", "labelEn": "Talent Acquisition" },
+    { "id": "formation", "labelFr": "Responsable Formation", "labelEn": "Training Manager" },
+    { "id": "manager", "labelFr": "Manager Opérationnel", "labelEn": "Operations Manager" },
+    { "id": "dei", "labelFr": "Direction Diversité & Inclusion", "labelEn": "Diversity & Inclusion" },
+    { "id": "rse", "labelFr": "Direction RSE", "labelEn": "CSR Management" },
+    { "id": "autre", "labelFr": "Autre", "labelEn": "Other" }
+  ],
+  "sizes": [
+    { "id": "1-10", "labelFr": "1 à 10 collaborateurs", "labelEn": "1 to 10 employees" },
+    { "id": "11-50", "labelFr": "11 à 50", "labelEn": "11 to 50" },
+    { "id": "51-250", "labelFr": "51 à 250", "labelEn": "51 to 250" },
+    { "id": "251-1000", "labelFr": "251 à 1000", "labelEn": "251 to 1000" },
+    { "id": "1000+", "labelFr": "Plus de 1000", "labelEn": "More than 1000" }
+  ],
+  "sectors": [
+    { "id": "banque-assurance", "labelFr": "Banque & Assurance", "labelEn": "Banking & Insurance", "scenarioPackId": "finance" },
+    { "id": "finance", "labelFr": "Finance", "labelEn": "Finance", "scenarioPackId": "finance" },
+    { "id": "luxe", "labelFr": "Luxe", "labelEn": "Luxury", "scenarioPackId": "luxe" },
+    { "id": "immobilier", "labelFr": "Immobilier", "labelEn": "Real estate", "scenarioPackId": "real-estate" },
+    { "id": "sante", "labelFr": "Santé", "labelEn": "Healthcare", "scenarioPackId": "health" },
+    { "id": "droit", "labelFr": "Droit", "labelEn": "Law", "scenarioPackId": "law" },
+    { "id": "btp", "labelFr": "BTP", "labelEn": "Construction", "scenarioPackId": "construction" },
+    { "id": "logistique", "labelFr": "Logistique", "labelEn": "Logistics", "scenarioPackId": "logistics" },
+    { "id": "agroalimentaire", "labelFr": "Agroalimentaire", "labelEn": "Agri-food", "scenarioPackId": "agrofood" },
+    { "id": "metiers-de-bouche", "labelFr": "Métiers de bouche", "labelEn": "Culinary", "scenarioPackId": "culinary" },
+    { "id": "cybersecurite", "labelFr": "Cybersécurité", "labelEn": "Cybersecurity", "scenarioPackId": "tech" },
+    { "id": "sport", "labelFr": "Sport", "labelEn": "Sport", "scenarioPackId": "sport" },
+    { "id": "industrie", "labelFr": "Industrie", "labelEn": "Industry", "scenarioPackId": "industry" },
+    { "id": "retail", "labelFr": "Retail", "labelEn": "Retail", "scenarioPackId": "retail" },
+    { "id": "autre", "labelFr": "Autre", "labelEn": "Other", "scenarioPackId": "general" }
+  ]
+}

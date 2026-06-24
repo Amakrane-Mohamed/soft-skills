@@ -1,0 +1,23 @@
+{
+  "titleFr": "Auto-évaluation Soft-Skills",
+  "titleEn": "Soft-skills self-assessment",
+  "subtitleFr": "Pour chaque compétence, notez-vous de 1 à 5 (1 = Faible, 5 = Très fort)",
+  "subtitleEn": "Rate each skill from 1 to 5 (1 = Low, 5 = Very strong)",
+  "scaleMin": 1,
+  "scaleMax": 5,
+  "skills": [
+    { "id": "communication", "labelFr": "Communication", "labelEn": "Communication" },
+    { "id": "travail-equipe", "labelFr": "Travail en équipe", "labelEn": "Teamwork" },
+    { "id": "leadership", "labelFr": "Leadership", "labelEn": "Leadership" },
+    { "id": "adaptabilite", "labelFr": "Adaptabilité", "labelEn": "Adaptability" },
+    { "id": "gestion-stress", "labelFr": "Gestion du stress", "labelEn": "Stress management" },
+    { "id": "creativite", "labelFr": "Créativité", "labelEn": "Creativity" },
+    { "id": "resolution-problemes", "labelFr": "Résolution de problèmes", "labelEn": "Problem solving" },
+    { "id": "organisation", "labelFr": "Organisation", "labelEn": "Organization" },
+    { "id": "empathie", "labelFr": "Empathie", "labelEn": "Empathy" },
+    { "id": "sens-service", "labelFr": "Sens du service", "labelEn": "Customer service mindset" },
+    { "id": "autonomie", "labelFr": "Autonomie", "labelEn": "Autonomy" },
+    { "id": "esprit-critique", "labelFr": "Esprit critique", "labelEn": "Critical thinking" },
+    { "id": "resilience", "labelFr": "Résilience", "labelEn": "Resilience" }
+  ]
+}

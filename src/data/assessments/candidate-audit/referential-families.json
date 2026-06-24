@@ -1,0 +1,60 @@
+{
+  "titleFr": "Référentiel Soft-Skills Pop'Skills V1",
+  "titleEn": "Pop'Skills Soft-Skills Framework V1",
+  "families": [
+    {
+      "id": "intelligence-emotionnelle",
+      "labelFr": "Intelligence émotionnelle",
+      "labelEn": "Emotional intelligence",
+      "skills": ["empathie", "ecoute-active", "gestion-stress", "gestion-emotions", "bienveillance"]
+    },
+    {
+      "id": "communication",
+      "labelFr": "Communication",
+      "labelEn": "Communication",
+      "skills": ["communication-orale", "communication-ecrite", "prise-parole", "vulgarisation", "negociation"]
+    },
+    {
+      "id": "collaboration",
+      "labelFr": "Collaboration",
+      "labelEn": "Collaboration",
+      "skills": ["travail-equipe", "cooperation", "gestion-conflits", "influence-positive", "sens-collectif"]
+    },
+    {
+      "id": "leadership",
+      "labelFr": "Leadership",
+      "labelEn": "Leadership",
+      "skills": ["leadership", "initiative", "prise-decision", "responsabilisation", "federer"]
+    },
+    {
+      "id": "efficacite",
+      "labelFr": "Efficacité professionnelle",
+      "labelEn": "Professional efficiency",
+      "skills": ["organisation", "gestion-temps", "priorisation", "rigueur", "fiabilite"]
+    },
+    {
+      "id": "adaptabilite",
+      "labelFr": "Adaptabilité",
+      "labelEn": "Adaptability",
+      "skills": ["flexibilite", "curiosite", "apprentissage-continu", "resilience", "gestion-changement"]
+    },
+    {
+      "id": "innovation",
+      "labelFr": "Réflexion et innovation",
+      "labelEn": "Reflection and innovation",
+      "skills": ["creativite", "esprit-critique", "analyse", "resolution-problemes", "innovation"]
+    },
+    {
+      "id": "valeurs-pro",
+      "labelFr": "Valeurs professionnelles",
+      "labelEn": "Professional values",
+      "skills": ["ethique", "integrite", "sens-service", "respect-regles", "responsabilite"]
+    },
+    {
+      "id": "confiance",
+      "labelFr": "Confiance en soi",
+      "labelEn": "Self-confidence",
+      "skills": ["estime-soi", "assertivite", "se-presenter", "audace", "projection-pro"]
+    }
+  ]
+}

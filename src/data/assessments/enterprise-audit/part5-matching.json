@@ -1,0 +1,25 @@
+{
+  "titleFr": "Matching candidats",
+  "titleEn": "Candidate matching",
+  "recruitmentPriority": [
+    { "id": "technique", "labelFr": "Les compétences techniques", "labelEn": "Technical skills" },
+    { "id": "soft-skills", "labelFr": "Les soft-skills", "labelEn": "Soft skills" },
+    { "id": "egalite", "labelFr": "Les deux à égalité", "labelEn": "Both equally" }
+  ],
+  "softSkillsHireReadiness": [
+    { "id": "oui", "labelFr": "Oui", "labelEn": "Yes" },
+    { "id": "sous-conditions", "labelFr": "Sous conditions", "labelEn": "Under conditions" },
+    { "id": "non", "labelFr": "Non", "labelEn": "No" }
+  ],
+  "profileOpenness": [
+    { "id": "jeunes-diplomes", "labelFr": "Jeunes diplômés", "labelEn": "Recent graduates" },
+    { "id": "alternants", "labelFr": "Alternants", "labelEn": "Work-study students" },
+    { "id": "stagiaires", "labelFr": "Stagiaires", "labelEn": "Interns" },
+    { "id": "reconversion", "labelFr": "Reconversion professionnelle", "labelEn": "Career changers" },
+    { "id": "qpv", "labelFr": "Habitants QPV", "labelEn": "Priority neighborhood residents" },
+    { "id": "handicap", "labelFr": "Personnes en situation de handicap", "labelEn": "People with disabilities" },
+    { "id": "seniors", "labelFr": "Seniors", "labelEn": "Seniors" },
+    { "id": "refugies", "labelFr": "Réfugiés", "labelEn": "Refugees" },
+    { "id": "tous", "labelFr": "Tous les profils", "labelEn": "All profiles" }
+  ]
+}

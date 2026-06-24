@@ -1,0 +1,108 @@
+{
+  "sectorId": "luxe",
+  "labelFr": "Luxe (Mode, Cosmétique)",
+  "labelEn": "Luxury (Fashion, Cosmetics)",
+  "softSkills": ["Sens du détail", "Empathie", "Sens du service", "Adaptabilité", "Créativité", "Gestion des imprévus", "Esprit d'équipe", "Relation client", "Prise d'initiatives", "Diplomatie"],
+  "scenarios": [
+    {
+      "id": "luxe_s1",
+      "textFr": "Un client VIP arrive et souhaite un produit indisponible. Comment réagissez-vous ?",
+      "textEn": "A VIP client arrives wanting an unavailable product. How do you react?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous lui proposez une alternative et un service personnalisé.", "labelEn": "You offer an alternative and personalized service.", "score": 3 },
+        { "key": "B", "labelFr": "Vous lui expliquez qu'il n'y a plus de stock et le laissez partir.", "labelEn": "You explain it's out of stock and let them leave.", "score": 0 },
+        { "key": "C", "labelFr": "Vous lui dites d'attendre une future livraison sans garantie de date.", "labelEn": "You tell them to wait for a future delivery with no guaranteed date.", "score": 1 }
+      ]
+    },
+    {
+      "id": "luxe_s2",
+      "textFr": "Un collègue commet une erreur de présentation lors d'un événement de luxe. Que faites-vous ?",
+      "textEn": "A colleague makes a presentation mistake at a luxury event. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous l'aidez discrètement à corriger son erreur sans attirer l'attention.", "labelEn": "You discreetly help fix the error without drawing attention.", "score": 3 },
+        { "key": "B", "labelFr": "Vous attendez la fin de l'événement pour lui donner des conseils.", "labelEn": "You wait until the end to give advice.", "score": 2 },
+        { "key": "C", "labelFr": "Vous le corrigez immédiatement devant tout le monde.", "labelEn": "You correct them immediately in front of everyone.", "score": 0 }
+      ]
+    },
+    {
+      "id": "luxe_s3",
+      "textFr": "Un client mécontent critique ouvertement la marque. Comment gérez-vous la situation ?",
+      "textEn": "An unhappy client openly criticizes the brand. How do you handle it?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous l'écoutez et lui proposez une solution personnalisée.", "labelEn": "You listen and offer a personalized solution.", "score": 3 },
+        { "key": "B", "labelFr": "Vous ignorez ses remarques et passez à un autre client.", "labelEn": "You ignore their remarks and move to another client.", "score": 0 },
+        { "key": "C", "labelFr": "Vous lui demandez de contacter le service client sans chercher à comprendre.", "labelEn": "You ask them to contact customer service without trying to understand.", "score": 1 }
+      ]
+    },
+    {
+      "id": "luxe_s4",
+      "textFr": "Un événement prestigieux subit un changement de dernière minute. Comment vous adaptez-vous ?",
+      "textEn": "A prestigious event has a last-minute change. How do you adapt?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous trouvez une solution alternative rapide avec votre équipe.", "labelEn": "You quickly find an alternative solution with your team.", "score": 3 },
+        { "key": "B", "labelFr": "Vous attendez les consignes de votre manager sans agir.", "labelEn": "You wait for manager instructions without acting.", "score": 1 },
+        { "key": "C", "labelFr": "Vous reportez l'événement à une date ultérieure.", "labelEn": "You postpone the event.", "score": 0 }
+      ]
+    },
+    {
+      "id": "luxe_s5",
+      "textFr": "Un client hésite longuement avant d'acheter un article coûteux. Comment le rassurez-vous ?",
+      "textEn": "A client hesitates before buying an expensive item. How do you reassure them?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous valorisez la qualité et l'exclusivité du produit.", "labelEn": "You highlight the product's quality and exclusivity.", "score": 3 },
+        { "key": "B", "labelFr": "Vous attendez qu'il prenne sa décision seul.", "labelEn": "You wait for them to decide on their own.", "score": 1 },
+        { "key": "C", "labelFr": "Vous lui proposez un rabais pour le convaincre.", "labelEn": "You offer a discount to convince them.", "score": 0 }
+      ]
+    },
+    {
+      "id": "luxe_s6",
+      "textFr": "Votre équipe est en sous-effectif pendant une période de forte affluence. Comment gérez-vous la situation ?",
+      "textEn": "Your team is understaffed during a busy period. How do you handle it?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous optimisez le travail en vous répartissant les tâches efficacement.", "labelEn": "You optimize work by distributing tasks efficiently.", "score": 3 },
+        { "key": "B", "labelFr": "Vous faites au mieux, mais sans changer votre rythme habituel.", "labelEn": "You do your best without changing your usual pace.", "score": 1 },
+        { "key": "C", "labelFr": "Vous prévenez la direction et demandez du renfort immédiatement.", "labelEn": "You alert management and request immediate backup.", "score": 2 }
+      ]
+    },
+    {
+      "id": "luxe_s7",
+      "textFr": "Un partenaire important annule une collaboration au dernier moment. Comment trouvez-vous une alternative ?",
+      "textEn": "An important partner cancels a collaboration at the last minute. How do you find an alternative?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous cherchez un autre partenaire et adaptez votre stratégie.", "labelEn": "You find another partner and adapt your strategy.", "score": 3 },
+        { "key": "B", "labelFr": "Vous abandonnez le projet, car le partenaire était essentiel.", "labelEn": "You abandon the project because the partner was essential.", "score": 0 },
+        { "key": "C", "labelFr": "Vous attendez que votre manager trouve une solution.", "labelEn": "You wait for your manager to find a solution.", "score": 1 }
+      ]
+    },
+    {
+      "id": "luxe_s8",
+      "textFr": "Un client demande un service spécial qui n'est pas prévu. Que faites-vous ?",
+      "textEn": "A client requests a special service that isn't planned. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous essayez de personnaliser son expérience dans la mesure du possible.", "labelEn": "You try to personalize their experience as much as possible.", "score": 3 },
+        { "key": "B", "labelFr": "Vous lui expliquez que ce n'est pas faisable.", "labelEn": "You explain it's not feasible.", "score": 1 },
+        { "key": "C", "labelFr": "Vous acceptez sans savoir si vous pourrez répondre à sa demande.", "labelEn": "You accept without knowing if you can fulfill the request.", "score": 0 }
+      ]
+    },
+    {
+      "id": "luxe_s9",
+      "textFr": "Vous devez former un nouvel employé aux codes du luxe. Comment vous y prenez-vous ?",
+      "textEn": "You must train a new employee on luxury standards. How do you proceed?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous l'accompagnez en lui expliquant les attentes et standards du secteur.", "labelEn": "You accompany them explaining sector standards and expectations.", "score": 3 },
+        { "key": "B", "labelFr": "Vous le laissez observer sans réelle explication.", "labelEn": "You let them observe without real explanation.", "score": 1 },
+        { "key": "C", "labelFr": "Vous lui donnez un manuel et lui demandez de s'adapter seul.", "labelEn": "You give them a manual and ask them to adapt alone.", "score": 0 }
+      ]
+    },
+    {
+      "id": "luxe_s10",
+      "textFr": "Un imprévu empêche la livraison d'un produit clé pour un défilé. Que faites-vous ?",
+      "textEn": "An unexpected issue prevents delivery of a key product for a fashion show. What do you do?",
+      "choices": [
+        { "key": "A", "labelFr": "Vous trouvez une alternative et adaptez la présentation.", "labelEn": "You find an alternative and adapt the presentation.", "score": 3 },
+        { "key": "B", "labelFr": "Vous informez les organisateurs et reportez la présentation du produit.", "labelEn": "You inform organizers and postpone the product presentation.", "score": 2 },
+        { "key": "C", "labelFr": "Vous attendez la livraison, même si cela cause un retard.", "labelEn": "You wait for delivery even if it causes a delay.", "score": 0 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "finance": {
+    "jobsFr": ["Conseiller clientèle bancaire", "Analyste financier junior", "Chargé de conformité"],
+    "jobsEn": ["Banking customer advisor", "Junior financial analyst", "Compliance officer"]
+  },
+  "luxe": {
+    "jobsFr": ["Conseiller vente luxe", "Chargé de relation client VIP", "Coordinateur événementiel"],
+    "jobsEn": ["Luxury sales advisor", "VIP client relations officer", "Event coordinator"]
+  },
+  "health": {
+    "jobsFr": ["Aide-soignant", "Infirmier", "Technicien de laboratoire"],
+    "jobsEn": ["Care assistant", "Nurse", "Lab technician"]
+  },
+  "law": {
+    "jobsFr": ["Assistant juridique", "Juriste junior", "Médiateur administratif"],
+    "jobsEn": ["Legal assistant", "Junior legal counsel", "Administrative mediator"]
+  },
+  "hospitality": {
+    "jobsFr": ["Réceptionniste hôtel", "Concierge", "Responsable expérience client"],
+    "jobsEn": ["Hotel receptionist", "Concierge", "Customer experience manager"]
+  },
+  "real-estate": {
+    "jobsFr": ["Agent immobilier", "Négociateur immobilier", "Gestionnaire locatif"],
+    "jobsEn": ["Real estate agent", "Property negotiator", "Rental manager"]
+  },
+  "sport": {
+    "jobsFr": ["Coach sportif", "Chargé de développement sportif", "Coordinateur événement sportif"],
+    "jobsEn": ["Sports coach", "Sports development officer", "Sports event coordinator"]
+  },
+  "logistics": {
+    "jobsFr": ["Responsable logistique", "Coordinateur supply chain", "Gestionnaire d'entrepôt"],
+    "jobsEn": ["Logistics manager", "Supply chain coordinator", "Warehouse manager"]
+  },
+  "agrofood": {
+    "jobsFr": ["Technicien qualité agroalimentaire", "Opérateur production", "Responsable hygiène"],
+    "jobsEn": ["Food quality technician", "Production operator", "Hygiene manager"]
+  },
+  "culinary": {
+    "jobsFr": ["Commis de cuisine", "Serveur expérimenté", "Pâtissier"],
+    "jobsEn": ["Kitchen assistant", "Experienced server", "Pastry chef"]
+  },
+  "security": {
+    "jobsFr": ["Analyste cybersécurité junior", "Agent de sécurité", "Technicien SOC"],
+    "jobsEn": ["Junior cybersecurity analyst", "Security officer", "SOC technician"]
+  },
+  "construction": {
+    "jobsFr": ["Chef de chantier adjoint", "Conducteur de travaux junior", "Coordinateur sécurité"],
+    "jobsEn": ["Assistant site manager", "Junior project supervisor", "Safety coordinator"]
+  },
+  "tech": {
+    "jobsFr": ["Développeur web junior", "Technicien support informatique", "Chargé de projet digital"],
+    "jobsEn": ["Junior web developer", "IT support technician", "Digital project officer"]
+  }
+}

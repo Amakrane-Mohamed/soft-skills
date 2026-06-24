@@ -1,0 +1,38 @@
+{
+  "titleFr": "Culture d'entreprise",
+  "titleEn": "Company culture",
+  "valuesPickCount": 5,
+  "values": [
+    { "id": "excellence", "labelFr": "Excellence", "labelEn": "Excellence" },
+    { "id": "innovation", "labelFr": "Innovation", "labelEn": "Innovation" },
+    { "id": "respect", "labelFr": "Respect", "labelEn": "Respect" },
+    { "id": "inclusion", "labelFr": "Inclusion", "labelEn": "Inclusion" },
+    { "id": "esprit-equipe", "labelFr": "Esprit d'équipe", "labelEn": "Team spirit" },
+    { "id": "leadership", "labelFr": "Leadership", "labelEn": "Leadership" },
+    { "id": "performance", "labelFr": "Performance", "labelEn": "Performance" },
+    { "id": "bienveillance", "labelFr": "Bienveillance", "labelEn": "Kindness" },
+    { "id": "responsabilite", "labelFr": "Responsabilité", "labelEn": "Responsibility" },
+    { "id": "engagement", "labelFr": "Engagement", "labelEn": "Commitment" },
+    { "id": "creativite", "labelFr": "Créativité", "labelEn": "Creativity" },
+    { "id": "esprit-entrepreneurial", "labelFr": "Esprit entrepreneurial", "labelEn": "Entrepreneurial spirit" },
+    { "id": "transparence", "labelFr": "Transparence", "labelEn": "Transparency" },
+    { "id": "autre", "labelFr": "Autre", "labelEn": "Other" }
+  ],
+  "environmentTypes": [
+    { "id": "tres-structure", "labelFr": "Très structuré", "labelEn": "Highly structured" },
+    { "id": "structure-autonomie", "labelFr": "Structuré avec autonomie", "labelEn": "Structured with autonomy" },
+    { "id": "agile", "labelFr": "Agile", "labelEn": "Agile" },
+    { "id": "entrepreneurial", "labelFr": "Entrepreneurial", "labelEn": "Entrepreneurial" },
+    { "id": "collaboratif", "labelFr": "Collaboratif", "labelEn": "Collaborative" },
+    { "id": "competitif", "labelFr": "Compétitif", "labelEn": "Competitive" },
+    { "id": "innovant", "labelFr": "Innovant", "labelEn": "Innovative" },
+    { "id": "orienté-resultats", "labelFr": "Orienté résultats", "labelEn": "Results-oriented" }
+  ],
+  "managementModes": [
+    { "id": "directif", "labelFr": "Directif", "labelEn": "Directive" },
+    { "id": "participatif", "labelFr": "Participatif", "labelEn": "Participative" },
+    { "id": "coaching", "labelFr": "Coaching", "labelEn": "Coaching" },
+    { "id": "autonome", "labelFr": "Autonome", "labelEn": "Autonomous" },
+    { "id": "hybride", "labelFr": "Hybride", "labelEn": "Hybrid" }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "audit13ToReferential": {
+    "communication": ["communication-orale", "communication-ecrite"],
+    "travail-equipe": ["travail-equipe", "cooperation"],
+    "leadership": ["leadership", "federer"],
+    "adaptabilite": ["flexibilite", "gestion-changement"],
+    "gestion-stress": ["gestion-stress"],
+    "creativite": ["creativite", "innovation"],
+    "resolution-problemes": ["resolution-problemes", "analyse"],
+    "organisation": ["organisation", "priorisation"],
+    "empathie": ["empathie", "ecoute-active"],
+    "sens-service": ["sens-service"],
+    "autonomie": ["initiative", "responsabilisation"],
+    "esprit-critique": ["esprit-critique", "analyse"],
+    "resilience": ["resilience"]
+  },
+  "environmentCompatibility": {
+    "team_preference": {
+      "alone": ["tres-structure", "orienté-resultats"],
+      "small_team": ["collaboratif", "agile", "structure-autonomie"],
+      "large_team": ["collaboratif", "orienté-resultats"],
+      "no_preference": ["agile", "hybride", "collaboratif"]
+    },
+    "company_type": {
+      "startup": ["agile", "entrepreneurial", "innovant"],
+      "pme": ["structure-autonomie", "collaboratif", "agile"],
+      "large": ["tres-structure", "orienté-resultats", "collaboratif"],
+      "public": ["tres-structure", "structure-autonomie"],
+      "ngo": ["collaboratif", "innovant"]
+    },
+    "autonomy": {
+      "structured": ["tres-structure", "directif"],
+      "balanced": ["structure-autonomie", "participatif", "hybride"],
+      "autonomous": ["autonome", "agile", "entrepreneurial"]
+    },
+    "work_mode": {
+      "office": ["tres-structure", "collaboratif"],
+      "field": ["orienté-resultats", "competitif"],
+      "hybrid": ["agile", "hybride", "structure-autonomie"],
+      "remote": ["autonome", "agile"]
+    }
+  },
+  "candidateEnvironmentToEnterprise": {
+    "team_preference": {
+      "small_team": ["collaboratif", "agile"],
+      "large_team": ["collaboratif", "orienté-resultats"]
+    },
+    "company_type": {
+      "startup": ["entrepreneurial", "agile", "innovant"],
+      "pme": ["structure-autonomie", "collaboratif"],
+      "large": ["tres-structure", "orienté-resultats"],
+      "public": ["tres-structure"],
+      "ngo": ["collaboratif"]
+    }
+  },
+  "sectorAliases": {
+    "banque": "finance",
+    "assurance": "finance",
+    "cybersecurite": "tech",
+    "autre": "general"
+  },
+  "jobKeywords": {
+    "conseiller": ["finance", "retail", "luxe"],
+    "immobilier": ["real-estate"],
+    "client": ["retail", "finance", "luxe", "hospitality"],
+    "commercial": ["retail", "luxe", "industry"],
+    "santé": ["health"],
+    "infirmier": ["health"],
+    "développeur": ["tech"],
+    "cyber": ["tech"],
+    "logistique": ["logistics"],
+    "juriste": ["law"],
+    "avocat": ["law"]
+  }
+}
