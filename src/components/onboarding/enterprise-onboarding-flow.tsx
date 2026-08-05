@@ -201,7 +201,10 @@ export function EnterpriseOnboardingFlow({ locale, step }: Props) {
   useEffect(() => {
     if (!isHydrated) return;
     writeLocalEnterpriseState(state);
-    void persistEnterpriseState(state);
+    const timer = window.setTimeout(() => {
+      void persistEnterpriseState(state);
+    }, 800);
+    return () => window.clearTimeout(timer);
   }, [isHydrated, state]);
 
   const updateState = useCallback((patch: Partial<EnterpriseOnboardingState>) => {

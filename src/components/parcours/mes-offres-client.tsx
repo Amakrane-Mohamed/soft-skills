@@ -139,9 +139,16 @@ type Props = {
   existingOffersCount?: number;
   /** Open "add offer" modal on mount (e.g. `?add=1`) */
   openAddOnMount?: boolean;
+  /** Contract validated — allows publishing offers online */
+  canPublish?: boolean;
 };
 
-export function MesOffresClient({ locale, existingOffersCount = 0, openAddOnMount = false }: Props) {
+export function MesOffresClient({
+  locale,
+  existingOffersCount = 0,
+  openAddOnMount = false,
+  canPublish = true,
+}: Props) {
   const [modalOpen, setModalOpen] = useState(false);
   const [editingOffer, setEditingOffer] = useState<OfferCard | null>(null);
   const [viewOffer, setViewOffer] = useState<OfferCard | null>(null);
@@ -160,9 +167,15 @@ export function MesOffresClient({ locale, existingOffersCount = 0, openAddOnMoun
   const matchingCacheRef = useRef<MatchingCandidate[] | null>(null);
   const [offers, setOffers] = useState<OfferCard[]>([]);
   const [query, setQuery] = useState("");
+  const [banner, setBanner] = useState<string | null>(null);
   const isEn = locale === "en";
   const localeModal = isEn ? "en" : "fr";
   const effectiveOffersCount = offers.length > 0 ? offers.length : existingOffersCount;
+
+  const showBanner = (message: string) => {
+    setBanner(message);
+    window.setTimeout(() => setBanner(null), 2500);
+  };
 
   useEffect(() => {
     if (openAddOnMount) {
@@ -378,61 +391,75 @@ export function MesOffresClient({ locale, existingOffersCount = 0, openAddOnMoun
   };
 
   const saveOffer = async (draft: EnterpriseOfferDraft) => {
-    if (draft.id) {
+    const safeDraft: EnterpriseOfferDraft = {
+      ...draft,
+      published: canPublish ? draft.published : false,
+    };
+    if (safeDraft.id) {
       const patch: Partial<Omit<OfferCard, "id">> = {
-        sectorId: draft.sectorId,
-        title: draft.title,
-        salary: draft.salary,
-        startDate: draft.startDate,
-        educationLevel: draft.educationLevel,
-        experienceYears: draft.experienceYears,
-        location: draft.location,
-        workArrangement: draft.workArrangement,
-        description: draft.description,
-        roleDetails: draft.roleDetails,
-        interviewProcess: draft.interviewProcess,
-        hardSkills: draft.hardSkills,
-        softSkills: draft.softSkills,
-        qaEnabled: draft.qaEnabled,
-        qaItems: draft.qaItems,
-        published: draft.published,
-        maxDate: draft.maxDate,
+        sectorId: safeDraft.sectorId,
+        title: safeDraft.title,
+        salary: safeDraft.salary,
+        startDate: safeDraft.startDate,
+        educationLevel: safeDraft.educationLevel,
+        experienceYears: safeDraft.experienceYears,
+        location: safeDraft.location,
+        workArrangement: safeDraft.workArrangement,
+        description: safeDraft.description,
+        roleDetails: safeDraft.roleDetails,
+        interviewProcess: safeDraft.interviewProcess,
+        hardSkills: safeDraft.hardSkills,
+        softSkills: safeDraft.softSkills,
+        qaEnabled: safeDraft.qaEnabled,
+        qaItems: safeDraft.qaItems,
+        published: safeDraft.published,
+        maxDate: safeDraft.maxDate,
       };
       setOffers((prev) => {
-        return prev.map((o) => (o.id === draft.id ? { ...o, ...patch } : o));
+        return prev.map((o) => (o.id === safeDraft.id ? { ...o, ...patch } : o));
       });
       setViewOffer((prev) => {
-        if (!prev || prev.id !== draft.id) return prev;
+        if (!prev || prev.id !== safeDraft.id) return prev;
         return { ...prev, ...patch };
       });
 
-      const res = await fetch(`/api/enterprise/offers/${draft.id}`, {
+      const res = await fetch(`/api/enterprise/offers/${safeDraft.id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(draft),
+        body: JSON.stringify(safeDraft),
       });
       if (!res.ok) {
-        const data = (await res.json().catch(() => ({}))) as { error?: string };
-        const msg = data.error || "Failed to update offer";
+        const data = (await res.json().catch(() => ({}))) as { error?: string; message?: string };
+        const msg = data.message || data.error || "Failed to update offer";
         if (!msg.includes("enterprise_offers")) throw new Error(msg);
       }
+      showBanner(isEn ? "Offer updated." : "Offre mise à jour.");
       return;
     }
 
     const res = await fetch("/api/enterprise/offers", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(draft),
+      body: JSON.stringify(safeDraft),
     });
     if (!res.ok) {
-      const data = (await res.json().catch(() => ({}))) as { error?: string };
-      const msg = data.error || "Failed to save offer";
+      const data = (await res.json().catch(() => ({}))) as { error?: string; message?: string };
+      const msg = data.message || data.error || "Failed to save offer";
       throw new Error(msg);
     }
     const data = (await res.json()) as { offer?: OfferCard };
     if (data.offer) {
       setOffers((prev) => [data.offer as OfferCard, ...prev]);
     }
+    showBanner(
+      safeDraft.published
+        ? isEn
+          ? "Offer published."
+          : "Offre publiée."
+        : isEn
+          ? "Offer saved as draft."
+          : "Offre enregistrée en brouillon.",
+    );
   };
 
   const formatDate = (iso: string) => {
@@ -463,6 +490,12 @@ export function MesOffresClient({ locale, existingOffersCount = 0, openAddOnMoun
         </button>
       </header>
 
+      {banner ? (
+        <p className={`${urbanist.className} mt-4 rounded-xl border border-[#BBF7D0] bg-[#ECFDF5] px-4 py-2 text-sm font-medium text-[#047857]`}>
+          {banner}
+        </p>
+      ) : null}
+
       <EnterpriseOfferFormModal
         locale={localeModal}
         open={modalOpen || Boolean(editingOffer)}
@@ -472,6 +505,7 @@ export function MesOffresClient({ locale, existingOffersCount = 0, openAddOnMoun
         }}
         initialData={editingOffer}
         existingOffersCount={effectiveOffersCount}
+        canPublish={canPublish}
         onSave={saveOffer}
       />
 
@@ -583,10 +617,27 @@ export function MesOffresClient({ locale, existingOffersCount = 0, openAddOnMoun
                     {isEn ? "Publish offer" : "Publier l’offre"}
                     <button
                       type="button"
-                      onClick={() => void updateOffer(viewOffer.id, { published: !viewOffer.published })}
-                      className="inline-flex h-[17.33px] w-[26.67px] items-center rounded-full px-[2px] py-[2px]"
+                      disabled={!canPublish && !viewOffer.published}
+                      onClick={() => {
+                        if (!canPublish && !viewOffer.published) return;
+                        if (!canPublish && viewOffer.published) {
+                          void updateOffer(viewOffer.id, { published: false });
+                          return;
+                        }
+                        void updateOffer(viewOffer.id, { published: !viewOffer.published });
+                      }}
+                      className={`inline-flex h-[17.33px] w-[26.67px] items-center rounded-full px-[2px] py-[2px] ${
+                        !canPublish && !viewOffer.published ? "cursor-not-allowed opacity-60" : ""
+                      }`}
                       style={{ background: viewOffer.published ? "#157AB4" : "#CBD5E1" }}
                       aria-label={isEn ? "Toggle publish" : "Basculer publication"}
+                      title={
+                        !canPublish
+                          ? isEn
+                            ? "Publishing unlocks after contract validation"
+                            : "Publication débloquée après validation du contrat"
+                          : undefined
+                      }
                     >
                       <span className={`block size-[13.33px] rounded-full bg-white ${viewOffer.published ? "ml-auto" : ""}`} />
                     </button>

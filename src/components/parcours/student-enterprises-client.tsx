@@ -92,7 +92,13 @@ function ArrowRightIcon() {
   );
 }
 
-export function StudentEnterprisesClient({ locale }: { locale: string }) {
+export function StudentEnterprisesClient({
+  locale,
+  validationStatus = "pending_validation",
+}: {
+  locale: string;
+  validationStatus?: "pending_validation" | "validated" | "rejected";
+}) {
   const [query, setQuery] = useState("");
   const [filterActive, setFilterActive] = useState(false);
   const [rows, setRows] = useState<StudentEnterprise[]>([]);
@@ -161,7 +167,13 @@ export function StudentEnterprisesClient({ locale }: { locale: string }) {
           </p>
         ) : list.length === 0 ? (
           <p className={`${urbanist.className} col-span-full text-sm text-[#64748B]`}>
-            {isEn ? "No companies match." : "Aucune entreprise à afficher."}
+            {validationStatus !== "validated"
+              ? isEn
+                ? "Your profile is under review. Compatible companies will appear once PopSkills validates your account."
+                : "Votre profil est en cours de validation. Les entreprises compatibles apparaîtront après validation PopSkills."
+              : isEn
+                ? "No companies to show yet. Complete your preferences to improve matching."
+                : "Aucune entreprise à afficher pour le moment. Complétez vos préférences pour améliorer le matching."}
           </p>
         ) : (
           list.map((e) => (

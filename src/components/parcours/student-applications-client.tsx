@@ -114,7 +114,13 @@ function statusLabel(status: StudentApplicationStatus, isEn: boolean) {
 
 type TabKey = "all" | StudentApplicationStatus;
 
-export function StudentApplicationsClient({ locale }: { locale: string }) {
+export function StudentApplicationsClient({
+  locale,
+  validationStatus = "pending_validation",
+}: {
+  locale: string;
+  validationStatus?: "pending_validation" | "validated" | "rejected";
+}) {
   const [query, setQuery] = useState("");
   const [tab, setTab] = useState<TabKey>("all");
   const [rows, setRows] = useState<StudentApplication[]>([]);
@@ -201,7 +207,13 @@ export function StudentApplicationsClient({ locale }: { locale: string }) {
           </p>
         ) : list.length === 0 ? (
           <p className={`${urbanist.className} col-span-full text-sm text-[#64748B]`}>
-            {isEn ? "No applications match." : "Aucune candidature à afficher."}
+            {validationStatus !== "validated"
+              ? isEn
+                ? "Your profile is under review. Applications will show here after validation and once you apply to offers."
+                : "Votre profil est en cours de validation. Les candidatures apparaîtront ici après validation et une fois que vous postulez."
+              : isEn
+                ? "No applications yet. Browse offers and apply to see them here."
+                : "Aucune candidature pour le moment. Parcourez les offres et postulez pour les retrouver ici."}
           </p>
         ) : (
           list.map((a) => (

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { companySnapshotFromUser } from "@/lib/enterprise/enterprise-offer-snapshot";
+import { getEnterpriseContractStatus } from "@/lib/enterprise/contract-validation";
 import { triggerMatchCompute } from "@/lib/matching/trigger-match-compute";
 
 export async function GET(
@@ -63,7 +64,20 @@ export async function PATCH(
   if (typeof payload.qaEnabled === "boolean") updates.qa_enabled = payload.qaEnabled;
   if (Array.isArray(payload.qaItems)) updates.qa_items = payload.qaItems;
   if (typeof payload.maxDate === "string") updates.max_date = payload.maxDate || null;
-  if (typeof payload.published === "boolean") updates.published = payload.published;
+  if (typeof payload.published === "boolean") {
+    const contractStatus = await getEnterpriseContractStatus(supabase, user.id);
+    if (payload.published && contractStatus !== "validated") {
+      return NextResponse.json(
+        {
+          error: "contract_pending",
+          message:
+            "Publishing is blocked until the PopSkills contract is validated.",
+        },
+        { status: 403 },
+      );
+    }
+    updates.published = payload.published;
+  }
 
   const snap = companySnapshotFromUser(user);
   Object.assign(updates, snap);

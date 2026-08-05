@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { EnterpriseSettingsClient } from "@/components/parcours/enterprise-settings-client";
+import { getEnterpriseContractStatus } from "@/lib/enterprise/contract-validation";
 import { parseEnterpriseSettings } from "@/lib/enterprise/enterprise-settings";
 import { parseCompanyProfileFromMetadata } from "@/lib/onboarding/company-profile-parser";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -31,6 +32,8 @@ export default async function EntrepriseParametresPage({
   const profile = parseCompanyProfileFromMetadata(user.user_metadata?.company_profile);
   const settings = parseEnterpriseSettings(user.user_metadata?.enterprise_settings);
   const email = typeof user.email === "string" ? user.email : "";
+  const contractStatus = await getEnterpriseContractStatus(supabase, user.id);
+  const canPublish = contractStatus === "validated";
 
   return (
     <Suspense fallback={<SettingsFallback />}>
@@ -39,6 +42,7 @@ export default async function EntrepriseParametresPage({
         initialProfile={profile}
         initialSettings={settings}
         userEmail={email}
+        canPublish={canPublish}
       />
     </Suspense>
   );

@@ -673,48 +673,6 @@ export function StudentSettingsClient({
               </button>
             </div>
           </CardShell>
-
-          <CardShell
-            iconBg="bg-[#E5F3FF]"
-            title={copy.twoFA}
-            subtitle={copy.twoFASub}
-            icon={
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
-                <path
-                  d="M14.1665 1.6665H5.83317C4.9127 1.6665 4.1665 2.4127 4.1665 3.33317V16.6665C4.1665 17.587 4.9127 18.3332 5.83317 18.3332H14.1665C15.087 18.3332 15.8332 17.587 15.8332 16.6665V3.33317C15.8332 2.4127 15.087 1.6665 14.1665 1.6665Z"
-                  stroke="#2399D4"
-                  strokeWidth="1.66667"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path d="M10 15H10.0083" stroke="#2399D4" strokeWidth="1.66667" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            }
-          >
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-start gap-3">
-                <div className="flex size-8 items-center justify-center rounded-lg bg-[#F1F5F9]">
-                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
-                    <path
-                      d="M11.6668 7.58343C11.6668 10.5001 9.62516 11.9584 7.1985 12.8043C7.07142 12.8473 6.93339 12.8453 6.80766 12.7984C4.37516 11.9584 2.3335 10.5001 2.3335 7.58343V3.5001C2.3335 3.34539 2.39495 3.19702 2.50435 3.08762C2.61375 2.97822 2.76212 2.91677 2.91683 2.91677C4.0835 2.91677 5.54183 2.21677 6.55683 1.3301C6.68041 1.22452 6.83762 1.1665 7.00016 1.1665C7.16271 1.1665 7.31991 1.22452 7.4435 1.3301C8.46433 2.2226 9.91683 2.91677 11.0835 2.91677C11.2382 2.91677 11.3866 2.97822 11.496 3.08762C11.6054 3.19702 11.6668 3.34539 11.6668 3.5001V7.58343Z"
-                      stroke="#64748B"
-                      strokeWidth="1.16667"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </div>
-                <div>
-                  <p className="text-sm font-medium text-[#1E293B]">{copy.twoFAOff}</p>
-                  <p className="text-xs text-[#64748B]">{copy.twoFAHint}</p>
-                </div>
-              </div>
-              <ToggleRow
-                on={settings.security.twoFactorEnabled}
-                onChange={(v) => updateSetting({ security: { twoFactorEnabled: v } })}
-              />
-            </div>
-          </CardShell>
         </div>
       )}
 

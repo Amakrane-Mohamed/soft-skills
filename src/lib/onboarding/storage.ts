@@ -2,8 +2,14 @@
 
 import { DEFAULT_STUDENT_STATE } from "@/lib/onboarding/data";
 import type { StudentOnboardingState } from "@/lib/onboarding/types";
+import {
+  mergeStudentProfileExtended,
+  parseStudentProfileExtended,
+} from "@/lib/onboarding/student-profile-extended";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
 import { recordStudentProfileSubmittedForReview } from "@/lib/student/student-profile-validation";
+import { AUDIT_AVAILABILITY, AUDIT_SECTORS, localizeLabel } from "@/lib/assessments/candidate-audit-data";
+import type { Locale } from "@/lib/onboarding/types";
 
 const STORAGE_KEY = "student_onboarding_state";
 
@@ -77,6 +83,56 @@ export async function persistStudentState(nextState: StudentOnboardingState) {
     if (!review.ok) {
       console.warn("[persistStudentState] student_profile_validation:", review.message);
     }
+
+    // Restitute key onboarding prefs onto the student profile preferences card.
+    const locale: Locale = "fr";
+    const sectorLabels = nextState.selectedSectors
+      .map((id) => {
+        const sector = AUDIT_SECTORS.sectors.find((s) => s.id === id);
+        return sector ? localizeLabel(sector, locale) : id;
+      })
+      .filter(Boolean);
+    const contractLabels = nextState.availability.contractTypes
+      .map((id) => {
+        const ct = AUDIT_AVAILABILITY.contractTypes.find((c) => c.id === id);
+        return ct ? localizeLabel(ct, locale) : id;
+      })
+      .filter(Boolean);
+    const mobilityLabels = nextState.availability.mobility
+      .map((id) => {
+        const m = AUDIT_AVAILABILITY.mobilityOptions.find((c) => c.id === id);
+        return m ? localizeLabel(m, locale) : id;
+      })
+      .filter(Boolean);
+
+    const currentProfile = parseStudentProfileExtended(metadata.student_profile);
+    const mergedProfile = mergeStudentProfileExtended(currentProfile, {
+      jobTitle: currentProfile.jobTitle || nextState.careerProject.targetJob || "",
+      location: currentProfile.location || nextState.candidateProfile.city || "",
+      phone: currentProfile.phone || nextState.candidateProfile.phone || "",
+      searchPreferences: {
+        ...currentProfile.searchPreferences,
+        targetRole:
+          currentProfile.searchPreferences.targetRole || nextState.careerProject.targetJob || "",
+        targetSector:
+          currentProfile.searchPreferences.targetSector || sectorLabels.join(", "),
+        contractType:
+          currentProfile.searchPreferences.contractType || contractLabels.join(", "),
+        availability:
+          currentProfile.searchPreferences.availability || mobilityLabels.join(", "),
+        desiredLocation:
+          currentProfile.searchPreferences.desiredLocation ||
+          nextState.candidateProfile.city ||
+          "",
+      },
+    });
+
+    await supabase.auth.updateUser({
+      data: {
+        ...payload,
+        student_profile: mergedProfile,
+      },
+    });
   }
 
   if (Object.keys(nextState.personalityAnswers).length) {

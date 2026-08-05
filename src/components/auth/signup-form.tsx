@@ -267,6 +267,25 @@ export function SignupForm({ locale, profileQuery, className }: SignupFormProps)
           <p className="text-base font-normal leading-[150%] text-[#52525B]">
             {t.subtitle}
           </p>
+          {selectedProfile ? (
+            <p className="rounded-2xl border border-[#D8E8F4] bg-[#F3F9FD] px-4 py-3 text-sm font-medium leading-[150%] text-[#14415F]">
+              {selectedProfile === "company"
+                ? locale === "fr"
+                  ? "Vous créez un compte entreprise."
+                  : "You’re creating a company account."
+                : selectedProfile === "student"
+                  ? locale === "fr"
+                    ? "Vous créez un compte étudiant."
+                    : "You’re creating a student account."
+                  : selectedProfile === "remobilization"
+                    ? locale === "fr"
+                      ? "Vous créez un compte talent en remobilisation."
+                      : "You’re creating a remobilization talent account."
+                    : locale === "fr"
+                      ? "Vous créez un compte reconversion."
+                      : "You’re creating a career-change account."}
+            </p>
+          ) : null}
         </header>
 
         <form className="flex w-full min-w-0 flex-col gap-5" onSubmit={onSubmit}>

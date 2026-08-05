@@ -171,7 +171,7 @@ export type EnterpriseIntegrationPrefs = {
 
 export type EnterprisePopskillsPrefs = {
   interests: string[];
-  wantsEnterpriseScore: boolean;
+  wantsEnterpriseScore: boolean | null;
   questionPage: number;
 };
 

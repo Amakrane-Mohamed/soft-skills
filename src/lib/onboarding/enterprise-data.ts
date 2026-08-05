@@ -59,7 +59,7 @@ export const DEFAULT_ENTERPRISE_STATE: EnterpriseOnboardingState = {
     successOutcomes: [],
     questionPage: 0,
   },
-  popskills: { interests: [], wantsEnterpriseScore: true, questionPage: 0 },
+  popskills: { interests: [], wantsEnterpriseScore: null, questionPage: 0 },
   enterpriseScore: null,
   intelligence: null,
   completedAt: null,

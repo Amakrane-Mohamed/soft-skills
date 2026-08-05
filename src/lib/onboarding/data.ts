@@ -146,8 +146,8 @@ export const AUDIT_STEP_NUMBER: Partial<Record<StudentStepKey, number>> = {
   popskills: 6,
   projet: 7,
   disponibilite: 8,
-  resultats: 9,
-  "popskills-result": 9,
+  resultats: 8,
+  "popskills-result": 8,
 };
 
 /** Étape 1 — Bilan de compétences QCM (legacy). */

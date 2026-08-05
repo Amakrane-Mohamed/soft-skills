@@ -253,11 +253,28 @@ export function EnterpriseAuditSteps({
             <span className="text-base font-semibold text-[#18181B]">SIRET</span>
             <input
               className={fieldClass()}
+              inputMode="numeric"
+              autoComplete="off"
+              placeholder={locale === "fr" ? "14 chiffres (ex. 12345678900012)" : "14 digits (e.g. 12345678900012)"}
               value={id.siret}
-              onChange={(e) =>
-                onUpdate({ identification: { ...id, siret: e.target.value } })
-              }
+              onChange={(e) => {
+                const digits = e.target.value.replace(/\D/g, "").slice(0, 14);
+                const formatted =
+                  digits.length > 9
+                    ? `${digits.slice(0, 3)} ${digits.slice(3, 6)} ${digits.slice(6, 9)} ${digits.slice(9)}`
+                    : digits.length > 6
+                      ? `${digits.slice(0, 3)} ${digits.slice(3, 6)} ${digits.slice(6)}`
+                      : digits.length > 3
+                        ? `${digits.slice(0, 3)} ${digits.slice(3)}`
+                        : digits;
+                onUpdate({ identification: { ...id, siret: formatted } });
+              }}
             />
+            <span className="text-xs text-[#64748B]">
+              {locale === "fr"
+                ? "Format attendu : 14 chiffres (SIRET français)."
+                : "Expected format: 14 digits (French SIRET)."}
+            </span>
           </label>
         ) : null}
         {qPage === 7 ? (
@@ -323,9 +340,13 @@ export function EnterpriseAuditSteps({
           <>
             <p className="text-base text-[#71717A]">
               {locale === "fr"
-                ? `Sélectionnez exactement ${ENT_PART2.valuesPickCount} valeurs qui représentent votre entreprise.`
-                : `Select exactly ${ENT_PART2.valuesPickCount} values that represent your company.`}
-            </p>
+              ? `Sélectionnez exactement ${ENT_PART2.valuesPickCount} valeurs qui représentent votre entreprise.`
+              : `Select exactly ${ENT_PART2.valuesPickCount} values that represent your company.`}
+          </p>
+          <p className="text-sm font-semibold text-[#14415F]">
+            {c.companyValues.length}/{ENT_PART2.valuesPickCount}
+            {locale === "en" ? " selected" : " sélectionnées"}
+          </p>
             <div className="grid gap-2 sm:grid-cols-2">
               {ENT_PART2.values.map((val) => {
                 const checked = c.companyValues.includes(val.id);
@@ -589,6 +610,12 @@ export function EnterpriseAuditSteps({
               ? `Classez vos ${ENT_PART4.rankCount} soft-skills prioritaires.`
               : `Rank your top ${ENT_PART4.rankCount} priority soft skills.`}
         </p>
+        {pickPhase ? (
+          <p className="text-sm font-semibold text-[#14415F]">
+            {ss.selectedSoftSkills.length}/{ENT_PART4.pickCount}
+            {locale === "en" ? " selected" : " sélectionnées"}
+          </p>
+        ) : null}
         {pickPhase ? (
           <div className="grid gap-2 sm:grid-cols-2">
             {ENT_PART4.skills.map((skill) => {
@@ -1090,7 +1117,11 @@ export function EnterpriseAuditSteps({
             <div className="flex flex-wrap gap-2">
               {ENT_PART8.wantsScore.map((opt) => {
                 const active =
-                  opt.id === "oui" ? p.wantsEnterpriseScore : !p.wantsEnterpriseScore;
+                  p.wantsEnterpriseScore === null
+                    ? false
+                    : opt.id === "oui"
+                      ? p.wantsEnterpriseScore === true
+                      : p.wantsEnterpriseScore === false;
                 return (
                   <button
                     key={opt.id}
@@ -1111,6 +1142,11 @@ export function EnterpriseAuditSteps({
                 );
               })}
             </div>
+            {p.wantsEnterpriseScore === null ? (
+              <p className="text-xs text-[#64748B]">
+                {locale === "fr" ? "Choisissez Oui ou Non pour continuer." : "Choose Yes or No to continue."}
+              </p>
+            ) : null}
           </div>
         ) : null}
       </AuditCard>
@@ -1250,8 +1286,10 @@ export function validateEnterpriseStep(
         return Boolean(id.companySize);
       case 5:
         return Boolean(id.city.trim());
-      case 6:
-        return Boolean(id.siret.trim());
+      case 6: {
+        const digits = id.siret.replace(/\s+/g, "");
+        return /^\d{14}$/.test(digits);
+      }
       case 7:
         return Boolean(id.sectorId);
       default:
@@ -1308,7 +1346,7 @@ export function validateEnterpriseStep(
   if (step === "popskills") {
     const p = state.popskills;
     if (qPage === 0) return p.interests.length > 0;
-    if (qPage === 1) return true;
+    if (qPage === 1) return p.wantsEnterpriseScore !== null;
     return false;
   }
   return true;

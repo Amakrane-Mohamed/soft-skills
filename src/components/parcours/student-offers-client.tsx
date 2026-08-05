@@ -129,7 +129,13 @@ function BookmarkIcon({ filled }: { filled?: boolean }) {
 
 export type { StudentOffer } from "@/lib/student-offers-types";
 
-export function StudentOffersClient({ locale }: { locale: string }) {
+export function StudentOffersClient({
+  locale,
+  validationStatus = "pending_validation",
+}: {
+  locale: string;
+  validationStatus?: "pending_validation" | "validated" | "rejected";
+}) {
   const [query, setQuery] = useState("");
   const [filterActive, setFilterActive] = useState(false);
   const [listTab, setListTab] = useState<"all" | "saved">("all");
@@ -308,9 +314,13 @@ export function StudentOffersClient({ locale }: { locale: string }) {
                 ? "No saved jobs yet. Use Save on an offer to find it here."
                 : "Aucune offre sauvegardée. Utilisez Sauvegarder sur une offre pour la retrouver ici."
               : offers.length === 0
-                ? isEn
-                  ? "No offers available."
-                  : "Aucune offre à afficher."
+                ? validationStatus !== "validated"
+                  ? isEn
+                    ? "Your profile is under review. Matching offers will appear once PopSkills validates your account."
+                    : "Votre profil est en cours de validation. Les offres matchées apparaîtront après validation PopSkills."
+                  : isEn
+                    ? "No offers available yet. Check back soon or update your preferences."
+                    : "Aucune offre à afficher pour le moment. Revenez plus tard ou mettez à jour vos préférences."
                 : isEn
                   ? "No results match your search."
                   : "Aucun résultat pour votre recherche."}

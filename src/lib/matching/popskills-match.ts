@@ -81,7 +81,7 @@ export function enterpriseStateToAuditProfile(
     currentlyRecruiting: state.recruitment.currentlyRecruiting,
     recruitmentDifficulties: state.recruitment.difficulties,
     failureReasons: state.recruitment.failureReasons,
-    wantsEnterpriseScore: state.popskills.wantsEnterpriseScore,
+    wantsEnterpriseScore: state.popskills.wantsEnterpriseScore === true,
   };
 }
 

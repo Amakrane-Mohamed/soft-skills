@@ -276,7 +276,10 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
   useEffect(() => {
     if (!isHydrated) return;
     writeLocalStudentState(state);
-    void persistStudentState(state);
+    const timer = window.setTimeout(() => {
+      void persistStudentState(state);
+    }, 800);
+    return () => window.clearTimeout(timer);
   }, [isHydrated, state]);
 
   const macroCurrent = STEP_TO_MACRO[step];
@@ -511,7 +514,7 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
       return state.competencesConfirmed;
     }
     if (step === "rdv") {
-      return Boolean(state.rdvDate);
+      return Boolean(state.rdvDate && state.rdvTime);
     }
     return true;
   }, [
@@ -2025,9 +2028,10 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
       const pad = (n: number) => String(n).padStart(2, "0");
       const dateKey = (day: number) => `${y}-${pad(m + 1)}-${pad(day)}`;
       const selectDay = (day: number) => {
-        updateState({ rdvDate: dateKey(day) });
+        updateState({ rdvDate: dateKey(day), rdvTime: null });
       };
       const isSelectedDay = (day: number) => state.rdvDate === dateKey(day);
+      const timeSlots = ["09:00", "10:00", "11:00", "14:00", "15:00", "16:00", "17:00"];
 
       const shiftMonth = (delta: number) => {
         setRdvViewMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() + delta, 1));
@@ -2167,6 +2171,39 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
                 )}
               </div>
 
+              {state.rdvDate ? (
+                <div className="space-y-2">
+                  <p className="text-sm font-semibold leading-5 text-[#1A1A1A]">
+                    {locale === "fr" ? "Choisissez un horaire" : "Choose a time"}
+                  </p>
+                  <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+                    {timeSlots.map((slot) => {
+                      const selected = state.rdvTime === slot;
+                      return (
+                        <button
+                          key={slot}
+                          type="button"
+                          onClick={() => updateState({ rdvTime: slot })}
+                          className={`rounded-xl border px-3 py-2 text-sm font-medium transition ${
+                            selected
+                              ? "border-[#0060E6] bg-[#0060E6] text-white"
+                              : "border-[#DEDEE0] bg-white text-[#1A1A1A] hover:border-[#0060E6]/50"
+                          }`}
+                        >
+                          {slot}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ) : (
+                <p className="text-sm text-[#64748B]">
+                  {locale === "fr"
+                    ? "Sélectionnez d’abord une date, puis un horaire."
+                    : "Select a date first, then a time."}
+                </p>
+              )}
+
               <label className="mt-auto flex flex-col gap-1.5">
                 <span className="text-base font-bold leading-6 text-[#1A1A1A]">{t.rdvTimezoneLabel}</span>
                 <div className="inline-flex items-center gap-2 text-sm font-normal leading-6 text-[#1A1A1A]">
@@ -2247,13 +2284,13 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
               </div>
               <div>
                 <p className="text-[8px] font-semibold uppercase tracking-[0.06em] text-[#64748B]">Heure</p>
-                <p className="mt-0.5 text-[11px] font-medium leading-4 text-[#18181B]">{state.rdvTime || "10:00"}</p>
+                <p className="mt-0.5 text-[11px] font-medium leading-4 text-[#18181B]">{state.rdvTime || "—"}</p>
               </div>
               <div>
                 <p className="text-[8px] font-semibold uppercase tracking-[0.06em] text-[#64748B]">
                   {locale === "fr" ? "Téléphone" : "Phone"}
                 </p>
-                <p className="mt-0.5 text-[11px] font-medium leading-4 text-[#18181B]">{state.rdvPhone || "+33 4 47 78 89 99"}</p>
+                <p className="mt-0.5 text-[11px] font-medium leading-4 text-[#18181B]">{state.rdvPhone || "—"}</p>
               </div>
             </div>
             <button
@@ -2299,59 +2336,6 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
                 selectedFormation.price ? (
                   <p className="mt-0.5 text-[13px] font-bold leading-4 text-[#18181B]">{selectedFormation.price}</p>
                 ) : null}
-              </div>
-            </div>
-          </div>
-
-          <div className="rounded-[18px] bg-[#F8FAFC] p-3.5">
-            <div className="flex items-start justify-between gap-3">
-              <p className="text-[13px] font-semibold leading-5 text-[#18181B]">
-                {locale === "fr" ? "Informations entreprise" : "Company information"}
-              </p>
-              <span className="inline-flex items-center gap-1 rounded-xl bg-[#17C96426] px-2 py-0.5 text-[10px] font-medium leading-[1.2] text-[#17C964]">
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden>
-                  <path
-                    fillRule="evenodd"
-                    clipRule="evenodd"
-                    d="M10.125 6C10.125 8.27817 8.27817 10.125 6 10.125C3.72182 10.125 1.875 8.27817 1.875 6C1.875 3.72182 3.72182 1.875 6 1.875C8.27817 1.875 10.125 3.72182 10.125 6ZM11.25 6C11.25 8.89949 8.89949 11.25 6 11.25C3.1005 11.25 0.75 8.89949 0.75 6C0.75 3.1005 3.1005 0.75 6 0.75C8.89949 0.75 11.25 3.1005 11.25 6ZM8.325 4.8375C8.51139 4.58897 8.46102 4.23639 8.2125 4.05C7.96397 3.8636 7.61139 3.91397 7.425 4.1625L5.56414 6.64364L4.52275 5.60225C4.30308 5.38258 3.94692 5.38258 3.72725 5.60225C3.50758 5.82192 3.50758 6.17807 3.72725 6.39774L5.22725 7.89774C5.34255 8.01305 5.50222 8.07264 5.66487 8.06108C5.82753 8.04952 5.97716 7.96795 6.075 7.8375L8.325 4.8375Z"
-                    fill="#17C964"
-                  />
-                </svg>
-                {statusLabel}
-              </span>
-            </div>
-            <div className="mt-3 grid gap-x-4 gap-y-2 sm:grid-cols-2">
-              <div>
-                <p className="text-[8px] font-semibold uppercase tracking-[0.06em] text-[#64748B]">
-                  {locale === "fr" ? "Nom de l'entreprise" : "Company name"}
-                </p>
-                <p className="mt-0.5 text-[11px] font-medium leading-4 text-[#18181B]">PopSkills SAS</p>
-              </div>
-              <div>
-                <p className="text-[8px] font-semibold uppercase tracking-[0.06em] text-[#64748B]">
-                  {locale === "fr" ? "Numéro de SIRET" : "SIRET number"}
-                </p>
-                <p className="mt-0.5 text-[11px] font-medium leading-4 text-[#18181B]">123 456 789 00012</p>
-              </div>
-              <div>
-                <p className="text-[8px] font-semibold uppercase tracking-[0.06em] text-[#64748B]">
-                  {locale === "fr" ? "Téléphone" : "Phone"}
-                </p>
-                <p className="mt-0.5 text-[11px] font-medium leading-4 text-[#18181B]">+33 1 23 45 67 89</p>
-              </div>
-              <div>
-                <p className="text-[8px] font-semibold uppercase tracking-[0.06em] text-[#64748B]">Email</p>
-                <p className="mt-0.5 text-[11px] font-medium leading-4 text-[#18181B]">contact@popskills.fr</p>
-              </div>
-              <div>
-                <p className="text-[8px] font-semibold uppercase tracking-[0.06em] text-[#64748B]">
-                  {locale === "fr" ? "Secteur d'activité" : "Industry"}
-                </p>
-                <p className="mt-0.5 text-[11px] font-medium leading-4 text-[#18181B]">EdTech / Formation</p>
-              </div>
-              <div>
-                <p className="text-[8px] font-semibold uppercase tracking-[0.06em] text-[#64748B]">Adresse</p>
-                <p className="mt-0.5 text-[11px] font-medium leading-4 text-[#18181B]">12 Rue de la Paix, Paris</p>
               </div>
             </div>
           </div>

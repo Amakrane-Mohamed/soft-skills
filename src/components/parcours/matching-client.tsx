@@ -163,7 +163,7 @@ export function MatchingClient({ locale }: { locale: string }) {
   return (
     <>
     <section className="flex min-h-0 flex-1 flex-col">
-      <h1 className={`${urbanist.className} text-2xl font-bold leading-[134%] text-[#14415F]`}>Offres</h1>
+      <h1 className={`${urbanist.className} text-2xl font-bold leading-[134%] text-[#14415F]`}>Matching</h1>
       <div className="mt-6 flex h-11 w-full items-center justify-between gap-3">
         <div className="relative h-11 w-[280px]">
           <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2">

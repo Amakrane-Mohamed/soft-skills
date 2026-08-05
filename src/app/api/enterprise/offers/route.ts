@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { applicantPreviewAvatarUrlsByOfferId, applicationCountsByOfferId } from "@/lib/enterprise/applicant-preview-avatars";
 import { companySnapshotFromUser } from "@/lib/enterprise/enterprise-offer-snapshot";
+import { getEnterpriseContractStatus } from "@/lib/enterprise/contract-validation";
 import { triggerMatchCompute } from "@/lib/matching/trigger-match-compute";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getSupabaseServiceRoleClient } from "@/lib/supabase/service-role";
@@ -119,6 +120,19 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Title is required" }, { status: 400 });
   }
 
+  const contractStatus = await getEnterpriseContractStatus(supabase, user.id);
+  const canPublish = contractStatus === "validated";
+  if (payload.published && !canPublish) {
+    return NextResponse.json(
+      {
+        error: "contract_pending",
+        message:
+          "Publishing is blocked until the PopSkills contract is validated. Save as draft instead.",
+      },
+      { status: 403 },
+    );
+  }
+
   const snap = companySnapshotFromUser(user);
 
   const insertPayload = {
@@ -139,7 +153,7 @@ export async function POST(request: Request) {
     qa_enabled: Boolean(payload.qaEnabled),
     qa_items: payload.qaItems ?? [],
     max_date: payload.maxDate || null,
-    published: Boolean(payload.published),
+    published: canPublish ? Boolean(payload.published) : false,
     created_at: payload.createdAt || new Date().toISOString(),
     updated_at: new Date().toISOString(),
     ...snap,

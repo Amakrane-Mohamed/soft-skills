@@ -366,6 +366,12 @@ export function StudentAuditSteps({
               : AUDIT_VALUES.rankHintFr}
         </p>
         {pickPhase ? (
+          <p className="text-sm font-semibold text-[#14415F]">
+            {state.selectedValues.length}/{AUDIT_VALUES.pickCount}
+            {locale === "en" ? " selected" : " sélectionnées"}
+          </p>
+        ) : null}
+        {pickPhase ? (
           <div className="grid gap-2 sm:grid-cols-2">
             {AUDIT_VALUES.values.map((val) => {
               const checked = state.selectedValues.includes(val.id);
@@ -429,6 +435,8 @@ export function StudentAuditSteps({
                     <button
                       key={n}
                       type="button"
+                      aria-label={`${localizeLabel(skill, locale)} — ${locale === "en" ? "rating" : "note"} ${n}/5`}
+                      aria-pressed={active}
                       onClick={() =>
                         onUpdate({
                           selfAssessmentScores: {
@@ -478,6 +486,8 @@ export function StudentAuditSteps({
                     <button
                       key={n}
                       type="button"
+                      aria-label={`${localizeLabel(skill, locale)} — ${locale === "en" ? "confidence" : "confiance"} ${n}/5`}
+                      aria-pressed={active}
                       onClick={() =>
                         onUpdate({
                           confianceScores: {
@@ -666,7 +676,7 @@ export function StudentAuditSteps({
             score: Math.max(50, (breakdown?.global ?? 70) - i * 3),
           }));
     return (
-      <AuditCard stepNum={9} title={copy.resultatsTitle} copy={copy}>
+      <AuditCard stepNum={8} title={copy.resultatsTitle} copy={copy}>
         <p className="text-base text-[#71717A]">{copy.resultatsSubtitle}</p>
 
         {breakdown ? (

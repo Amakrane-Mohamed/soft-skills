@@ -13,7 +13,14 @@ export default async function ParcoursAdminPage({
   const email = session?.email ?? "admin@gmail.com";
   const loc = locale === "en" ? "en" : "fr";
   const admin = getSupabaseServiceRoleClient();
-  const dashboardData = admin ? (await loadAdminWorkspace(admin, loc)).home : null;
+  let dashboardData = null;
+  if (admin) {
+    try {
+      dashboardData = (await loadAdminWorkspace(admin, loc)).home;
+    } catch (err) {
+      console.error("[parcours/admin] loadAdminWorkspace failed:", err);
+    }
+  }
 
   return (
     <AdminHomeDashboard

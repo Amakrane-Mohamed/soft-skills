@@ -53,10 +53,21 @@ const copy: Record<
     anneesExp: string;
     typePresence: string;
     placeholder: string;
+    datePlaceholder: string;
+    selectPlaceholder: string;
+    rolePlaceholder: string;
+    salaryPlaceholder: string;
+    locationPlaceholder: string;
+    presencePlaceholder: string;
+    descriptionPlaceholder: string;
+    roleDetailsPlaceholder: string;
+    qaQuestionPlaceholder: string;
+    qaAnswerPlaceholder: string;
     description: string;
     lePoste: string;
     deroulementEntretiens: string;
     heading1: string;
+    paragraph: string;
     generateText: string;
     talkToWrite: string;
     listening: string;
@@ -91,11 +102,22 @@ const copy: Record<
     dateDebut: "Date de commencement",
     anneesExp: "Nombre d’année d’expérience",
     typePresence: "Type de présence",
-    placeholder: "Placeholder",
+    placeholder: "Saisir…",
+    datePlaceholder: "jj/mm/aaaa",
+    selectPlaceholder: "Choisir…",
+    rolePlaceholder: "Ex. Développeur Front-End Junior",
+    salaryPlaceholder: "Ex. 28–32 k€",
+    locationPlaceholder: "Ex. Paris / Hybride",
+    presencePlaceholder: "Ex. Hybride, remote, présentiel",
+    descriptionPlaceholder: "Décrivez le contexte et les missions…",
+    roleDetailsPlaceholder: "Détaillez le poste, l’équipe, les enjeux…",
+    qaQuestionPlaceholder: "Votre question",
+    qaAnswerPlaceholder: "La réponse attendue",
     description: "Description",
     lePoste: "Le poste",
     deroulementEntretiens: "Déroulement des entretiens",
-    heading1: "Heading 1",
+    heading1: "Titre",
+    paragraph: "Paragraphe",
     generateText: "Générer un texte",
     talkToWrite: "Dicter",
     listening: "Écoute en cours…",
@@ -130,11 +152,22 @@ const copy: Record<
     dateDebut: "Start date",
     anneesExp: "Years of experience",
     typePresence: "Work arrangement",
-    placeholder: "Placeholder",
+    placeholder: "Enter…",
+    datePlaceholder: "dd/mm/yyyy",
+    selectPlaceholder: "Select…",
+    rolePlaceholder: "e.g. Junior Front-End Developer",
+    salaryPlaceholder: "e.g. €28–32k",
+    locationPlaceholder: "e.g. Paris / Hybrid",
+    presencePlaceholder: "e.g. Hybrid, remote, on-site",
+    descriptionPlaceholder: "Describe the context and missions…",
+    roleDetailsPlaceholder: "Detail the role, team, and challenges…",
+    qaQuestionPlaceholder: "Your question",
+    qaAnswerPlaceholder: "Expected answer",
     description: "Description",
     lePoste: "The role",
     deroulementEntretiens: "Interview process",
-    heading1: "Heading 1",
+    heading1: "Heading",
+    paragraph: "Paragraph",
     generateText: "Generate text",
     talkToWrite: "Dictate",
     listening: "Listening…",
@@ -828,7 +861,7 @@ function FakeRichEditor({
               onChange={(e) => runEditorCommand("formatBlock", e.target.value)}
             >
               <option value="<h1>">{t.heading1}</option>
-              <option value="<p>">Paragraph</option>
+              <option value="<p>">{t.paragraph}</option>
             </select>
             <span className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2">
               <HeadingChevronIcon />
@@ -882,7 +915,9 @@ function FakeRichEditor({
         ) : null}
         <div className="relative h-[200px]">
           {isEmpty && !speechError ? (
-            <span className="pointer-events-none absolute left-4 top-3 text-lg font-semibold leading-[160%] text-[#64748B]">Label</span>
+            <span className="pointer-events-none absolute left-4 top-3 text-lg font-semibold leading-[160%] text-[#64748B]">
+              {t.descriptionPlaceholder}
+            </span>
           ) : null}
           <div
             ref={editorRef}
@@ -910,32 +945,47 @@ function PublishToggle({
   label,
   overBlur,
   boxed,
+  disabled,
+  hint,
 }: {
   checked: boolean;
   onChange: (v: boolean) => void;
   label: string;
   overBlur?: boolean;
   boxed?: boolean;
+  disabled?: boolean;
+  hint?: string;
 }) {
   return (
-    <div className={boxed ? "inline-flex h-[44px] w-fit items-center gap-2 rounded-xl border border-[#CBD5E1] bg-white px-4 py-2" : "flex items-center gap-2"}>
-      <span
-        className={`${urbanist.className} text-base font-medium leading-[160%] ${
-          overBlur ? "text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.45)]" : "text-[#0F172A]"
-        }`}
-      >
-        {label}
-      </span>
-      <button
-        type="button"
-        role="switch"
-        aria-checked={checked}
-        onClick={() => onChange(!checked)}
-        className="inline-flex h-[17.33px] w-[26.67px] shrink-0 cursor-pointer items-center rounded-full px-[2px] py-[2px] transition"
-        style={{ background: checked ? "var(--Common-Primary-primary-600, #157AB4)" : "#CBD5E1" }}
-      >
-        <span className={`block size-[13.33px] shrink-0 rounded-full bg-white transition-[margin] ${checked ? "ml-auto" : ""}`} />
-      </button>
+    <div className="flex flex-col gap-1">
+      <div className={boxed ? "inline-flex h-[44px] w-fit items-center gap-2 rounded-xl border border-[#CBD5E1] bg-white px-4 py-2" : "flex items-center gap-2"}>
+        <span
+          className={`${urbanist.className} text-base font-medium leading-[160%] ${
+            overBlur ? "text-white drop-shadow-[0_1px_3px_rgba(0,0,0,0.45)]" : "text-[#0F172A]"
+          } ${disabled ? "opacity-60" : ""}`}
+        >
+          {label}
+        </span>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={checked}
+          disabled={disabled}
+          onClick={() => {
+            if (disabled) return;
+            onChange(!checked);
+          }}
+          className={`inline-flex h-[17.33px] w-[26.67px] shrink-0 items-center rounded-full px-[2px] py-[2px] transition ${
+            disabled ? "cursor-not-allowed opacity-60" : "cursor-pointer"
+          }`}
+          style={{ background: checked ? "var(--Common-Primary-primary-600, #157AB4)" : "#CBD5E1" }}
+        >
+          <span className={`block size-[13.33px] shrink-0 rounded-full bg-white transition-[margin] ${checked ? "ml-auto" : ""}`} />
+        </button>
+      </div>
+      {hint ? (
+        <p className={`${urbanist.className} text-xs leading-4 text-[#64748B]`}>{hint}</p>
+      ) : null}
     </div>
   );
 }
@@ -1079,14 +1129,24 @@ type Props = {
   initialData?: Partial<EnterpriseOfferDraft> | null;
   /** Offers already saved; modal shows Offre n°(existingOffersCount + 1) for a new draft */
   existingOffersCount: number;
+  /** When false (contract pending), offers stay drafts and publish toggle is locked */
+  canPublish?: boolean;
 };
 
-export function EnterpriseOfferFormModal({ locale, open, onClose, onSave, initialData, existingOffersCount }: Props) {
+export function EnterpriseOfferFormModal({
+  locale,
+  open,
+  onClose,
+  onSave,
+  initialData,
+  existingOffersCount,
+  canPublish = true,
+}: Props) {
   const t = copy[locale];
   const offerNumber = existingOffersCount + 1;
   const panelRef = useRef<HTMLDivElement>(null);
 
-  const [publishOn, setPublishOn] = useState(true);
+  const [publishOn, setPublishOn] = useState(canPublish);
   const [qaEnabled, setQaEnabled] = useState(true);
   const [posteValue, setPosteValue] = useState("");
   const [salaryValue, setSalaryValue] = useState("");
@@ -1142,7 +1202,7 @@ export function EnterpriseOfferFormModal({ locale, open, onClose, onSave, initia
     setDescriptionValue(initialData?.description ?? "");
     setRoleDetailsValue(initialData?.roleDetails ?? "");
     setInterviewProcessValue(initialData?.interviewProcess ?? "");
-    setPublishOn(initialData?.published ?? true);
+    setPublishOn(canPublish ? (initialData?.published ?? false) : false);
     setQaEnabled(initialData?.qaEnabled ?? true);
     setSectorId(initialData?.sectorId ?? "");
     setHardSkills(initialData?.hardSkills ?? []);
@@ -1215,17 +1275,30 @@ export function EnterpriseOfferFormModal({ locale, open, onClose, onSave, initia
           <div className="flex w-full max-w-[992px] flex-col gap-6">
             <section className="rounded-xl border border-[#CBD5E1] bg-white p-4 shadow-sm sm:p-5">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-                <PublishToggle checked={publishOn} onChange={setPublishOn} label={t.publishOffer} boxed />
+                <PublishToggle
+                  checked={publishOn}
+                  onChange={setPublishOn}
+                  label={t.publishOffer}
+                  boxed
+                  disabled={!canPublish}
+                  hint={
+                    !canPublish
+                      ? locale === "en"
+                        ? "Available after PopSkills contract validation. Offers are saved as drafts."
+                        : "Disponible après validation du contrat PopSkills. Les offres sont enregistrées en brouillon."
+                      : undefined
+                  }
+                />
               </div>
               <div className="mt-6 space-y-4">
                 <div className="w-full md:w-1/2">
                   <FieldLabel>{t.poste}</FieldLabel>
-                  <TextField placeholder={t.placeholder} value={posteValue} onChange={(e) => setPosteValue(e.target.value)} />
+                  <TextField placeholder={t.rolePlaceholder} value={posteValue} onChange={(e) => setPosteValue(e.target.value)} />
                 </div>
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
                   <div>
                     <FieldLabel>{t.salaire}</FieldLabel>
-                    <TextField placeholder={t.placeholder} value={salaryValue} onChange={(e) => setSalaryValue(e.target.value)} />
+                    <TextField placeholder={t.salaryPlaceholder} value={salaryValue} onChange={(e) => setSalaryValue(e.target.value)} />
                   </div>
                   <div>
                     <FieldLabel>{t.dateDebut}</FieldLabel>
@@ -1234,7 +1307,7 @@ export function EnterpriseOfferFormModal({ locale, open, onClose, onSave, initia
                   <div>
                     <FieldLabel>{t.niveauxEtude}</FieldLabel>
                     <SelectField value={educationValue} onChange={(e) => setEducationValue(e.target.value)}>
-                      <option value="">{t.placeholder}</option>
+                      <option value="">{t.selectPlaceholder}</option>
                       <option value="bac">Bac</option>
                       <option value="bac3">Bac+3</option>
                       <option value="bac5">Bac+5</option>
@@ -1243,7 +1316,7 @@ export function EnterpriseOfferFormModal({ locale, open, onClose, onSave, initia
                   <div>
                     <FieldLabel>{t.anneesExp}</FieldLabel>
                     <SelectField value={experienceValue} onChange={(e) => setExperienceValue(e.target.value)}>
-                      <option value="">{t.placeholder}</option>
+                      <option value="">{t.selectPlaceholder}</option>
                       <option value="0-1">0–1</option>
                       <option value="2-5">2–5</option>
                       <option value="5+">5+</option>
@@ -1251,11 +1324,11 @@ export function EnterpriseOfferFormModal({ locale, open, onClose, onSave, initia
                   </div>
                   <div>
                     <FieldLabel>{t.lieux}</FieldLabel>
-                    <TextField placeholder={t.placeholder} value={locationValue} onChange={(e) => setLocationValue(e.target.value)} />
+                    <TextField placeholder={t.locationPlaceholder} value={locationValue} onChange={(e) => setLocationValue(e.target.value)} />
                   </div>
                   <div>
                     <FieldLabel>{t.typePresence}</FieldLabel>
-                    <TextField placeholder={t.placeholder} value={presenceValue} onChange={(e) => setPresenceValue(e.target.value)} />
+                    <TextField placeholder={t.presencePlaceholder} value={presenceValue} onChange={(e) => setPresenceValue(e.target.value)} />
                   </div>
                 </div>
               </div>
@@ -1350,12 +1423,12 @@ export function EnterpriseOfferFormModal({ locale, open, onClose, onSave, initia
                       <div className="space-y-3">
                       <div>
                         <FieldLabel>{t.question}</FieldLabel>
-                        <TextField placeholder={t.placeholder} value={qaQuestionValue} onChange={(e) => setQaQuestionValue(e.target.value)} />
+                        <TextField placeholder={t.qaQuestionPlaceholder} value={qaQuestionValue} onChange={(e) => setQaQuestionValue(e.target.value)} />
                       </div>
                       <div>
                         <FieldLabel>{t.reponse}</FieldLabel>
                         <textarea
-                          placeholder={t.placeholder}
+                          placeholder={t.qaAnswerPlaceholder}
                           rows={3}
                           value={qaAnswerValue}
                           onChange={(e) => setQaAnswerValue(e.target.value)}
@@ -1386,6 +1459,14 @@ export function EnterpriseOfferFormModal({ locale, open, onClose, onSave, initia
                 onClick={async () => {
                   const cleanTitle = posteValue.trim();
                   if (!cleanTitle) return;
+                  if (!startDateValue) {
+                    window.alert(
+                      locale === "en"
+                        ? "Start date is required."
+                        : "La date de commencement est obligatoire.",
+                    );
+                    return;
+                  }
                   setSaving(true);
                   try {
                     await onSave?.({
@@ -1423,7 +1504,7 @@ export function EnterpriseOfferFormModal({ locale, open, onClose, onSave, initia
                   }
                 }}
                 className="inline-flex h-11 items-center justify-center rounded-full bg-[#14415F] px-6 text-sm font-medium text-white transition hover:bg-[#0f3349] disabled:cursor-not-allowed disabled:opacity-50"
-                disabled={posteValue.trim().length === 0 || saving}
+                disabled={posteValue.trim().length === 0 || !startDateValue || saving}
               >
                 {saving ? (locale === "en" ? "Saving..." : "Enregistrement...") : locale === "en" ? "Save offer" : "Enregistrer l’offre"}
               </button>
