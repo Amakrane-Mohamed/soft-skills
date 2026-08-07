@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import { EnterpriseDashboardShell } from "@/components/parcours/enterprise-dashboard-shell";
 import { resolveCompanyLogoUrl } from "@/lib/company-branding";
 import { parseCompanyProfileFromMetadata } from "@/lib/onboarding/company-profile-parser";
@@ -16,7 +17,11 @@ export default async function ParcoursEntrepriseLayout({
     data: { user },
   } = await supabase.auth.getUser();
 
-  const profile = parseCompanyProfileFromMetadata(user?.user_metadata?.company_profile);
+  if (!user) {
+    redirect(`/${locale}/auth/login?next=${encodeURIComponent(`/${locale}/parcours/entreprise`)}`);
+  }
+
+  const profile = parseCompanyProfileFromMetadata(user.user_metadata?.company_profile);
 
   const companyName =
     profile.companyName.trim().length > 0
@@ -26,7 +31,7 @@ export default async function ParcoursEntrepriseLayout({
         : "Entreprise";
 
   const accountEmail =
-    typeof user?.email === "string" && user.email.length > 0
+    typeof user.email === "string" && user.email.length > 0
       ? user.email
       : locale === "en"
         ? "company@email.com"
@@ -40,7 +45,7 @@ export default async function ParcoursEntrepriseLayout({
       locale={locale}
       companyName={companyName}
       accountEmail={accountEmail}
-      avatarUrl={resolveCompanyLogoUrl(user?.user_metadata)}
+      avatarUrl={resolveCompanyLogoUrl(user.user_metadata)}
       collapseSidebarLabel={collapseSidebarLabel}
       logoutAriaLabel={logoutAriaLabel}
     >

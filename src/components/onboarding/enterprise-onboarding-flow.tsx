@@ -372,7 +372,7 @@ export function EnterpriseOnboardingFlow({ locale, step }: Props) {
         <div
           className={`${urbanist.className} flex min-h-screen items-center justify-center bg-[#0f172a]/50 p-6 backdrop-blur-[3px]`}
         >
-          <div className="w-full max-w-[743px] max-h-[90vh] overflow-y-auto rounded-3xl bg-white p-10 shadow-[0_20px_60px_rgba(15,23,42,0.18)]">
+          <div className="w-[calc(100vw-2rem)] max-w-[743px] max-h-[90vh] overflow-y-auto rounded-3xl bg-white p-5 shadow-[0_20px_60px_rgba(15,23,42,0.18)] sm:p-10">
             <div className="flex flex-col gap-6">
               <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-[#E7F4FB] text-xl">
                 🏢
@@ -507,7 +507,7 @@ export function EnterpriseOnboardingFlow({ locale, step }: Props) {
         </div>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 border-t border-[#DEDEE0] bg-white px-8 py-3">
+      <div className="fixed inset-x-0 bottom-0 border-t border-[#DEDEE0] bg-white px-4 py-3 sm:px-8">
         <div className="mx-auto flex h-[52px] max-w-[1440px] items-center justify-between">
           <button
             type="button"

@@ -371,7 +371,7 @@ export function ProfileRoleStep({
 
   return (
     <div
-      className="flex min-h-0 w-full max-w-[640px] flex-col gap-6 rounded-3xl border border-[#E8E8EA] bg-white p-10 opacity-100 shadow-[0_8px_30px_rgba(0,0,0,0.06)] md:min-h-[627px]"
+      className="flex min-h-0 w-full max-w-[640px] flex-col gap-6 rounded-3xl border border-[#E8E8EA] bg-white p-5 opacity-100 shadow-[0_8px_30px_rgba(0,0,0,0.06)] sm:p-10 md:min-h-[627px]"
     >
       <header className="flex flex-col gap-3">
         <p className="text-[12px] font-semibold uppercase leading-[134%] tracking-normal text-[#236EA0]">
@@ -386,7 +386,7 @@ export function ProfileRoleStep({
       </header>
 
       <div
-        className="grid grid-cols-1 gap-3 sm:grid-cols-3"
+        className="grid grid-cols-1 gap-3 md:grid-cols-3"
         role="radiogroup"
         aria-label={t.title}
       >

@@ -174,7 +174,7 @@ export function LoginForm({
 
   return (
     <div
-      className={`box-border flex w-[549px] max-w-full min-h-[660px] flex-col rounded-3xl border border-[#E2E2E2] bg-white p-10 shadow-sm ${className ?? ""}`}
+      className={`box-border flex w-full max-w-[549px] min-h-0 flex-col rounded-3xl border border-[#E2E2E2] bg-white p-5 shadow-sm sm:min-h-[660px] sm:p-10 ${className ?? ""}`}
     >
       <div className="flex w-full flex-col gap-6">
         <header className="flex max-w-[469px] flex-col gap-2">

@@ -252,7 +252,7 @@ export function StudentOffersClient({
       </h1>
       <div className="mt-6 flex w-full flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 flex-1 flex-wrap items-center gap-3">
-          <div className="relative h-11 w-full min-w-[200px] max-w-[280px]">
+          <div className="relative h-11 w-full max-w-full sm:min-w-[200px] sm:max-w-[280px]">
             <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2">
               <SearchIcon />
             </span>

@@ -61,7 +61,7 @@ export default async function ParcoursEntreprisePage({
   return (
     <>
       <div
-        className="box-border flex h-[128px] w-full min-w-0 items-center justify-between gap-4 rounded-[24px] p-6 text-white"
+        className="box-border flex min-h-[128px] w-full min-w-0 flex-col items-stretch justify-between gap-4 rounded-[24px] p-4 text-white sm:flex-row sm:items-center sm:p-6"
         style={{
           background: "linear-gradient(135deg, #14415E 0%, #135279 50%, #1A6FA3 100%)",
         }}

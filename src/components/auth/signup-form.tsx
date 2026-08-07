@@ -235,7 +235,7 @@ export function SignupForm({ locale, profileQuery, className }: SignupFormProps)
   if (needsEmailConfirmation) {
     return (
       <div
-        className={`w-full ${cardMax} rounded-[40px] border border-[#E8E8EA] bg-white p-9 shadow-[0_8px_30px_rgba(0,0,0,0.06)] sm:p-10 sm:px-11 md:px-12 md:py-16 ${className ?? ""}`}
+        className={`w-full ${cardMax} rounded-[40px] border border-[#E8E8EA] bg-white p-5 shadow-[0_8px_30px_rgba(0,0,0,0.06)] sm:p-10 sm:px-11 md:px-12 md:py-16 ${className ?? ""}`}
       >
         <p className="text-center text-base leading-[150%] text-[#14415F]">
           {t.checkEmail}
@@ -257,7 +257,7 @@ export function SignupForm({ locale, profileQuery, className }: SignupFormProps)
 
   return (
     <div
-      className={`w-full ${cardMax} rounded-[40px] border border-[#E8E8EA] bg-white p-9 shadow-[0_8px_30px_rgba(0,0,0,0.06)] sm:p-10 sm:px-11 md:px-12 md:py-16 ${className ?? ""}`}
+      className={`w-full ${cardMax} rounded-[40px] border border-[#E8E8EA] bg-white p-5 shadow-[0_8px_30px_rgba(0,0,0,0.06)] sm:p-10 sm:px-11 md:px-12 md:py-16 ${className ?? ""}`}
     >
       <div className="flex w-full min-w-0 flex-col gap-6">
         <header className="flex flex-col gap-4">

@@ -1113,7 +1113,7 @@ function SkillsSelect({
             }}
             onBlur={() => addTag(draft)}
             placeholder={placeholder}
-            className={`${urbanist.className} h-10 min-w-[220px] flex-1 border-0 bg-transparent px-2 text-sm font-normal leading-[160%] text-[#0F172A] placeholder:text-[#64748B] focus:outline-none`}
+            className={`${urbanist.className} h-10 min-w-0 w-full flex-1 border-0 bg-transparent px-2 text-sm font-normal leading-[160%] text-[#0F172A] placeholder:text-[#64748B] focus:outline-none sm:min-w-[220px]`}
           />
         </div>
       </div>

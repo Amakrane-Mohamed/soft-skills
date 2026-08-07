@@ -470,10 +470,10 @@ export function MesOffresClient({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col" aria-labelledby="mes-offres-heading">
-      <header className="flex w-full min-w-0 items-center justify-between gap-2">
+      <header className="flex w-full min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
         <h1
           id="mes-offres-heading"
-          className={`${urbanist.className} text-2xl font-bold leading-[134%] tracking-normal text-[#14415F]`}
+          className={`${urbanist.className} text-xl font-bold leading-[134%] tracking-normal text-[#14415F] sm:text-2xl`}
         >
           {isEn ? "My job postings" : "Mes offres"}
         </h1>
@@ -483,7 +483,7 @@ export function MesOffresClient({
             setEditingOffer(null);
             setModalOpen(true);
           }}
-          className={`${urbanist.className} inline-flex h-[52px] shrink-0 items-center gap-2 rounded-full bg-[#14415F] px-4 py-[14px] text-sm font-medium leading-[134%] text-[#FCFCFC] transition hover:bg-[#0f3349]`}
+          className={`${urbanist.className} inline-flex h-[48px] w-full shrink-0 items-center justify-center gap-2 rounded-full bg-[#14415F] px-4 py-[14px] text-sm font-medium leading-[134%] text-[#FCFCFC] transition hover:bg-[#0f3349] sm:h-[52px] sm:w-auto`}
         >
           <PlusIcon />
           {isEn ? "Add a new offer" : "Ajouter une nouvelle offre"}
@@ -509,8 +509,8 @@ export function MesOffresClient({
         onSave={saveOffer}
       />
 
-      <section className="mt-8 flex items-center justify-between gap-3">
-        <div className="relative h-11 w-[280px]">
+      <section className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="relative h-11 w-full sm:w-[280px]">
           <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2">
             <SearchIcon />
           </span>
@@ -525,7 +525,7 @@ export function MesOffresClient({
 
         <button
           type="button"
-          className={`${urbanist.className} inline-flex h-9 min-h-9 max-h-9 w-[87px] items-center justify-center gap-2 rounded-[999px] border border-[#DEDEE0] bg-white px-[14px] text-sm font-medium leading-5 text-[#18181B]`}
+          className={`${urbanist.className} inline-flex h-9 min-h-9 max-h-9 w-fit items-center justify-center gap-2 rounded-[999px] border border-[#DEDEE0] bg-white px-[14px] text-sm font-medium leading-5 text-[#18181B]`}
         >
           <FilterIcon />
           {isEn ? "Filter" : "Filtrer"}
@@ -587,13 +587,13 @@ export function MesOffresClient({
                   </svg>
                 </button>
               </div>
-              <section className="h-[156px] rounded-2xl bg-white p-6">
-                <h2 className={`${urbanist.className} text-[20px] font-bold leading-[160%] text-[#0F172A]`}>{isEn ? "Offer #" : "Offre n°"}{offers.findIndex((o) => o.id === viewOffer.id) + 1}</h2>
-                <div className="mt-4 inline-flex h-[52px] items-center gap-[2.6px] rounded-[36.4px] bg-[#F8FAFC] p-[5.2px]">
+              <section className="min-h-0 rounded-2xl bg-white p-4 sm:p-6">
+                <h2 className={`${urbanist.className} text-lg font-bold leading-[160%] text-[#0F172A] sm:text-[20px]`}>{isEn ? "Offer #" : "Offre n°"}{offers.findIndex((o) => o.id === viewOffer.id) + 1}</h2>
+                <div className="mt-4 inline-flex max-w-full flex-wrap items-center gap-[2.6px] rounded-[36.4px] bg-[#F8FAFC] p-[5.2px] sm:h-[52px]">
                   <button
                     type="button"
                     onClick={() => setViewTab("offer")}
-                    className={`${urbanist.className} h-[42px] rounded-[41.6px] px-4 text-center text-[18.2px] font-medium leading-[143%] ${
+                    className={`${urbanist.className} h-[42px] rounded-[41.6px] px-3 text-center text-sm font-medium leading-[143%] sm:px-4 sm:text-[18.2px] ${
                       viewTab === "offer" ? "bg-white text-[#0F172A]" : "text-[#64748B]"
                     }`}
                   >
@@ -602,7 +602,7 @@ export function MesOffresClient({
                   <button
                     type="button"
                     onClick={() => setViewTab("candidates")}
-                    className={`${urbanist.className} relative h-[42px] rounded-[41.6px] px-4 text-[18.2px] font-medium leading-[143%] ${
+                    className={`${urbanist.className} relative h-[42px] rounded-[41.6px] px-3 text-sm font-medium leading-[143%] sm:px-4 sm:text-[18.2px] ${
                       viewTab === "candidates" ? "bg-white text-[#0F172A]" : "text-[#64748B]"
                     }`}
                   >

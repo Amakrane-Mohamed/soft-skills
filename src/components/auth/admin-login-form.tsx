@@ -214,7 +214,7 @@ export function AdminLoginForm({
 
   return (
     <div
-      className={`box-border flex min-h-[476px] w-[549px] max-w-full flex-col gap-6 rounded-3xl border border-[#E2E8F0] bg-white p-10 shadow-sm ${className ?? ""}`}
+      className={`box-border flex w-full max-w-[549px] min-h-0 flex-col gap-6 rounded-3xl border border-[#E2E8F0] bg-white p-5 shadow-sm sm:min-h-[476px] sm:p-10 ${className ?? ""}`}
     >
       <header className="flex w-full max-w-[469px] flex-col gap-6">
         <p className="text-[12px] font-semibold uppercase leading-[134%] tracking-normal text-[#14415F]">

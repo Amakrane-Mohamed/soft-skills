@@ -1116,7 +1116,7 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
     if (step === "welcome") {
       return (
         <div className={`${urbanist.className} flex min-h-screen items-center justify-center bg-[#0f172a]/50 p-6 backdrop-blur-[3px]`}>
-          <div className="w-full max-w-[743px] max-h-[90vh] overflow-y-auto rounded-3xl bg-white p-10 shadow-[0_20px_60px_rgba(15,23,42,0.18)]">
+          <div className="w-[calc(100vw-2rem)] max-w-[743px] max-h-[90vh] overflow-y-auto rounded-3xl bg-white p-5 shadow-[0_20px_60px_rgba(15,23,42,0.18)] sm:p-10">
             <div className="flex flex-col gap-6">
               <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-[#E7F4FB] text-xl">
                 ✨
@@ -1222,7 +1222,7 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
     if (step === "personality") {
       if (state.personalityPage === 0) {
         return (
-          <div className={`${urbanist.className} flex h-[205px] w-full items-center gap-6 rounded-3xl bg-white p-10 shadow-[0_0_1px_rgba(15,23,42,0.15),0_1px_2px_rgba(15,23,42,0.12),0_2px_4px_rgba(15,23,42,0.1)]`}>
+          <div className={`${urbanist.className} flex min-h-[205px] w-full flex-col items-start gap-4 rounded-3xl bg-white p-5 shadow-[0_0_1px_rgba(15,23,42,0.15),0_1px_2px_rgba(15,23,42,0.12),0_2px_4px_rgba(15,23,42,0.1)] sm:flex-row sm:items-center sm:gap-6 sm:p-10`}>
             <div className="flex size-20 shrink-0 items-center justify-center rounded-[20px] bg-[linear-gradient(135deg,#E5F3FF_0%,#C0E3F7_100%)]">
               <svg
                 width="36"
@@ -1252,7 +1252,7 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
                 />
               </svg>
             </div>
-            <div className="flex h-[125px] w-full max-w-[612px] flex-col gap-3">
+            <div className="flex min-h-0 w-full max-w-[612px] flex-col gap-3">
               <span className="inline-flex h-[21px] w-fit items-center rounded-[888px] bg-[#FF30B414] px-3 text-[10px] font-bold uppercase leading-[15px] tracking-[0.6px] text-[#FF30B4]">
                 {t.stepPill(1, 6)}
               </span>
@@ -1299,7 +1299,7 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
                     return (
                       <label
                         key={`${question.id}-${option.key}`}
-                        className={`flex min-h-[52px] w-full items-center gap-3 rounded-[8px] border px-4 py-3 transition md:w-[660px] ${checked ? "border-[#14415E]" : "border-[#CBD5E1]"}`}
+                        className={`flex min-h-[52px] w-full max-w-[660px] items-center gap-3 rounded-[8px] border px-4 py-3 transition ${checked ? "border-[#14415E]" : "border-[#CBD5E1]"}`}
                       >
                         <input
                           type="radio"
@@ -1406,7 +1406,7 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
       if (state.popskillsThemeIndex === 0) {
         return (
           <div className="flex min-h-[calc(100vh-260px)] items-center justify-center">
-            <div className={`${urbanist.className} mx-auto flex h-[205px] w-[796px] max-w-full items-center gap-6 rounded-3xl bg-white p-10 shadow-[0_0_1px_rgba(15,23,42,0.15),0_1px_2px_rgba(15,23,42,0.12),0_2px_4px_rgba(15,23,42,0.1)]`}>
+            <div className={`${urbanist.className} mx-auto flex min-h-[205px] w-full max-w-[796px] flex-col items-start gap-4 rounded-3xl bg-white p-5 shadow-[0_0_1px_rgba(15,23,42,0.15),0_1px_2px_rgba(15,23,42,0.12),0_2px_4px_rgba(15,23,42,0.1)] sm:flex-row sm:items-center sm:gap-6 sm:p-10`}>
             <div className="flex size-20 shrink-0 items-center justify-center rounded-[20px] bg-[linear-gradient(135deg,#E5F3FF_0%,#C0E3F7_100%)]">
               <svg
                 width="36"
@@ -1427,7 +1427,7 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
                 <path d="M29.9505 26.2261C29.0501 26.7339 28.0338 27.0006 27 27.0001" stroke="#14415E" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
             </div>
-            <div className="flex h-[125px] w-full max-w-[612px] flex-col gap-3">
+            <div className="flex min-h-0 w-full max-w-[612px] flex-col gap-3">
               <span className="inline-flex h-[21px] w-fit items-center rounded-[888px] bg-[#FF30B414] px-3 text-[10px] font-bold uppercase leading-[15px] tracking-[0.6px] text-[#FF30B4]">
                 {t.stepPill(6, 8)}
               </span>
@@ -1466,7 +1466,7 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
                   return (
                     <label
                       key={`${localizedScenario.id}-${choice.key}`}
-                      className={`flex min-h-[52px] w-full items-center gap-3 rounded-[8px] border px-4 py-3 transition md:w-[660px] ${checked ? "border-[#14415E]" : "border-[#CBD5E1]"}`}
+                      className={`flex min-h-[52px] w-full max-w-[660px] items-center gap-3 rounded-[8px] border px-4 py-3 transition ${checked ? "border-[#14415E]" : "border-[#CBD5E1]"}`}
                     >
                       <input
                         type="radio"
@@ -1612,13 +1612,13 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
       if (state.competencesPage === 0) {
         return (
           <div className="flex min-h-[calc(100vh-300px)] items-center justify-center">
-            <div className={`${urbanist.className} mx-auto flex h-[205px] w-[796px] max-w-full items-center gap-6 rounded-3xl bg-white p-10 shadow-[0_0_1px_rgba(15,23,42,0.15),0_1px_2px_rgba(15,23,42,0.12),0_2px_4px_rgba(15,23,42,0.1)]`}>
+            <div className={`${urbanist.className} mx-auto flex min-h-[205px] w-full max-w-[796px] flex-col items-start gap-4 rounded-3xl bg-white p-5 shadow-[0_0_1px_rgba(15,23,42,0.15),0_1px_2px_rgba(15,23,42,0.12),0_2px_4px_rgba(15,23,42,0.1)] sm:flex-row sm:items-center sm:gap-6 sm:p-10`}>
               <div className="flex size-20 shrink-0 items-center justify-center rounded-[20px] bg-[linear-gradient(135deg,#E5F3FF_0%,#C0E3F7_100%)]">
                 <svg width="32" height="26" viewBox="0 0 32 26" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
                   <path d="M27.5805 18V4.5C27.5805 3.70435 27.2644 2.94129 26.7018 2.37868C26.1392 1.81607 25.3761 1.5 24.5805 1.5H6.58048C5.78483 1.5 5.02176 1.81607 4.45916 2.37868C3.89655 2.94129 3.58048 3.70435 3.58048 4.5V18M27.5805 18H3.58048M27.5805 18L29.5005 21.825C29.6161 22.0545 29.6709 22.3098 29.6595 22.5665C29.6481 22.8233 29.5709 23.0727 29.4354 23.2911C29.2999 23.5094 29.1106 23.6893 28.8856 23.8134C28.6606 23.9375 28.4074 24.0018 28.1505 24H3.01048C2.75351 24.0018 2.50039 23.9375 2.27539 23.8134C2.05039 23.6893 1.86106 23.5094 1.72554 23.2911C1.59002 23.0727 1.51287 22.8233 1.50148 22.5665C1.49008 22.3098 1.54483 22.0545 1.66048 21.825L3.58048 18" stroke="#14415E" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </div>
-              <div className="flex h-[125px] w-full max-w-[612px] flex-col gap-3">
+              <div className="flex min-h-0 w-full max-w-[612px] flex-col gap-3">
                 <span className="inline-flex h-[21px] w-fit items-center rounded-[888px] bg-[#FF30B414] px-3 text-[10px] font-bold uppercase leading-[15px] tracking-[0.6px] text-[#FF30B4]">
                   {t.stepPill(3, 6)}
                 </span>
@@ -1739,7 +1739,7 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
               ) : null}
             </div>
           ) : null}
-          <div className="mx-auto grid w-full max-w-[680px] grid-cols-[280px_384px] gap-4">
+          <div className="mx-auto grid w-full max-w-[680px] grid-cols-1 gap-4 md:grid-cols-2">
             <div className="space-y-4">
               <div className="rounded-2xl border border-[#E2E8F0] p-3">
                 <div className="mb-[14px] flex items-center justify-between">
@@ -1919,14 +1919,14 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
       if (state.formationsPage === 0) {
         return (
           <div className="flex min-h-[calc(100vh-300px)] items-center justify-center">
-            <div className={`${urbanist.className} mx-auto flex h-[205px] w-[796px] max-w-full items-center gap-6 rounded-3xl bg-white p-10 shadow-[0_0_1px_rgba(15,23,42,0.15),0_1px_2px_rgba(15,23,42,0.12),0_2px_4px_rgba(15,23,42,0.1)]`}>
+            <div className={`${urbanist.className} mx-auto flex min-h-[205px] w-full max-w-[796px] flex-col items-start gap-4 rounded-3xl bg-white p-5 shadow-[0_0_1px_rgba(15,23,42,0.15),0_1px_2px_rgba(15,23,42,0.12),0_2px_4px_rgba(15,23,42,0.1)] sm:flex-row sm:items-center sm:gap-6 sm:p-10`}>
               <div className="flex size-20 shrink-0 items-center justify-center rounded-[20px] bg-[linear-gradient(135deg,#E5F3FF_0%,#C0E3F7_100%)]">
                 <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
                   <path d="M18 10.5V31.5" stroke="#14415E" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
                   <path d="M4.5 27C4.10218 27 3.72064 26.842 3.43934 26.5607C3.15804 26.2794 3 25.8978 3 25.5V6C3 5.60218 3.15804 5.22064 3.43934 4.93934C3.72064 4.65804 4.10218 4.5 4.5 4.5H12C13.5913 4.5 15.1174 5.13214 16.2426 6.25736C17.3679 7.38258 18 8.9087 18 10.5C18 8.9087 18.6321 7.38258 19.7574 6.25736C20.8826 5.13214 22.4087 4.5 24 4.5H31.5C31.8978 4.5 32.2794 4.65804 32.5607 4.93934C32.842 5.22064 33 5.60218 33 6V25.5C33 25.8978 32.842 26.2794 32.5607 26.5607C32.2794 26.842 31.8978 27 31.5 27H22.5C21.3065 27 20.1619 27.4741 19.318 28.318C18.4741 29.1619 18 30.3065 18 31.5C18 30.3065 17.5259 29.1619 16.682 28.318C15.8381 27.4741 14.6935 27 13.5 27H4.5Z" stroke="#14415E" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </div>
-              <div className="flex h-[125px] w-full max-w-[612px] flex-col gap-3">
+              <div className="flex min-h-0 w-full max-w-[612px] flex-col gap-3">
                 <span className="inline-flex h-[21px] w-fit items-center rounded-[888px] bg-[#FF30B414] px-3 text-[10px] font-bold uppercase leading-[15px] tracking-[0.6px] text-[#FF30B4]">
                   {t.stepPill(4, 6)}
                 </span>
@@ -1952,7 +1952,7 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
           {isLoadingFormations ? (
             <p className="text-center text-sm text-[#64748B]">{t.loadingFormations}</p>
           ) : (
-            <div className="mx-auto grid w-fit max-w-full grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="mx-auto grid w-full max-w-full grid-cols-1 justify-items-center gap-4 lg:grid-cols-2">
               {(recommendedFormations.length
                 ? recommendedFormations
                 : catalogFormations.length
@@ -1974,7 +1974,7 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
                     key={formation.id}
                     type="button"
                     onClick={() => updateState({ selectedFormationId: formation.id })}
-                    className={`min-h-[290px] w-[352px] overflow-hidden rounded-3xl border-2 bg-[#F8FAFC] text-left transition ${
+                    className={`min-h-[290px] w-full max-w-[352px] overflow-hidden rounded-3xl border-2 bg-[#F8FAFC] text-left transition ${
                       active ? "border-[#0284C7]" : "border-[#E2E8F0]"
                     }`}
                   >
@@ -2549,7 +2549,7 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
       {!(step === "personality" && state.personalityPage > 0) &&
       !((step === "scenarios" || step === "popskills") && state.popskillsThemeIndex > 0) &&
       !(step === "competences" && state.competencesPage > 0) ? (
-        <div className="fixed inset-x-0 bottom-0 border-t border-[#DEDEE0] bg-white px-8 py-3">
+        <div className="fixed inset-x-0 bottom-0 border-t border-[#DEDEE0] bg-white px-4 py-3 sm:px-8">
           <div className="mx-auto flex h-[52px] max-w-[1440px] items-center justify-between">
             <button
               type="button"
@@ -2712,7 +2712,7 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
       state.popskillsThemeIndex === popskillsThemeCount &&
       showPopskillsConfirm ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#020617]/45 backdrop-blur-[3px]">
-          <div className="relative flex h-[340px] w-[541px] max-w-[calc(100vw-32px)] flex-col items-center gap-6 rounded-3xl bg-white p-10 shadow-[0_10px_30px_rgba(15,23,42,0.2)]">
+          <div className="relative flex h-auto min-h-0 w-full max-w-[calc(100vw-32px)] flex-col items-center gap-4 rounded-3xl bg-white p-6 shadow-[0_10px_30px_rgba(15,23,42,0.2)] sm:max-w-[541px] sm:gap-6 sm:p-10">
             <button
               type="button"
               onClick={() => setShowPopskillsConfirm(false)}

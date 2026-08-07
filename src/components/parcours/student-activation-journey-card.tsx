@@ -277,7 +277,7 @@ export function StudentActivationJourneyCard({
 
   return (
     <section
-      className={`${urbanist.className} mx-auto flex w-full max-w-[796px] flex-col gap-[34px] rounded-3xl bg-white p-10 shadow-[0px_0px_1px_0px_rgba(15,23,42,0.12),0px_1px_2px_0px_rgba(15,23,42,0.12),0px_2px_4px_0px_rgba(15,23,42,0.08)]`}
+      className={`${urbanist.className} mx-auto flex w-full max-w-[796px] flex-col gap-6 rounded-3xl bg-white p-5 shadow-[0px_0px_1px_0px_rgba(15,23,42,0.12),0px_1px_2px_0px_rgba(15,23,42,0.12),0px_2px_4px_0px_rgba(15,23,42,0.08)] sm:gap-[34px] sm:p-10`}
       aria-labelledby="activation-journey-title"
     >
       {/* Title stacked above step pill (matches design, not side‑by‑side) */}

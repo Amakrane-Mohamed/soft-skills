@@ -245,7 +245,7 @@ export function EnterprisePendingValidationCard({ locale }: Props) {
 
   return (
     <div
-      className={`box-border mx-auto flex w-full max-w-[796px] min-h-[556px] flex-col gap-[34px] rounded-3xl bg-white p-10 shadow-sm`}
+      className={`box-border mx-auto flex w-full max-w-[796px] min-h-0 flex-col gap-6 rounded-3xl bg-white p-5 shadow-sm sm:min-h-[556px] sm:gap-[34px] sm:p-10`}
     >
       <div
         className={`${manrope.className} flex min-h-[92px] w-full flex-row flex-wrap items-center gap-5 rounded-2xl border border-[#FDE68A] bg-[#FFFBEB] p-[22px]`}

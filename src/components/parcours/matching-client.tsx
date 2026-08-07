@@ -227,7 +227,7 @@ export function MatchingClient({ locale }: { locale: string }) {
               <button
                 type="button"
                 onClick={() => setExpandedId((prev) => (prev === c.id ? null : c.id))}
-                className="flex h-20 w-full items-center gap-4 px-5"
+                className="flex min-h-20 w-full flex-wrap items-center gap-3 px-4 py-3 sm:h-20 sm:flex-nowrap sm:gap-4 sm:px-5"
               >
                 <img
                   src={safeImageSrc(
@@ -293,7 +293,7 @@ export function MatchingClient({ locale }: { locale: string }) {
                         <p className={`${urbanist.className} text-xs font-bold leading-[18px] text-[#0F172A]`}>Compétences matchées</p>
                         {c.matchedSkills.map((s) => (
                           <div key={s.label} className="flex items-center gap-3">
-                            <span className={`${urbanist.className} w-[140px] text-xs font-medium leading-[134%] text-[#334155]`}>{s.label}</span>
+                            <span className={`${urbanist.className} w-[90px] shrink-0 truncate text-xs font-medium leading-[134%] text-[#334155] sm:w-[140px]`}>{s.label}</span>
                             <div className="h-1 flex-1 rounded-[16777200px] bg-[#E2E8F0]">
                               <div className="h-1 rounded-[16777200px] bg-[#0A7C64]" style={{ width: `${s.score}%` }} />
                             </div>

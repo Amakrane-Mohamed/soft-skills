@@ -346,7 +346,7 @@ export function StudentOfferDetailModal({
               className="size-[70px] shrink-0 rounded-full border-[2.15px] border-[#E2E8F0] object-cover"
             />
             <div className="min-w-0 flex-1">
-              <h2 id={titleId} className="text-[30px] font-bold leading-[160%] text-[#0F172A]">
+              <h2 id={titleId} className="break-words text-xl font-bold leading-[160%] text-[#0F172A] sm:text-[30px]">
                 {offer.companyName}
               </h2>
             </div>
