@@ -90,6 +90,8 @@ type LoginFormProps = {
   locale: Locale;
   /** Server-validated relative path (e.g. /fr/onboarding/profile) */
   nextPath?: string;
+  /** Optional `?profile=` from rejoindre/signup so “Créer un compte” keeps context */
+  profileHint?: string;
   /** Set when OAuth callback could not create a session (`?auth_error=session`). */
   oauthSessionError?: boolean;
   className?: string;
@@ -98,6 +100,7 @@ type LoginFormProps = {
 export function LoginForm({
   locale,
   nextPath,
+  profileHint,
   oauthSessionError,
   className,
 }: LoginFormProps) {
@@ -317,7 +320,11 @@ export function LoginForm({
         <p className="max-w-[469px] text-center text-sm font-medium leading-5 text-[#18181B]">
           {t.noAccount}{" "}
           <Link
-            href={`/${locale}/auth/signup`}
+            href={
+              profileHint
+                ? `/${locale}/auth/signup?profile=${encodeURIComponent(profileHint)}`
+                : `/${locale}/auth/signup`
+            }
             className="text-[#236EA0] hover:underline"
           >
             {t.signUp}

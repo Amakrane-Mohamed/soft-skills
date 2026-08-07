@@ -421,16 +421,6 @@ export function AdminSettingsClient({ locale, sessionEmail }: { locale: string; 
           : "Modifiez votre mot de passe pour sécuriser votre compte.",
       changePassword: L === "en" ? "Change password" : "Changer le mot de passe",
       masked: "••••••••",
-      twoFA: L === "en" ? "Two-factor authentication" : "Authentification à deux facteurs",
-      twoFASub:
-        L === "en"
-          ? "Add an extra layer of security to your account."
-          : "Ajoutez une couche de sécurité supplémentaire à votre compte.",
-      twoFAOff: L === "en" ? "Disabled" : "Désactivée",
-      twoFAHint:
-        L === "en"
-          ? "Enable 2FA to strengthen your account security."
-          : "Activez la 2FA pour renforcer la sécurité de votre compte.",
       auditTitle: L === "en" ? "Audit log" : "Journal d'audit",
       auditSub:
         L === "en"
@@ -726,37 +716,6 @@ export function AdminSettingsClient({ locale, sessionEmail }: { locale: string; 
               >
                 {t.changePassword}
               </button>
-            </div>
-          </CardShell>
-
-          <CardShell
-            iconBg="bg-[#E5F3FF]"
-            title={t.twoFA}
-            subtitle={t.twoFASub}
-            icon={
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
-                <path
-                  d="M14.1665 1.6665H5.83317C4.9127 1.6665 4.1665 2.4127 4.1665 3.33317V16.6665C4.1665 17.587 4.9127 18.3332 5.83317 18.3332H14.1665C15.087 18.3332 15.8332 17.587 15.8332 16.6665V3.33317C15.8332 2.4127 15.087 1.6665 14.1665 1.6665Z"
-                  stroke="#2399D4"
-                  strokeWidth="1.66667"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path d="M10 15H10.0083" stroke="#2399D4" strokeWidth="1.66667" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            }
-          >
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <p className="text-sm font-medium text-[#1E293B]">
-                  {settings.security.twoFactorEnabled ? (lang === "en" ? "Enabled" : "Activée") : t.twoFAOff}
-                </p>
-                <p className="text-xs text-[#64748B]">{t.twoFAHint}</p>
-              </div>
-              <ToggleRow
-                on={settings.security.twoFactorEnabled}
-                onChange={(v) => void updateSetting({ security: { twoFactorEnabled: v } })}
-              />
             </div>
           </CardShell>
 

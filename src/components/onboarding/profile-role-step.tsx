@@ -473,7 +473,11 @@ export function ProfileRoleStep({
         <p className="text-center text-sm text-[#64748B]">
           {signup.loginHint}{" "}
           <Link
-            href={`/${locale}/auth/login?next=${encodeURIComponent(`/${locale}/onboarding/profile`)}`}
+            href={
+              selected
+                ? `/${locale}/auth/login?profile=${encodeURIComponent(selected)}&next=${encodeURIComponent(`/${locale}/onboarding/profile`)}`
+                : `/${locale}/auth/login?next=${encodeURIComponent(`/${locale}/onboarding/profile`)}`
+            }
             className="font-medium text-[#236EA0] hover:underline"
           >
             {signup.login}

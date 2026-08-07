@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { getEnterpriseContractStatus } from "@/lib/enterprise/contract-validation";
+import {
+  mergeEnterpriseSettings,
+  parseEnterpriseSettings,
+  type EnterpriseSettings,
+} from "@/lib/enterprise/enterprise-settings";
 import type { CompanyProfilePayload } from "@/lib/onboarding/company-types";
 import {
   mergeCompanyProfileExtended,
@@ -7,11 +12,7 @@ import {
   type CompanyProfileExtended,
 } from "@/lib/onboarding/company-profile-extended";
 import { parseCompanyProfileFromMetadata } from "@/lib/onboarding/company-profile-parser";
-import {
-  mergeEnterpriseSettings,
-  parseEnterpriseSettings,
-  type EnterpriseSettings,
-} from "@/lib/enterprise/enterprise-settings";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export async function PATCH(request: Request) {
   const supabase = await createSupabaseServerClient();
@@ -54,10 +55,25 @@ export async function PATCH(request: Request) {
       : currentExt;
 
   const currentSettings = parseEnterpriseSettings(user.user_metadata?.enterprise_settings);
-  const nextSettings =
+  let nextSettings =
     body.enterprise_settings && typeof body.enterprise_settings === "object"
       ? mergeEnterpriseSettings(currentSettings, body.enterprise_settings)
       : currentSettings;
+
+  const contractStatus = await getEnterpriseContractStatus(supabase, user.id);
+  const canPublish = contractStatus === "validated";
+  if (!canPublish) {
+    nextSettings = {
+      ...nextSettings,
+      privacy: {
+        ...nextSettings.privacy,
+        profileVisible: false,
+        showActiveOffers: false,
+        autoMatching: false,
+        shareDataWithCandidates: false,
+      },
+    };
+  }
 
   const { error } = await supabase.auth.updateUser({
     data: {

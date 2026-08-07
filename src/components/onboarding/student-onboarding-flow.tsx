@@ -1974,7 +1974,7 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
                     key={formation.id}
                     type="button"
                     onClick={() => updateState({ selectedFormationId: formation.id })}
-                    className={`h-[267.79px] w-[352px] overflow-hidden rounded-3xl border-2 bg-[#F8FAFC] text-left transition ${
+                    className={`min-h-[290px] w-[352px] overflow-hidden rounded-3xl border-2 bg-[#F8FAFC] text-left transition ${
                       active ? "border-[#0284C7]" : "border-[#E2E8F0]"
                     }`}
                   >
@@ -1993,8 +1993,13 @@ export function StudentOnboardingFlow({ locale, step }: Props) {
                       <p className={`${manrope.className} text-[16px] font-bold leading-[22.4px] tracking-[0px] text-[#1E293B]`}>
                         {formation.title}
                       </p>
-                      <p className={`${manrope.className} line-clamp-3 text-[12px] font-bold leading-[19.2px] text-[#475569]`}>
+                      <p className={`${manrope.className} line-clamp-2 text-[12px] font-bold leading-[19.2px] text-[#475569]`}>
                         {formation.description}
+                      </p>
+                      <p className={`${manrope.className} line-clamp-2 text-[11px] font-medium leading-[16px] text-[#14415F]`}>
+                        {formation.reason?.trim() && formation.reason !== "fallback"
+                          ? formation.reason
+                          : t.fallbackReason}
                       </p>
                       <span className={`${manrope.className} inline-flex h-[19px] items-center rounded-[888px] bg-[#ECFDF5] px-2 text-[10px] font-semibold leading-[15px] text-[#047857]`}>
                         {t.fundingBadge}

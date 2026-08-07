@@ -227,7 +227,10 @@ export function SignupForm({ locale, profileQuery, className }: SignupFormProps)
 
   const cardMax = companySignup ? "max-w-[640px]" : "max-w-[840px]";
   const postSignupPath = getPostSignupDestination(locale, selectedProfile);
-  const loginContinueHref = `/${locale}/auth/login?next=${encodeURIComponent(postSignupPath)}`;
+  const loginParams = new URLSearchParams();
+  loginParams.set("next", postSignupPath);
+  if (selectedProfile) loginParams.set("profile", selectedProfile);
+  const loginContinueHref = `/${locale}/auth/login?${loginParams.toString()}`;
 
   if (needsEmailConfirmation) {
     return (
@@ -482,7 +485,7 @@ export function SignupForm({ locale, profileQuery, className }: SignupFormProps)
         <p className="text-center text-base font-normal leading-[150%] text-[#14415F]">
           {t.hasAccount}{" "}
           <Link
-            href={`/${locale}/auth/login`}
+            href={loginContinueHref}
             className="text-sm font-medium text-[#236EA0] hover:underline"
           >
             {t.signIn}

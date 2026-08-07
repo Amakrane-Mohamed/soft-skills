@@ -18,13 +18,25 @@ export default async function LoginPage({
   searchParams,
 }: {
   params: Promise<{ locale: "fr" | "en" }>;
-  searchParams: Promise<{ next?: string | string[]; auth_error?: string | string[] }>;
+  searchParams: Promise<{
+    next?: string | string[];
+    profile?: string | string[];
+    auth_error?: string | string[];
+  }>;
 }) {
   const { locale } = await params;
   const sp = await searchParams;
   const nextRaw = Array.isArray(sp.next) ? sp.next[0] : sp.next;
+  const profileRaw = Array.isArray(sp.profile) ? sp.profile[0] : sp.profile;
   const authErrorRaw = Array.isArray(sp.auth_error) ? sp.auth_error[0] : sp.auth_error;
   const oauthSessionError = authErrorRaw === "session";
+  const profileHint =
+    profileRaw === "student" ||
+    profileRaw === "company" ||
+    profileRaw === "remobilization" ||
+    profileRaw === "reconversion"
+      ? profileRaw
+      : undefined;
   let nextPath: string | undefined;
   if (nextRaw) {
     try {
@@ -63,6 +75,7 @@ export default async function LoginPage({
           <LoginForm
             locale={locale}
             nextPath={nextPath}
+            profileHint={profileHint}
             oauthSessionError={oauthSessionError}
           />
         </div>

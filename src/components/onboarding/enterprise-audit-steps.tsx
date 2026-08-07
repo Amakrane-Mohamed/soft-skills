@@ -1165,7 +1165,7 @@ export function EnterpriseAuditSteps({
 
     return (
       <AuditCard
-        stepNum={9}
+        stepNum={8}
         title={locale === "fr" ? "Vos résultats" : "Your results"}
         locale={locale}
       >

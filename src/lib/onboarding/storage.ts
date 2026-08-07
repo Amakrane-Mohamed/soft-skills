@@ -109,7 +109,11 @@ export async function persistStudentState(nextState: StudentOnboardingState) {
     const mergedProfile = mergeStudentProfileExtended(currentProfile, {
       jobTitle: currentProfile.jobTitle || nextState.careerProject.targetJob || "",
       location: currentProfile.location || nextState.candidateProfile.city || "",
-      phone: currentProfile.phone || nextState.candidateProfile.phone || "",
+      phone:
+        currentProfile.phone ||
+        nextState.rdvPhone ||
+        nextState.candidateProfile.phone ||
+        "",
       searchPreferences: {
         ...currentProfile.searchPreferences,
         targetRole:

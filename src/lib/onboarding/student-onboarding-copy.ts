@@ -296,7 +296,7 @@ const FR: StudentOnboardingCopy = {
   },
   formationsListTitle: "Formations recommandées",
   formationsListSubtitle:
-    "Sélectionnez la formation qui correspond à vos objectifs. Financement disponible.",
+    "Chaque suggestion s’appuie sur vos soft skills, secteurs testés et projet professionnel. Sélectionnez celle qui vous correspond.",
   loadingFormations: "Chargement des recommandations...",
   fundingBadge: "+ 4 financements",
   rdvIntro: {
@@ -377,8 +377,8 @@ const FR: StudentOnboardingCopy = {
   defaultCompanyPlaceholder: "Entreprise",
   popsConfirmTitle: "Confirmer vos réponses",
   popsConfirmBody:
-    "Une fois validé, vous ne pourrez plus modifier vos réponses au questionnaire.",
-  fallbackReason: "fallback",
+    "Vous êtes à la fin des mises en situation. Confirmer rend vos réponses définitives — vous ne pourrez plus les modifier. Annuler vous renvoie à la dernière question.",
+  fallbackReason: "Proposées selon vos soft skills, secteurs et objectifs.",
   defaultPopskillsResult: [
     { key: "creative", label: "Créatif", score: 16, band: "non_acquis" },
     { key: "communication", label: "Communication", score: 52, band: "en_progression" },
@@ -524,7 +524,7 @@ const EN: StudentOnboardingCopy = {
   },
   formationsListTitle: "Recommended programs",
   formationsListSubtitle:
-    "Select the program that matches your goals. Funding available.",
+    "Each suggestion is based on your soft skills, tested sectors, and career project. Pick the one that fits you.",
   loadingFormations: "Loading recommendations...",
   fundingBadge: "+ 4 funding options",
   rdvIntro: {
@@ -605,8 +605,8 @@ const EN: StudentOnboardingCopy = {
   defaultCompanyPlaceholder: "Company",
   popsConfirmTitle: "Confirm your answers",
   popsConfirmBody:
-    "Once confirmed, you won’t be able to change your questionnaire answers.",
-  fallbackReason: "fallback",
+    "You’ve reached the end of the scenarios. Confirming locks your answers — you won’t be able to change them. Cancel returns you to the last question.",
+  fallbackReason: "Suggested from your soft skills, sectors, and goals.",
   defaultPopskillsResult: [
     { key: "creative", label: "Creativity", score: 16, band: "non_acquis" },
     { key: "communication", label: "Communication", score: 52, band: "en_progression" },

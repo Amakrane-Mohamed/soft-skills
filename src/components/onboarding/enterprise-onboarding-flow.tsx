@@ -40,6 +40,7 @@ import type {
   EnterpriseOnboardingStepKey,
   Locale,
 } from "@/lib/onboarding/types";
+import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
 
 const urbanist = Urbanist({
   subsets: ["latin"],
@@ -197,6 +198,28 @@ export function EnterpriseOnboardingFlow({ locale, step }: Props) {
     setState(readLocalEnterpriseState());
     setHydrated(true);
   }, []);
+
+  useEffect(() => {
+    if (!isHydrated) return;
+    let cancelled = false;
+    void (async () => {
+      const supabase = createSupabaseBrowserClient();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      if (cancelled || !user?.email) return;
+      setState((prev) => {
+        if (prev.identification.contactEmail.trim()) return prev;
+        return {
+          ...prev,
+          identification: { ...prev.identification, contactEmail: user.email ?? "" },
+        };
+      });
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [isHydrated]);
 
   useEffect(() => {
     if (!isHydrated) return;

@@ -534,7 +534,13 @@ export function MesOffresClient({
 
       {filteredOffers.length === 0 ? (
         <div className={`${urbanist.className} mt-6 rounded-2xl border border-[#F1F5F9] bg-white p-8 text-center text-base font-medium text-[#64748B]`}>
-          {isEn ? "No offers yet" : "Aucune offre pour le moment"}
+          {offers.length === 0
+            ? isEn
+              ? "No offers yet. Create a draft to prepare your posting."
+              : "Aucune offre pour le moment. Créez un brouillon pour préparer votre annonce."
+            : isEn
+              ? "No results match your search. Clear the search to see all offers."
+              : "Aucun résultat pour votre recherche. Effacez la recherche pour voir toutes les offres."}
         </div>
       ) : (
         <section className="mt-3 grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-3">

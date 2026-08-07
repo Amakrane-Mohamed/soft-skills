@@ -42,10 +42,11 @@ export function OnboardingSplitLayout({
   return (
     <main className="min-h-screen bg-[#f3f5f7] lg:h-screen lg:overflow-hidden">
       <div className="grid min-h-screen w-full grid-cols-1 lg:grid-cols-[minmax(320px,38%)_minmax(0,1fr)] lg:min-h-0 lg:h-full">
+        {/* On mobile, profile choices come first (order-1); brand aside is compact below. */}
         <aside
-          className={`${manrope.className} relative flex min-h-screen flex-col bg-[#14415F] text-white lg:h-full lg:min-h-0`}
+          className={`${manrope.className} relative order-2 flex flex-col bg-[#14415F] text-white lg:order-none lg:h-full lg:min-h-0`}
         >
-          <div className="absolute left-5 top-8 z-10 lg:left-6 lg:top-8">
+          <div className="absolute left-5 top-5 z-10 lg:left-6 lg:top-8">
             <Image
               src="/assets/auth/logos/popskilllogo.svg"
               alt="PopSkills"
@@ -56,20 +57,20 @@ export function OnboardingSplitLayout({
             />
           </div>
 
-          <div className="flex flex-1 flex-col justify-center pl-5 pr-5 pb-10 pt-24 lg:pl-6 lg:pr-8 lg:pb-12 lg:pt-20">
+          <div className="flex flex-col justify-center px-5 pb-6 pt-16 lg:flex-1 lg:px-6 lg:pb-12 lg:pt-20 lg:pr-8">
             <div className="w-full max-w-md">
-              <h2 className="text-[30px] font-bold leading-[37.5px] tracking-normal">
+              <h2 className="text-[22px] font-bold leading-[1.25] tracking-normal lg:text-[30px] lg:leading-[37.5px]">
                 <span className="block">{t.titleLine1}</span>
                 <span className="block">{t.titleLine2}</span>
               </h2>
-              <p className="mt-4 text-[16px] font-normal leading-[27.2px] tracking-normal text-white/90">
+              <p className="mt-2 text-[14px] font-normal leading-[22px] tracking-normal text-white/90 lg:mt-4 lg:text-[16px] lg:leading-[27.2px]">
                 {t.subtitle}
               </p>
             </div>
           </div>
         </aside>
 
-        <section className="flex min-h-0 flex-1 items-center justify-center px-8 py-10 md:px-14 md:py-16 lg:overflow-y-auto">
+        <section className="order-1 flex min-h-0 flex-1 items-start justify-center px-5 py-8 md:px-14 md:py-12 lg:order-none lg:items-center lg:overflow-y-auto lg:px-14 lg:py-16">
           {children}
         </section>
       </div>
